@@ -10,9 +10,9 @@ const port = 3000;
 // when using middleware `hostname` and `port` must be provided below
 const app = next({ dev, hostname, port });
 const handle = app.getRequestHandler();
-cnad.config("/home/qubarte1/nodevenv/qubartech.com/16");
+cnad.config("/home/qubarte1/nodevenv/nextqubartech/16");
 cnad.watch([
-  "/home/qubarte1/qubartech.com/tmp/restart.txt",
+  "/home/qubarte1/nextqubartech/tmp/restart.txt",
   "another/path/to/restart/file.txt",
 ]);
 
