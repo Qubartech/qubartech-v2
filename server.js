@@ -12,7 +12,7 @@ const app = next({ dev, hostname, port });
 const handle = app.getRequestHandler();
 cnad.config("/home/qubarte1/nodevenv/qubartech.com/16");
 cnad.watch([
-  "/home/qubarte1/nodevenv/qubartech.com/16/tmp/restart.txt",
+  "/home/qubarte1/qubartech.com/tmp/restart.txt",
   "another/path/to/restart/file.txt",
 ]);
 
@@ -24,8 +24,8 @@ app.prepare().then(() => {
       // Be sure to pass `true` as the second argument to `url.parse`.
       // This tells it to parse the query portion of the URL.
       const parsedUrl = parse(req.url, true);
-    //   await handle(req, res, parsedUrl);
-      
+      //   await handle(req, res, parsedUrl);
+
       const { pathname, query } = parsedUrl;
       if (pathname === "/a") {
         await app.render(req, res, "/a", query);
