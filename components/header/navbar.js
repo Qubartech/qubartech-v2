@@ -1,0 +1,24 @@
+import Image from "next/image";
+import React from "react";
+import Logo from "../../assets/images/logo_circle.svg";
+
+export default function Navbar(props) {
+  return (
+    <>
+      <div className="backdrop-blur-xl bg-slate-100/40 dark:bg-[#0b1327]/70 w-full top-0 left-0 fixed z-50 py-4 px-12 transition-all duration-200 border-b-2 border-inherit dark:border-gray-700">
+        <div className="flex items-center justify-between">
+          <div>
+            <Image
+              src={Logo}
+              alt="logo"
+              width={0}
+              height={0}
+              className="w-12"
+            />
+          </div>
+          <div>menu</div>
+        </div>
+      </div>
+    </>
+  );
+}
