@@ -1,6 +1,9 @@
+import Header from "./../components/header/header";
+
 export default function Home() {
   return (
     <>
+      <Header />
       <h1 className="text-3xl font-bold">Welcome to our website</h1>
       <p>
         QubarTech is a software development company based in Bangladesh run by a
@@ -9,10 +12,10 @@ export default function Home() {
         developing the best quality and robust software for our local and
         international clients. We are recognized for our great communication
         skills and relationships with our clients. We try to figure out our
-        client&apos;s exact problems and needs by asking necessary questions regarding
-        the requirements. We don&apos;t just finish project take payment and
-        close the deal, we also take responsibility and provide support for any
-        future problems and updates.
+        client&apos;s exact problems and needs by asking necessary questions
+        regarding the requirements. We don&apos;t just finish project take
+        payment and close the deal, we also take responsibility and provide
+        support for any future problems and updates.
       </p>
     </>
   );

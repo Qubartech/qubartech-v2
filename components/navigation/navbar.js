@@ -13,7 +13,7 @@ export default function Navbar(props) {
               alt="logo"
               width={0}
               height={0}
-              className="w-12"
+              className="w-9"
             />
           </div>
           <div>menu</div>

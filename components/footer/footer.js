@@ -16,7 +16,7 @@ export default function Footer(props) {
             </div>
 
             {/* edit later */}
-            <div className="flex mt-4 space-x-2 md:mt-0 pt-4">
+            <div className="flex mt-4 space-x-2 md:mt-0 pt-2">
               <a
                 href="#"
                 className="text-gray-400 hover:text-gray-900 dark:hover:text-white"
