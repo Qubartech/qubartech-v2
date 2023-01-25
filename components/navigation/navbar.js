@@ -7,14 +7,12 @@ export default function Navbar(props) {
     <>
       <div className="backdrop-blur-xl bg-slate-100/40 dark:bg-[#0b1327]/70 w-full top-0 left-0 fixed z-50 py-4 px-12 transition-all duration-200 border-b-2 border-inherit dark:border-gray-700">
         <div className="flex items-center justify-between">
-          <div>
-            <Image
-              src={Logo}
-              alt="logo"
-              width={0}
-              height={0}
-              className="w-9"
-            />
+          <div className="flex items-center">
+            <Image src={Logo} alt="logo" width={0} height={0} className="w-9" />
+            <div className="ptSans text-2xl lg:text-2xl font-medium ml-2">
+              <span className="text-[#2C3E50]">Qubar</span>
+              <span className="text-[#E74C3C]">Tech</span>
+            </div>
           </div>
           <div>menu</div>
         </div>
