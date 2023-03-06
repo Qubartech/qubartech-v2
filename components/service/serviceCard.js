@@ -5,7 +5,7 @@ export default function ServiceCard(props) {
     <>
       <div className="bg-white shadow-md rounded-xl p-7 flex justify-center flex-col items-center hover:shadow-xl duration-500 hover:cursor-pointer dark:text-black">
         <div className="rounded-full w-12 h-12 bg-gray-100 flex items-center justify-center">
-          <i class="fa-sharp fa-solid fa-comments"></i>
+          <i className="fa-sharp fa-solid fa-comments"></i>
         </div>
         <h4 className="py-3">IT Consultancy</h4>
         <p className="text-center">
