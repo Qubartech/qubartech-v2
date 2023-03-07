@@ -1,6 +1,8 @@
 import Image from "next/image";
 import React from "react";
 import AppDevImg from "../../assets/images/gif/appDev.gif";
+import Title from "../title";
+import ListButton from "./../listButton";
 
 export default function AppDev(props) {
   return (
@@ -15,13 +17,21 @@ export default function AppDev(props) {
             className="w-full"
           />
         </div>
-        <div>
-          <h1>App Development</h1>
-          <div>
+        <div className="text-center lg:text-left">
+          <Title title="App Development" />
+          <div className="my-4">
             Lorem ipsum dolor sit amet consectetur adipisicing elit.
             Exercitationem repellendus perferendis quae fuga commodi officiis
             soluta cumque dolor nobis odit, vel omnis nostrum ex impedit cum,
             consequuntur illum cupiditate. Aliquam!
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 place-items-center">
+            <ListButton buttonName="Responsive" />
+            <ListButton buttonName="Responsive" />
+            <ListButton buttonName="Responsive" />
+            <ListButton buttonName="Responsive" />
+            <ListButton buttonName="Responsive" />
+            <ListButton buttonName="Responsive" />
           </div>
         </div>
       </div>
