@@ -5,7 +5,7 @@ import WebImg from "../../assets/images/gif/Web-design-5.gif";
 export default function WebSec() {
   return (
     <>
-      <div className="grid grid-cols-2 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-2 items-center">
         <div>
           <h1>Web & Mobile Development</h1>
           <div>

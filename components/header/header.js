@@ -5,7 +5,7 @@ import Img from "../../assets/images/svg/24719203_7000959.svg";
 export default function Header(props) {
   return (
     <>
-      <div className="grid grid-cols-12">
+      <div className="grid lg:grid-cols-12 grid-col-6">
         <div className="col-span-5 flex items-center">
           <div>
             <div className="text-[42px] font-bold">

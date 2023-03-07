@@ -1,12 +1,12 @@
-import React from "react";
-import AppDevImg from "../../assets/images/gif/appDev.gif"
 import Image from "next/image";
+import React from "react";
+import AppDevImg from "../../assets/images/gif/appDev.gif";
 
 export default function AppDev(props) {
   return (
     <>
-      <div className="grid grid-cols-2 items-center">
-        <div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 items-center">
+        <div className="order-last lg:order-first">
           <Image
             src={AppDevImg}
             alt="webDevs"
