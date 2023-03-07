@@ -7,7 +7,7 @@ import Title from "../title";
 export default function WebSec() {
   return (
     <>
-      <div className="grid grid-cols-1 lg:grid-cols-2 items-center">
+      <div className="grid grid-cols-1 xl:grid-cols-2 items-center">
         <div className="text-center  lg:text-left">
           <Title title="Web & Mobile Development" />
           <div className="my-4">
@@ -16,13 +16,13 @@ export default function WebSec() {
             soluta cumque dolor nobis odit, vel omnis nostrum ex impedit cum,
             consequuntur illum cupiditate. Aliquam!
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 place-items-center">
-            <ListButton buttonName="Responsive" />
-            <ListButton buttonName="Responsive" />
-            <ListButton buttonName="Responsive" />
-            <ListButton buttonName="Responsive" />
-            <ListButton buttonName="Responsive" />
-            <ListButton buttonName="Responsive" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 place-items-center">
+            <ListButton buttonName="Responsive Design" />
+            <ListButton buttonName="UI / UX Design" />
+            <ListButton buttonName="Javascript Web Development" />
+            <ListButton buttonName="React Web Development" />
+            <ListButton buttonName="Next Web Development" />
+            <ListButton buttonName="Node Web Development" />
           </div>
         </div>
         <div className="my-9 lg:my-0">

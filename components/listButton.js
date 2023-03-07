@@ -3,7 +3,7 @@ import React from "react";
 export default function ListButton({ buttonName }) {
   return (
     <>
-      <button className="px-5 py-2 rounded-3xl shadow-md bg-white w-full text-left flex items-center">
+      <button className="px-5 py-2 rounded-3xl shadow-md bg-white w-full flex items-center justify-center sm:justify-start text-gray-700 hover:bg-mainColor hover:text-white duration-500 hover:shadow-md">
         <i className="bx bxs-badge-check text-lg"></i>
         <span className="ml-2">{buttonName || "button"}</span>
       </button>

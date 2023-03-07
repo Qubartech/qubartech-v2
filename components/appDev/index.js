@@ -25,7 +25,7 @@ export default function AppDev(props) {
             soluta cumque dolor nobis odit, vel omnis nostrum ex impedit cum,
             consequuntur illum cupiditate. Aliquam!
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 place-items-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 place-items-center">
             <ListButton buttonName="Responsive" />
             <ListButton buttonName="Responsive" />
             <ListButton buttonName="Responsive" />

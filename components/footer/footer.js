@@ -4,7 +4,7 @@ export default function Footer(props) {
   return (
     <>
       <footer className="bg-white dark:bg-gray-900 border-t-2">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 px-12 py-8 md:grid-cols-4 container mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 px-5 lg:px-32  py-8 md:grid-cols-4 container">
           <div>
             <div className="ptSans text-3xl lg:text-4xl font-medium">
               <span className="text-[#2C3E50]">Qubar</span>

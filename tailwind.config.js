@@ -20,6 +20,10 @@ module.exports = withMT({
         Poppins: ["Poppins", "sans-serif"],
       },
     },
+    colors: {
+      mainColor: "#06ca9d",
+      secColor: "#e74c3c",
+    },
   },
   plugins: [
     plugin(function ({ addBase, addComponents, addUtilities, theme }) {

@@ -1,4 +1,5 @@
 import AppDev from "../components/appDev";
+import ChooseUs from "../components/chooseUs";
 import WebSec from "../components/webDev";
 import Header from "./../components/header/header";
 import Service from "./../components/service/service";
@@ -10,7 +11,8 @@ export default function Home() {
       <Service />
       <WebSec />
       <AppDev />
-      <h1 className="text-3xl font-bold">Welcome to our website</h1>
+      <ChooseUs />
+      {/* <h1 className="text-3xl font-bold">Welcome to our website</h1>
       <p>
         QubarTech is a software development company based in Bangladesh run by a
         team of developers with the goal of providing the best software
@@ -22,7 +24,7 @@ export default function Home() {
         regarding the requirements. We don&apos;t just finish project take
         payment and close the deal, we also take responsibility and provide
         support for any future problems and updates.
-      </p>
+      </p> */}
     </>
   );
 }
