@@ -5,7 +5,7 @@ import FeedbackSlider from "./feedbackSlider";
 export default function ClientFeedBack(props) {
   return (
     <>
-      <div>
+      <div className="gap">
         <Title title="Client feedback" className="text-center" />
         <div className="my-9">
         <FeedbackSlider />

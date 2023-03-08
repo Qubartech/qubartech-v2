@@ -7,7 +7,7 @@ import Title from "../title";
 export default function WebSec() {
   return (
     <>
-      <div className="grid grid-cols-1 xl:grid-cols-2 items-center">
+      <div className="grid grid-cols-1 xl:grid-cols-2 items-center gap">
         <div className="text-center  lg:text-left">
           <Title title="Web & Mobile Development" />
           <div className="my-4">

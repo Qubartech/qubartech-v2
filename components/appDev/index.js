@@ -7,8 +7,8 @@ import ListButton from "./../listButton";
 export default function AppDev(props) {
   return (
     <>
-      <div className="grid grid-cols-1 lg:grid-cols-2 items-center">
-        <div className="order-last lg:order-first">
+      <div className="grid grid-cols-1 xl:grid-cols-2 items-center gap">
+        <div className="order-last xl:order-first">
           <Image
             src={AppDevImg}
             alt="webDevs"
@@ -25,7 +25,7 @@ export default function AppDev(props) {
             soluta cumque dolor nobis odit, vel omnis nostrum ex impedit cum,
             consequuntur illum cupiditate. Aliquam!
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 place-items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 place-items-center">
             <ListButton buttonName="Responsive" />
             <ListButton buttonName="Responsive" />
             <ListButton buttonName="Responsive" />

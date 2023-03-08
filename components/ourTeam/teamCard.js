@@ -6,17 +6,20 @@ import {
   Tooltip,
   Typography,
 } from "@material-tailwind/react";
+import Image from "next/image";
 import React from "react";
 
 export default function TeamCard(props) {
   return (
     <>
       <Card className="w-full">
-        <CardHeader floated={false} className="h-80">
+        <CardHeader floated={false} className="h-60">
           <img
             src="https://www.material-tailwind.com/_next/image?url=%2Fimg%2Fteam-3.jpg&w=1920&q=100"
             alt="profile-picture"
             className="h-full object-cover w-full"
+            width={0}
+            height={0}
           />
         </CardHeader>
         <CardBody className="text-center">

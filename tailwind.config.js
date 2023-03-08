@@ -26,6 +26,7 @@ module.exports = withMT({
     },
   },
   plugins: [
+    require("@tailwindcss/line-clamp"),
     plugin(function ({ addBase, addComponents, addUtilities, theme }) {
       addBase({
         h1: {
@@ -51,8 +52,8 @@ module.exports = withMT({
       });
       addUtilities({
         ".gap": {
-          paddingTop: "55px",
-          paddingBottom: "55px",
+          paddingTop: "35px",
+          paddingBottom: "35px",
         },
       });
     }),

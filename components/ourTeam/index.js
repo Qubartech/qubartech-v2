@@ -5,7 +5,7 @@ import TeamCard from "./teamCard";
 export default function OurTeam(props) {
   return (
     <>
-      <section>
+      <div className="gap">
         <div className="mx-auto">
           <div className="mx-auto max-w-full text-center mb-8 lg:mb-7">
             <Title title="Our Amazing Team" className="text-center" />
@@ -304,7 +304,7 @@ export default function OurTeam(props) {
             </div> */}
           </div>
         </div>
-      </section>
+      </div>
     </>
   );
 }
