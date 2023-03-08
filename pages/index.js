@@ -3,6 +3,7 @@ import ChooseUs from "../components/chooseUs";
 import WebSec from "../components/webDev";
 import Header from "./../components/header/header";
 import Service from "./../components/service/service";
+import ClientFeedBack from './../components/clientFeedBack/index';
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <WebSec />
       <AppDev />
       <ChooseUs />
+      <ClientFeedBack/>
       {/* <h1 className="text-3xl font-bold">Welcome to our website</h1>
       <p>
         QubarTech is a software development company based in Bangladesh run by a

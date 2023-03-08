@@ -19,10 +19,10 @@ export default function WebSec() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7 place-items-center">
             <ListButton buttonName="Responsive Design" />
             <ListButton buttonName="UI / UX Design" />
-            <ListButton buttonName="Javascript Web Development" />
-            <ListButton buttonName="React Web Development" />
-            <ListButton buttonName="Next Web Development" />
-            <ListButton buttonName="Node Web Development" />
+            <ListButton buttonName="Javascript Development" />
+            <ListButton buttonName="React Development" />
+            <ListButton buttonName="Next Development" />
+            <ListButton buttonName="Node Development" />
           </div>
         </div>
         <div className="my-9 lg:my-0">
