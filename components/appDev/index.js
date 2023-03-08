@@ -26,12 +26,12 @@ export default function AppDev(props) {
             consequuntur illum cupiditate. Aliquam!
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7 place-items-center">
-            <ListButton buttonName="Responsive" />
-            <ListButton buttonName="Responsive" />
-            <ListButton buttonName="Responsive" />
-            <ListButton buttonName="Responsive" />
-            <ListButton buttonName="Responsive" />
-            <ListButton buttonName="Responsive" />
+            <ListButton buttonName="kotlin Development" />
+            <ListButton buttonName="Kotlin Development" />
+            <ListButton buttonName="Xml/Jetpack compose" />
+            <ListButton buttonName="Material Design" />
+            <ListButton buttonName="Secure and Robust" />
+            <ListButton buttonName="Testing" />
           </div>
         </div>
       </div>
