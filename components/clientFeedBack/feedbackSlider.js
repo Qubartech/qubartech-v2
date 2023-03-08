@@ -43,8 +43,6 @@ export default function FeedbackSlider(props) {
           <div>
             <FeedbackCard />
           </div>
-          
-
         </Slider>
       </div>
     </>
