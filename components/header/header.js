@@ -19,7 +19,7 @@ export default function Header(props) {
               quisquam sed voluptatum id.
             </p>
 
-            <Button className="flex items-center gap-3">Learn more</Button>
+            <Button className="flex items-center gap-3 bg-mainColor">Learn more</Button>
           </div>
         </div>
         <div className="lg:col-span-5 flex items-center my-9 lg:my-0">

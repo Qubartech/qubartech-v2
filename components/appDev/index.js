@@ -19,7 +19,7 @@ export default function AppDev(props) {
         </div>
         <div className="text-center lg:text-left">
           <Title title="App Development" />
-          <div className="my-4">
+          <div className="my-4 text-gray-700">
             Lorem ipsum dolor sit amet consectetur adipisicing elit.
             Exercitationem repellendus perferendis quae fuga commodi officiis
             soluta cumque dolor nobis odit, vel omnis nostrum ex impedit cum,
@@ -27,7 +27,7 @@ export default function AppDev(props) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7 place-items-center">
             <ListButton buttonName="kotlin Development" />
-            <ListButton buttonName="Kotlin Development" />
+            <ListButton buttonName="Java Development" />
             <ListButton buttonName="Xml/Jetpack compose" />
             <ListButton buttonName="Material Design" />
             <ListButton buttonName="Secure and Robust" />

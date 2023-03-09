@@ -52,8 +52,8 @@ module.exports = withMT({
       });
       addUtilities({
         ".gap": {
-          marginTop: "45px",
-          MarginBottom: "45px",
+          marginTop: "55px",
+          marginBottom: "55px",
         },
       });
     }),

@@ -10,7 +10,7 @@ export default function WebSec() {
       <div className="grid grid-cols-1 xl:grid-cols-2 items-center gap">
         <div className="text-center  lg:text-left">
           <Title title="Web & Mobile Development" />
-          <div className="my-4">
+          <div className="my-4 text-gray-700">
             Lorem ipsum dolor sit amet consectetur adipisicing elit.
             Exercitationem repellendus perferendis quae fuga commodi officiis
             soluta cumque dolor nobis odit, vel omnis nostrum ex impedit cum,

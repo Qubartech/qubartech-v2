@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import Logo from "../../assets/images/logo_circle.svg";
 import { menuList } from "./menuList";
@@ -17,9 +18,13 @@ export default function Navbar(props) {
           </div>
           <div className="flex gap-4">
             {menuList.map((menu, idx) => (
-              <a href={menu.link} key={idx}>
+              <Link
+                href={menu.link}
+                key={idx}
+                className="capitalize font-medium text-gray-600 hover:text-mainColor"
+              >
                 {menu.name}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

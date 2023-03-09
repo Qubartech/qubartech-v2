@@ -7,8 +7,8 @@ export default function Layout({ children }) {
     <>
       <div>
         <Navbar />
-        <div className="py-4 lg:px-32 px-5 font-Poppins dark:text-white bg-gray-50 dark:bg-[#111827] transition-all overflow-hidden">
-          <div className="container mx-auto mt-20">{children}</div>
+        <div className="pb-4 pt-5 lg:px-32 px-5 font-Poppins dark:text-white bg-gray-50 dark:bg-[#111827] transition-all overflow-hidden">
+          <div className="container mx-auto mt-16">{children}</div>
         </div>
         <Footer />
       </div>

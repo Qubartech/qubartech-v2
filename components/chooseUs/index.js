@@ -8,10 +8,10 @@ export default function ChooseUs(props) {
       <div className="gap">
         <Title title="Why you Choose Us" className="text-center" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-9">
-          <ChooseUsCard />
-          <ChooseUsCard />
-          <ChooseUsCard />
-          <ChooseUsCard />
+          <ChooseUsCard title="Completed Projects" amount="450"/>
+          <ChooseUsCard title="Happy clients" amount="150"/>
+          <ChooseUsCard title="Ongoing Projects" amount="50"/>
+          <ChooseUsCard title="Winning Awards" amount="20"/>
         </div>
       </div>
     </>

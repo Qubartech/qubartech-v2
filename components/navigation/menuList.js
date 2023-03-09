@@ -16,6 +16,10 @@ export const menuList = [
     name: "projects",
   },
   {
+    link: "/products",
+    name: "products",
+  },
+  {
     link: "/blog",
     name: "blog",
   },

@@ -13,7 +13,7 @@ export default function TeamCard(props) {
   return (
     <>
       <Card className="w-full">
-        <CardHeader floated={false} className="h-60">
+        <CardHeader floated={false} className="h-60 mx-2 my-2">
           <img
             src="https://www.material-tailwind.com/_next/image?url=%2Fimg%2Fteam-3.jpg&w=1920&q=100"
             alt="profile-picture"
@@ -22,15 +22,15 @@ export default function TeamCard(props) {
             height={0}
           />
         </CardHeader>
-        <CardBody className="text-center">
+        <CardBody className="text-center p-4">
           <Typography variant="h4" color="blue-gray" className="mb-2">
             Natalie Paisley
           </Typography>
-          <Typography color="blue" className="font-medium" textGradient>
+          <Typography color="blue" className="text-sm font-medium text-mainColor" textGradient>
             CEO / Co-Founder
           </Typography>
         </CardBody>
-        <CardFooter className="flex justify-center gap-7 pt-2">
+        <CardFooter className="flex justify-center gap-7 pt-1">
           <Tooltip content="Like">
             <Typography
               as="a"

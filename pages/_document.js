@@ -23,7 +23,8 @@ export default function Document() {
         <script
           src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"
           async
-        ></script><script
+        ></script>
+        <script
           src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js"
           async
         ></script>
