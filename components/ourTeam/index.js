@@ -15,10 +15,10 @@ export default function OurTeam(props) {
             </p> */}
           </div>
           <div className="grid gap-4 mb-6 lg:mb-16 md:grid-cols-2 xl:grid-cols-4">
-            <TeamCard />
-            <TeamCard />
-            <TeamCard />
-            <TeamCard />
+            <TeamCard title="Web design" />
+            <TeamCard title="Web development" />
+            <TeamCard title="App development" />
+            <TeamCard title="Digital Marketing" />
           </div>
         </div>
       </div>

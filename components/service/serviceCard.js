@@ -1,7 +1,7 @@
 import React from "react";
 import { Slide } from "react-awesome-reveal";
 
-export default function ServiceCard(props) {
+export default function ServiceCard({title}) {
   return (
     <>
       <Slide direction="up" cascade triggerOnce>
@@ -9,7 +9,7 @@ export default function ServiceCard(props) {
           <div className="rounded-full w-12 h-12 bg-gray-100 flex items-center justify-center">
             <i className="fa-sharp fa-solid fa-comments"></i>
           </div>
-          <h4 className="py-3">IT Consultancy</h4>
+          <h4 className="py-3">{title}</h4>
           <p className="text-center">
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis ea
             asperiores, sequi cum id
