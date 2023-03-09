@@ -1,5 +1,6 @@
 import Image from "next/image";
 import React from "react";
+import { Zoom } from "react-awesome-reveal";
 import WebImg from "../../assets/images/gif/Web-design-5.gif";
 import ListButton from "../listButton";
 import Title from "../title";
@@ -26,13 +27,15 @@ export default function WebSec() {
           </div>
         </div>
         <div className="my-9 lg:my-0">
-          <Image
-            src={WebImg}
-            alt="webDevs"
-            height="0"
-            width="0"
-            className="w-full"
-          />
+          <Zoom triggerOnce>
+            <Image
+              src={WebImg}
+              alt="webDevs"
+              height="0"
+              width="0"
+              className="w-full"
+            />
+          </Zoom>
         </div>
       </div>
     </>

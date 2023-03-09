@@ -4,6 +4,7 @@ import {
   AccordionHeader,
 } from "@material-tailwind/react";
 import { Fragment, useState } from "react";
+import { Slide } from "react-awesome-reveal";
 import faqList from "./faqlist";
 
 export default function Questions() {
@@ -22,16 +23,18 @@ export default function Questions() {
     <Fragment>
       <div className="bg-white px-7 pt-4 pb-9 rounded-xl shadow-md">
         {faqList.map((faq, idx) => (
-          <Accordion
-            open={open === idx + 1}
-            animate={customAnimation}
-            key={idx}
-          >
-            <AccordionHeader onClick={() => handleOpen(idx + 1)}>
-              {faq.question}
-            </AccordionHeader>
-            <AccordionBody>{faq.answer}</AccordionBody>
-          </Accordion>
+          <Slide direction="up" cascade key={idx}>
+            <Accordion
+              open={open === idx + 1}
+              animate={customAnimation}
+              key={idx}
+            >
+              <AccordionHeader onClick={() => handleOpen(idx + 1)}>
+                {faq.question}
+              </AccordionHeader>
+              <AccordionBody>{faq.answer}</AccordionBody>
+            </Accordion>
+          </Slide>
         ))}
       </div>
     </Fragment>
