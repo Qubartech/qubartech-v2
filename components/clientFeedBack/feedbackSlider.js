@@ -1,6 +1,28 @@
 import React from "react";
 import Slider from "react-slick";
-import FeedbackCard from './feedbackCard';
+import FeedbackCard from "./feedbackCard";
+
+function SampleNextArrow(props) {
+  const { className, style, onClick } = props;
+  return (
+    <div
+      className={`${className} before:text-gray-500 dark:before:text-gray-400 before:content-['→']`}
+      style={{ ...style, display: "block" }}
+      onClick={onClick}
+    />
+  );
+}
+
+function SamplePrevArrow(props) {
+  const { className, style, onClick } = props;
+  return (
+    <div
+      className={`${className} before:text-gray-500 dark:before:text-gray-400 before:content-['←']`}
+      style={{ ...style, display: "block" }}
+      onClick={onClick}
+    />
+  );
+}
 
 export default function FeedbackSlider(props) {
   const settings = {
@@ -13,6 +35,8 @@ export default function FeedbackSlider(props) {
     speed: 1000,
     autoplaySpeed: 5000,
     cssEase: "linear",
+    nextArrow: <SampleNextArrow />,
+    prevArrow: <SamplePrevArrow />,
   };
 
   return (
