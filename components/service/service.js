@@ -7,7 +7,7 @@ export default function Service(props) {
     <>
       <div className="gap">
         <Title title="Welcome to Qubartech" className="text-center" />
-        <div className="text-center py-7 text-gray-700">
+        <strong className="text-center py-7 text-gray-700 font-medium block">
           QubarTech is a software development company based in Bangladesh run by
           a team of developers with the goal of providing the best software
           solutions for individuals or businesses. We are dedicated and focused
@@ -18,7 +18,7 @@ export default function Service(props) {
           regarding the requirements. We don&apos;t just finish project take
           payment and close the deal, we also take responsibility and provide
           support for any future problems and updates.
-        </div>
+        </strong>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <ServiceCard title="Web design" />
           <ServiceCard title="Web development" />
