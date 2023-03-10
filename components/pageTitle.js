@@ -5,7 +5,7 @@ export default function PageTitle({ title }) {
   return (
     <>
       <Head>
-        <title className="capitalize">{title} - Qubartech</title>
+        <title className="capitalize">{title || ""} - Qubartech</title>
       </Head>
     </>
   );

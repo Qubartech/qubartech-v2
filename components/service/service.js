@@ -1,6 +1,6 @@
 import React from "react";
-import ServiceCard from './serviceCard';
 import Title from "../title";
+import ServiceCard from "./serviceCard";
 
 export default function Service(props) {
   return (
@@ -20,10 +20,10 @@ export default function Service(props) {
           support for any future problems and updates.
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <ServiceCard />
-          <ServiceCard />
-          <ServiceCard />
-          <ServiceCard />
+          <ServiceCard title="Web design" />
+          <ServiceCard title="Web development" />
+          <ServiceCard title="App development" />
+          <ServiceCard title="Digital Marketing" />
         </div>
       </div>
     </>

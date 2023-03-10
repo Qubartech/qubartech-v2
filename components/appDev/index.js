@@ -1,6 +1,5 @@
 import Image from "next/image";
 import React from "react";
-import { Zoom } from "react-awesome-reveal";
 import AppDevImg from "../../assets/images/gif/appDev.gif";
 import Title from "../title";
 import ListButton from "./../listButton";
@@ -10,15 +9,13 @@ export default function AppDev(props) {
     <>
       <div className="grid grid-cols-1 xl:grid-cols-2 items-center gap">
         <div className="order-last xl:order-first">
-          <Zoom triggerOnce>
-            <Image
-              src={AppDevImg}
-              alt="webDevs"
-              height="0"
-              width="0"
-              className="w-full"
-            />
-          </Zoom>
+          <Image
+            src={AppDevImg}
+            alt="webDevs"
+            height="0"
+            width="0"
+            className="w-full"
+          />
         </div>
         <div className="text-center lg:text-left">
           <Title title="App Development" />
