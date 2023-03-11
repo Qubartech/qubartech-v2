@@ -11,7 +11,7 @@ export default function ChooseUsCard({ amount, title }) {
           </div>
           <div className="flex flex-col items-center my-3">
             <h2 className="font-bold text-secColor">{amount}+</h2>
-            <div className="text-gray-500 text-md">{title}</div>
+            <div className="text-gray-700 text-md">{title}</div>
           </div>
         </div>
       </Slide>

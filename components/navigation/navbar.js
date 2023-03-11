@@ -24,7 +24,7 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="backdrop-blur-xl bg-white/60 dark:bg-[#0b1327]/70 w-full top-0 left-0 fixed z-50 py-4 px-5 lg:px-24 xl:px-32 transition-all duration-200 border-b-2 border-inherit dark:border-gray-700 mx-auto">
+      <div className="backdrop-blur-xl bg-white/70 dark:bg-[#0b1327]/70 w-full top-0 left-0 fixed z-50 py-4 px-5 lg:px-24 xl:px-32 transition-all duration-200 border-b-2 border-inherit dark:border-gray-700 mx-auto">
         <div className="flex items-center justify-between container mx-auto">
           <div className="flex items-center">
             <Image src={Logo} alt="logo" width={0} height={0} className="w-9" />
@@ -49,7 +49,7 @@ export default function Navbar() {
             <DarkModeSwitch
               checked={false}
               onChange={toggleDarkMode}
-              size={19}
+              size={20}
             />
 
             <div className="lg:hidden">
