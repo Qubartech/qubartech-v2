@@ -29,20 +29,20 @@ export default function LeftDrawer({ setSidebar, isOpen }) {
       {width < 768 && (
         <Drawer anchor="right" open={isOpen} onClose={toggleDrawer(false)}>
           <Box
-            sx={{ width: 290 }}
+            sx={{ width: 270 }}
             role="presentation"
             // onClick={toggleDrawer(false)}
             onKeyDown={toggleDrawer(false)}
             className="h-full"
           >
-            <div className="logo text-3xl h-16 bg-gray-50 flex items-center px-4 justify-between">
+            <div className="text-2xl pb-4 pt-5 bg-gray-50 flex items-center px-4 justify-between font-medium border">
               <div>Menu</div>
               <div onClick={closeSidebar}>
                 <i class="bx bx-x"></i>
               </div>
             </div>
 
-            <div className="overflow-x-auto h-[calc(100%-4rem)]">
+            <div className="overflow-x-auto h-[calc(100%-4.5rem)]">
               {menuList.map((menu, idx) => (
                 <Link
                   href={menu.link}
