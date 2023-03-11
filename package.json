@@ -11,8 +11,10 @@
   "dependencies": {
     "@bitc/cnad": "^1.1.0",
     "@emotion/react": "^11.10.6",
+    "@emotion/styled": "^11.10.6",
     "@heroicons/react": "^2.0.16",
     "@material-tailwind/react": "^1.4.2",
+    "@mui/material": "^5.11.12",
     "@reduxjs/toolkit": "^1.9.1",
     "@tailwindcss/line-clamp": "^0.4.2",
     "eslint": "8.29.0",

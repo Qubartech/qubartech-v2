@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import { DarkModeSwitch } from "react-toggle-dark-mode";
 import Logo from "../../assets/images/logo_circle.svg";
+import useWindowDimensions from "../../hook/getWindowDimensions";
 import { menuList } from "./menuList";
+import LeftDrawer from "./mobileDrawer";
 
 export default function Navbar() {
   // const [theme, setTheme] = useState(localStorage.getItem("theme"));
@@ -21,6 +23,12 @@ export default function Navbar() {
 
   //   localStorage.setItem("theme", theme === undefined ? "dark" : theme);
   // }, [colorTheme, theme])
+  const { width } = useWindowDimensions();
+  const [isSidebarOpen, setSidebarOpen] = useState(width > 768);
+
+  const toggleSidebar = () => {
+    setSidebarOpen(!isSidebarOpen);
+  };
 
   return (
     <>
@@ -52,9 +60,11 @@ export default function Navbar() {
               size={20}
             />
 
-            <div className="lg:hidden">
+            <div className="lg:hidden" onClick={toggleSidebar}>
               <i class="bx bx-menu-alt-left text-3xl"></i>
             </div>
+
+            <LeftDrawer setSidebar={setSidebarOpen} isOpen={isSidebarOpen} />
           </div>
         </div>
       </div>

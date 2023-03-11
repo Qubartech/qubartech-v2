@@ -1,0 +1,62 @@
+import { Drawer } from "@mui/material";
+import Box from "@mui/material/Box";
+import Link from "next/link";
+import React from "react";
+import useWindowDimensions from "../../hook/getWindowDimensions";
+import { menuList } from "./menuList";
+
+export default function LeftDrawer({ setSidebar, isOpen }) {
+  const { width } = useWindowDimensions();
+
+  const closeSidebar = () => {
+    setSidebar(false);
+  };
+
+  const toggleDrawer = (open) => (event) => {
+    if (
+      event &&
+      event.type === "keydown" &&
+      (event.key === "Tab" || event.key === "Shift")
+    ) {
+      return;
+    }
+
+    setSidebar(open);
+  };
+
+  return (
+    <>
+      {width < 768 && (
+        <Drawer anchor="right" open={isOpen} onClose={toggleDrawer(false)}>
+          <Box
+            sx={{ width: 290 }}
+            role="presentation"
+            // onClick={toggleDrawer(false)}
+            onKeyDown={toggleDrawer(false)}
+            className="h-full"
+          >
+            <div className="logo text-3xl h-16 bg-gray-50 flex items-center px-4 justify-between">
+              <div>Menu</div>
+              <div onClick={closeSidebar}>
+                <i class="bx bx-x"></i>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto h-[calc(100%-4rem)]">
+              {menuList.map((menu, idx) => (
+                <Link
+                  href={menu.link}
+                  key={idx}
+                  className="capitalize font-medium text-gray-800 hover:text-mainColor"
+                  onClick={closeSidebar}
+                >
+                  <div className="w-full py-2 px-5 my-1">{menu.name}</div>
+                </Link>
+              ))}
+            </div>
+          </Box>
+        </Drawer>
+      )}
+    </>
+  );
+}
