@@ -23,7 +23,7 @@ export default function FeedBackCard() {
           alt="candice wu"
         />
         <div className="flex w-full flex-col gap-0.5">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between flex-col">
             <Typography variant="h5" color="blue-gray">
               Candice Wu
             </Typography>

@@ -4,7 +4,7 @@ import React from "react";
 import Img from "../../assets/images/business-5840871_1280.webp";
 import useWindowDimensions from "./../../hook/getWindowDimensions";
 
-export default function Header(props) {
+export default function Header() {
   const { height, width } = useWindowDimensions();
 
   return (
