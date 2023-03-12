@@ -5,7 +5,7 @@ import { DarkModeSwitch } from "react-toggle-dark-mode";
 import Logo from "../../assets/images/logo_circle.svg";
 import useWindowDimensions from "../../hook/getWindowDimensions";
 import { menuList } from "./menuList";
-import LeftDrawer from "./mobileDrawer";
+import MobileDrawer from "./mobileDrawer";
 
 export default function Navbar() {
   // const [theme, setTheme] = useState(localStorage.getItem("theme"));
@@ -23,6 +23,7 @@ export default function Navbar() {
 
   //   localStorage.setItem("theme", theme === undefined ? "dark" : theme);
   // }, [colorTheme, theme])
+
   const { width } = useWindowDimensions();
   const [isSidebarOpen, setSidebarOpen] = useState(width > 768);
 
@@ -37,8 +38,10 @@ export default function Navbar() {
           <div className="flex items-center">
             <Image src={Logo} alt="logo" width={0} height={0} className="w-9" />
             <div className="ptSans text-2xl lg:text-2xl font-medium ml-2">
-              <span className="text-[#2C3E50] dark:text-white">Qubar</span>
-              <span className="text-[#E74C3C]">Tech</span>
+              <Link href="/">
+                <span className="text-[#2C3E50] dark:text-white">Qubar</span>
+                <span className="text-[#E74C3C]">Tech</span>
+              </Link>
             </div>
           </div>
           <div className="flex gap-4 items-center">
@@ -64,7 +67,7 @@ export default function Navbar() {
               <i class="bx bx-menu-alt-left text-3xl"></i>
             </div>
 
-            <LeftDrawer setSidebar={setSidebarOpen} isOpen={isSidebarOpen} />
+            <MobileDrawer setSidebar={setSidebarOpen} isOpen={isSidebarOpen} />
           </div>
         </div>
       </div>

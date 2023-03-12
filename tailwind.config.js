@@ -23,6 +23,7 @@ module.exports = withMT({
     colors: {
       mainColor: "#06ca9d",
       secColor: "#e74c3c",
+      darkColor: "#1f2937"
     },
   },
   plugins: [

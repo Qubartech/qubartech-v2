@@ -5,7 +5,7 @@ import React from "react";
 import useWindowDimensions from "../../hook/getWindowDimensions";
 import { menuList } from "./menuList";
 
-export default function LeftDrawer({ setSidebar, isOpen }) {
+export default function MobileDrawer({ setSidebar, isOpen }) {
   const { width } = useWindowDimensions();
 
   const closeSidebar = () => {
