@@ -33,9 +33,9 @@ export default function MobileDrawer({ setSidebar, isOpen }) {
             role="presentation"
             // onClick={toggleDrawer(false)}
             onKeyDown={toggleDrawer(false)}
-            className="h-full"
+            className="h-full dark:bg-darkColor dark:text-white"
           >
-            <div className="text-2xl pb-4 pt-5 bg-gray-50 flex items-center px-4 justify-between font-medium border">
+            <div className="text-2xl pb-4 pt-5 bg-gray-50 dark:bg-[#111827] flex items-center px-4 justify-between font-medium border dark:border-gray-900">
               <div>Menu</div>
               <div onClick={closeSidebar}>
                 <i class="bx bx-x"></i>
@@ -47,7 +47,7 @@ export default function MobileDrawer({ setSidebar, isOpen }) {
                 <Link
                   href={menu.link}
                   key={idx}
-                  className="capitalize font-medium text-gray-800 hover:text-mainColor"
+                  className="capitalize font-medium text-gray-800 hover:text-mainColor  dark:text-white"
                   onClick={closeSidebar}
                 >
                   <div className="w-full py-2 px-5 my-1">{menu.name}</div>
