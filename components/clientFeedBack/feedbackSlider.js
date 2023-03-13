@@ -6,8 +6,8 @@ function SampleNextArrow(props) {
   const { className, style, onClick } = props;
   return (
     <div
-      className={`${className} before:text-gray-500 dark:before:text-gray-400 before:content-['→']`}
-      style={{ ...style, display: "block" }}
+      className={`${className} before:text-gray-500 dark:before:text-gray-400 before:content-['→'] !hidden md:!block`}
+      style={{ ...style }}
       onClick={onClick}
     />
   );
@@ -17,8 +17,8 @@ function SamplePrevArrow(props) {
   const { className, style, onClick } = props;
   return (
     <div
-      className={`${className} before:text-gray-500 dark:before:text-gray-400 before:content-['←']`}
-      style={{ ...style, display: "block" }}
+      className={`${className} before:text-gray-500 dark:before:text-gray-400 before:content-['←'] !hidden md:!block`}
+      style={{ ...style}}
       onClick={onClick}
     />
   );

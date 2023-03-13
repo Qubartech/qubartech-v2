@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import Logo from "../../assets/images/logo_circle.svg";
+import FollowUs from "./followUs";
 import footerItems from "./footerItems";
 import FooterList from "./footerList";
 
@@ -29,8 +30,9 @@ export default function Footer(props) {
               </div>
 
               <p className="mb-7 text-base text-body-color mt-5">
-                Sed ut perspiciatis undmnis is iste natus error sit amet
-                voluptatem totam rem aperiam.
+                QubarTech is a software development company based in Bangladesh
+                run by a team of developers with the goal of providing the best
+                software solutions.
               </p>
             </div>
             {/* <div className="w-full px-4 sm:w-1/2 lg:w-2/12">
@@ -231,8 +233,8 @@ export default function Footer(props) {
                 <h4 className="mb-9 text-lg font-semibold text-dark">
                   Follow Us On
                 </h4>
-                <div className="mb-6 flex items-center">
-                  <a
+                <div className="mb-6 flex items-center gap-3">
+                  {/* <a
                     href="javascript:void(0)"
                     className="mr-3 flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5E5] text-dark hover:border-primary hover:bg-primary hover:text-white sm:mr-4 lg:mr-3 xl:mr-4"
                   >
@@ -283,9 +285,26 @@ export default function Footer(props) {
                     >
                       <path d="M13.0214 0H1.02084C0.453707 0 0 0.451613 0 1.01613V12.9839C0 13.5258 0.453707 14 1.02084 14H12.976C13.5432 14 13.9969 13.5484 13.9969 12.9839V0.993548C14.0422 0.451613 13.5885 0 13.0214 0ZM4.15142 11.9H2.08705V5.23871H4.15142V11.9ZM3.10789 4.3129C2.42733 4.3129 1.90557 3.77097 1.90557 3.11613C1.90557 2.46129 2.45002 1.91935 3.10789 1.91935C3.76577 1.91935 4.31022 2.46129 4.31022 3.11613C4.31022 3.77097 3.81114 4.3129 3.10789 4.3129ZM11.9779 11.9H9.9135V8.67097C9.9135 7.90323 9.89082 6.8871 8.82461 6.8871C7.73571 6.8871 7.57691 7.74516 7.57691 8.60323V11.9H5.51254V5.23871H7.53154V6.16452H7.55423C7.84914 5.62258 8.50701 5.08065 9.52785 5.08065C11.6376 5.08065 12.0232 6.43548 12.0232 8.2871V11.9H11.9779Z" />
                     </svg>
-                  </a>
+                  </a> */}
+
+                  <FollowUs
+                    icon="fa-brands fa-facebook-f"
+                    link="https://www.facebook.com/qubartech"
+                  />
+                  <FollowUs
+                    icon="fa-brands fa-linkedin-in"
+                    link="https://www.linkedin.com/company/qubartech/"
+                  />
+                  <FollowUs
+                    icon="fa-brands fa-twitter"
+                    link="https://twitter.com/QubarTech"
+                  />
+                  <FollowUs
+                    icon="fa-brands fa-instagram"
+                    liink="https://www.instagram.com/qubartech.inc/"
+                  />
                 </div>
-                <p className="text-base text-body-color">© 2023 Qubartech</p>
+                {/* <p className="text-base text-body-color">© 2023 Qubartech</p> */}
               </div>
             </div>
           </div>
@@ -374,6 +393,13 @@ export default function Footer(props) {
             </svg>
           </span>
         </div>
+        <span className="block text-sm text-gray-500 sm:text-center dark:text-gray-400">
+          © 2023{" "}
+          <Link href="/" className="hover:text-white">
+            Qubartech
+          </Link>
+          . All Rights Reserved.
+        </span>
       </footer>
     </>
   );
