@@ -22,7 +22,7 @@ module.exports = withMT({
       },
     },
     colors: {
-      mainColor: "#06ca9d",
+      mainColor: "#04ba90",
       secColor: "#e74c3c",
       darkColor: "#1f2937",
       primary: {

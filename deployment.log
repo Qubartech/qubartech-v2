@@ -1516,3 +1516,127 @@ To address all issues, run:
   npm audit fix
 
 Run `npm audit` for details.
+npm ERR! code EJSONPARSE
+npm ERR! path C:\Users\tahir\Desktop\Projects\Next js\qubartech-v2/package.json
+npm ERR! JSON.parse Unexpected token "}" (0x7D) in JSON at position 872 while parsing near "...tion\": \"^7.10.2\",\n  },\n  \"devDependencie..."
+npm ERR! JSON.parse Failed to parse JSON data.
+npm ERR! JSON.parse Note: package.json must be actual JSON, not just JavaScript.
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-14T19_03_26_984Z-debug-0.log
+npm ERR! code EJSONPARSE
+npm ERR! path C:\Users\tahir\Desktop\Projects\Next js\qubartech-v2/package.json
+npm ERR! JSON.parse Unexpected token "}" (0x7D) in JSON at position 872 while parsing near "...tion\": \"^7.10.2\",\n  },\n  \"devDependencie..."
+npm ERR! JSON.parse Failed to parse JSON data.
+npm ERR! JSON.parse Note: package.json must be actual JSON, not just JavaScript.
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-14T19_03_28_283Z-debug-0.log
+npm WARN ERESOLVE overriding peer dependency
+npm WARN While resolving: react-reconciler@0.20.4
+npm WARN Found: react@18.2.0
+npm WARN node_modules/react
+npm WARN   react@"18.2.0" from the root project
+npm WARN   46 more (@emotion/react, @emotion/styled, ...)
+npm WARN 
+npm WARN Could not resolve dependency:
+npm WARN peer react@"^16.0.0" from react-reconciler@0.20.4
+npm WARN node_modules/react-zdog/node_modules/react-reconciler
+npm WARN   react-reconciler@"^0.20.4" from react-zdog@1.0.11
+npm WARN   node_modules/react-zdog
+npm WARN 
+npm WARN Conflicting peer dependency: react@16.14.0
+npm WARN node_modules/react
+npm WARN   peer react@"^16.0.0" from react-reconciler@0.20.4
+npm WARN   node_modules/react-zdog/node_modules/react-reconciler
+npm WARN     react-reconciler@"^0.20.4" from react-zdog@1.0.11
+npm WARN     node_modules/react-zdog
+npm WARN tar TAR_ENTRY_ERROR EPERM: operation not permitted, unlink 'C:\Users\tahir\Desktop\Projects\Next js\qubartech-v2\node_modules\framer-motion\dist\framer-motion.dev.js.DELETE.f188712261386af382ca6bab3e5cf930'
+
+added 3 packages, changed 2 packages, and audited 1074 packages in 30s
+
+133 packages are looking for funding
+  run `npm fund` for details
+
+1 high severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm ERR! code ERESOLVE
+npm ERR! ERESOLVE could not resolve
+npm ERR! 
+npm ERR! While resolving: react-simple-horizontal-scroller@1.0.10
+npm ERR! Found: react@18.2.0
+npm ERR! node_modules/react
+npm ERR!   react@"18.2.0" from the root project
+npm ERR!   peer react@">=16.8.0" from @emotion/react@11.10.6
+npm ERR!   node_modules/@emotion/react
+npm ERR!     @emotion/react@"^11.10.6" from the root project
+npm ERR!     peer @emotion/react@"^11.0.0-rc.0" from @emotion/styled@11.10.6
+npm ERR!     node_modules/@emotion/styled
+npm ERR!       @emotion/styled@"^11.10.6" from the root project
+npm ERR!       3 more (@mui/material, @mui/styled-engine, @mui/system)
+npm ERR!     4 more (@mui/material, @mui/styled-engine, @mui/system, react-awesome-reveal)
+npm ERR!   45 more (@emotion/styled, ...)
+npm ERR! 
+npm ERR! Could not resolve dependency:
+npm ERR! peer react@"^16.13.0" from react-simple-horizontal-scroller@1.0.10
+npm ERR! node_modules/react-simple-horizontal-scroller
+npm ERR!   react-simple-horizontal-scroller@"^1.0.10" from the root project
+npm ERR! 
+npm ERR! Conflicting peer dependency: react@16.14.0
+npm ERR! node_modules/react
+npm ERR!   peer react@"^16.13.0" from react-simple-horizontal-scroller@1.0.10
+npm ERR!   node_modules/react-simple-horizontal-scroller
+npm ERR!     react-simple-horizontal-scroller@"^1.0.10" from the root project
+npm ERR! 
+npm ERR! Fix the upstream dependency conflict, or retry
+npm ERR! this command with --force or --legacy-peer-deps
+npm ERR! to accept an incorrect (and potentially broken) dependency resolution.
+npm ERR! 
+npm ERR! 
+npm ERR! For a full report see:
+npm ERR! C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-14T19_10_20_029Z-eresolve-report.txt
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-14T19_10_20_029Z-debug-0.log
+npm ERR! code ERESOLVE
+npm ERR! ERESOLVE could not resolve
+npm ERR! 
+npm ERR! While resolving: react-simple-horizontal-scroller@1.0.10
+npm ERR! Found: react@18.2.0
+npm ERR! node_modules/react
+npm ERR!   react@"18.2.0" from the root project
+npm ERR!   peer react@">=16.8.0" from @emotion/react@11.10.6
+npm ERR!   node_modules/@emotion/react
+npm ERR!     @emotion/react@"^11.10.6" from the root project
+npm ERR!     peer @emotion/react@"^11.0.0-rc.0" from @emotion/styled@11.10.6
+npm ERR!     node_modules/@emotion/styled
+npm ERR!       @emotion/styled@"^11.10.6" from the root project
+npm ERR!       3 more (@mui/material, @mui/styled-engine, @mui/system)
+npm ERR!     4 more (@mui/material, @mui/styled-engine, @mui/system, react-awesome-reveal)
+npm ERR!   46 more (@emotion/styled, ...)
+npm ERR! 
+npm ERR! Could not resolve dependency:
+npm ERR! peer react@"^16.13.0" from react-simple-horizontal-scroller@1.0.10
+npm ERR! node_modules/react-simple-horizontal-scroller
+npm ERR!   react-simple-horizontal-scroller@"^1.0.10" from the root project
+npm ERR! 
+npm ERR! Conflicting peer dependency: react@16.14.0
+npm ERR! node_modules/react
+npm ERR!   peer react@"^16.13.0" from react-simple-horizontal-scroller@1.0.10
+npm ERR!   node_modules/react-simple-horizontal-scroller
+npm ERR!     react-simple-horizontal-scroller@"^1.0.10" from the root project
+npm ERR! 
+npm ERR! Fix the upstream dependency conflict, or retry
+npm ERR! this command with --force or --legacy-peer-deps
+npm ERR! to accept an incorrect (and potentially broken) dependency resolution.
+npm ERR! 
+npm ERR! 
+npm ERR! For a full report see:
+npm ERR! C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-14T19_12_48_007Z-eresolve-report.txt
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-14T19_12_48_007Z-debug-0.log
