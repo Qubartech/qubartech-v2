@@ -30,7 +30,7 @@ export default function Footer(props) {
                   </div>
                 </div>
 
-                <p className="mb-7 text-base text-body-color mt-5">
+                <p className="mb-7 text-base text-body-color mt-5 text-gray-200 ">
                   QubarTech is a software development company based in
                   Bangladesh run by a team of developers with the goal of
                   providing the best software solutions.

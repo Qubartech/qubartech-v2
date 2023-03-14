@@ -7,7 +7,7 @@ import HaveQuestion from "./../haveQuestion/index";
 export default function AboutPage(props) {
   return (
     <>
-      <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-7 gap">
+      <div className="grid grid-cols-1 xl:grid-cols-2 items-center gap-7 gap">
         <div className="">
           <Image
             src={AboutImg}
@@ -18,7 +18,7 @@ export default function AboutPage(props) {
           />
         </div>
         <div>
-          <h1 className="mb-7 text-5xl font-bold">
+          <h1 className="mb-7 text-3xl lg:text-5xl font-bold">
             Take your business to the next level
           </h1>
           QubarTech is a software development company based in Bangladesh run by
