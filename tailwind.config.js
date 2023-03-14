@@ -18,6 +18,7 @@ module.exports = withMT({
         sans: ["Nunito Sans", ...defaultTheme.fontFamily.sans],
         ptSans: ["PT Sans", "sans-serif"],
         Poppins: ["Poppins", "sans-serif"],
+        Ubuntu: ['Ubuntu', "sans-serif"]
       },
     },
     colors: {

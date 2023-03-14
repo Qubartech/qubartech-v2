@@ -24,7 +24,7 @@ export const menuList = [
     name: "blog",
   },
   {
-    link: "/ourTeam",
+    link: "/ourteam",
     name: "Our Team",
   },
   {

@@ -6,16 +6,22 @@ import {
   Tooltip,
   Typography,
 } from "@material-tailwind/react";
+import Image from "next/image";
 import React from "react";
 import { Slide } from "react-awesome-reveal";
 
 export default function TeamCard(props) {
+  const Img = ({src}) => {
+    return src
+  }
+  
   return (
     <>
       <Slide direction="up" cascade triggerOnce damping="0.9">
         <Card className="w-full">
           <CardHeader floated={false} className="h-60 mx-2 my-2">
-            <img
+            <Image
+            loader = {Img}
               src="https://www.material-tailwind.com/_next/image?url=%2Fimg%2Fteam-3.jpg&w=1920&q=100"
               alt="profile-picture"
               className="h-full object-cover w-full"

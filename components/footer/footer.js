@@ -10,32 +10,33 @@ export default function Footer(props) {
   return (
     <>
       <footer className="relative z-10 bg-[#0f254e] dark:bg-darkColor text-white pt-16 pb-10 lg:pt-[70px] lg:pb-10 overflow-hidden">
-        <div className=" mx-auto px-5 lg:px-24 xl:px-32">
-          <div className="-mx-4 flex flex-wrap">
-            <div className="w-full px-4 sm:w-2/3 lg:w-3/12">
-              <div className="flex items-center">
-                <Image
-                  src={Logo}
-                  alt="logo"
-                  width={0}
-                  height={0}
-                  className="w-9"
-                />
-                <div className="ptSans text-2xl lg:text-2xl font-medium ml-2">
-                  <Link href="/">
-                    <span className="text-white">Qubar</span>
-                    <span className="text-[#E74C3C]">Tech</span>
-                  </Link>
+        <div className="px-5 lg:px-24 xl:px-32">
+          <div className="container mx-auto ">
+            <div className="-mx-4 flex flex-wrap">
+              <div className="w-full px-4 sm:w-2/3 lg:w-3/12">
+                <div className="flex items-center">
+                  <Image
+                    src={Logo}
+                    alt="logo"
+                    width={0}
+                    height={0}
+                    className="w-9"
+                  />
+                  <div className="ptSans text-2xl lg:text-2xl font-medium ml-2">
+                    <Link href="/">
+                      <span className="text-white">Qubar</span>
+                      <span className="text-[#E74C3C]">Tech</span>
+                    </Link>
+                  </div>
                 </div>
-              </div>
 
-              <p className="mb-7 text-base text-body-color mt-5">
-                QubarTech is a software development company based in Bangladesh
-                run by a team of developers with the goal of providing the best
-                software solutions.
-              </p>
-            </div>
-            {/* <div className="w-full px-4 sm:w-1/2 lg:w-2/12">
+                <p className="mb-7 text-base text-body-color mt-5">
+                  QubarTech is a software development company based in
+                  Bangladesh run by a team of developers with the goal of
+                  providing the best software solutions.
+                </p>
+              </div>
+              {/* <div className="w-full px-4 sm:w-1/2 lg:w-2/12">
               <div className="mb-10 w-full">
                 <h4 className="mb-9 text-lg font-semibold text-dark">
                   Resources
@@ -220,21 +221,21 @@ export default function Footer(props) {
                 <p className="text-base text-body-color">© 2023 Qubartech</p>
               </div>
             </div> */}
-            {/* <FooterList />
+              {/* <FooterList />
             <FooterList />
             <FooterList /> */}
 
-            {footerItems.map((item, idx) => (
-              <FooterList key={idx} items={item} />
-            ))}
+              {footerItems.map((item, idx) => (
+                <FooterList key={idx} items={item} />
+              ))}
 
-            <div className="w-full px-4 sm:w-1/2 lg:w-3/12">
-              <div className="mb-10 w-full">
-                <h4 className="mb-9 text-lg font-semibold text-dark">
-                  Follow Us On
-                </h4>
-                <div className="mb-6 flex items-center gap-3">
-                  {/* <a
+              <div className="w-full px-4 sm:w-1/2 lg:w-3/12">
+                <div className="mb-10 w-full">
+                  <h4 className="mb-9 text-lg font-semibold text-dark">
+                    Follow Us On
+                  </h4>
+                  <div className="mb-6 flex items-center gap-3">
+                    {/* <a
                     href="javascript:void(0)"
                     className="mr-3 flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5E5] text-dark hover:border-primary hover:bg-primary hover:text-white sm:mr-4 lg:mr-3 xl:mr-4"
                   >
@@ -287,24 +288,25 @@ export default function Footer(props) {
                     </svg>
                   </a> */}
 
-                  <FollowUs
-                    icon="fa-brands fa-facebook-f"
-                    link="https://www.facebook.com/qubartech"
-                  />
-                  <FollowUs
-                    icon="fa-brands fa-linkedin-in"
-                    link="https://www.linkedin.com/company/qubartech/"
-                  />
-                  <FollowUs
-                    icon="fa-brands fa-twitter"
-                    link="https://twitter.com/QubarTech"
-                  />
-                  <FollowUs
-                    icon="fa-brands fa-instagram"
-                    liink="https://www.instagram.com/qubartech.inc/"
-                  />
+                    <FollowUs
+                      icon="fa-brands fa-facebook-f"
+                      link="https://www.facebook.com/qubartech"
+                    />
+                    <FollowUs
+                      icon="fa-brands fa-linkedin-in"
+                      link="https://www.linkedin.com/company/qubartech/"
+                    />
+                    <FollowUs
+                      icon="fa-brands fa-twitter"
+                      link="https://twitter.com/QubarTech"
+                    />
+                    <FollowUs
+                      icon="fa-brands fa-instagram"
+                      liink="https://www.instagram.com/qubartech.inc/"
+                    />
+                  </div>
+                  {/* <p className="text-base text-body-color">© 2023 Qubartech</p> */}
                 </div>
-                {/* <p className="text-base text-body-color">© 2023 Qubartech</p> */}
               </div>
             </div>
           </div>
@@ -393,7 +395,7 @@ export default function Footer(props) {
             </svg>
           </span>
         </div>
-        <span className="block text-sm text-gray-500 sm:text-center dark:text-gray-400">
+        <span className="block text-sm text-gray-500 text-center dark:text-gray-400">
           © 2023{" "}
           <Link href="/" className="hover:text-white">
             Qubartech

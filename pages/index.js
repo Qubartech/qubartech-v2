@@ -7,22 +7,24 @@ import PageTitle from "../components/pageTitle";
 import WebSec from "../components/webDev";
 import ClientFeedBack from "./../components/clientFeedBack/index";
 import Header from "./../components/header/header";
+import PageLayout from "./../components/pageLayout";
 import Service from "./../components/service/service";
 
 export default function Home() {
   return (
     <>
       <PageTitle title="Home" />
-
-      <Header />
-      <Service />
-      <WebSec />
-      <AppDev />
-      <ChooseUs />
-      <HaveQuestion />
-      <ClientFeedBack />
-      <OurTeam />
-      <Faq />
+      <PageLayout>
+        <Header />
+        <Service />
+        <WebSec />
+        <AppDev />
+        <ChooseUs />
+        <HaveQuestion />
+        <ClientFeedBack />
+        <OurTeam />
+        <Faq />
+      </PageLayout>
 
       {/* <h1 className="text-3xl font-bold">Welcome to our website</h1>
       <p>
