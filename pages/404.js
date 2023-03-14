@@ -1,10 +1,12 @@
 import Link from "next/link";
 import React from "react";
 import PageLayout from "../components/pageLayout";
+import PageTitle from './../components/pageTitle';
 
 export default function PageNotFound() {
   return (
     <>
+    <PageTitle title="Page not found"/>
       <PageLayout>
         <section className="">
           <div className="py-12 px-4 mx-auto max-w-screen-xl lg:py-24 lg:px-6">

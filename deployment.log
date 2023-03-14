@@ -1423,3 +1423,34 @@ To address all issues, run:
   npm audit fix
 
 Run `npm audit` for details.
+npm WARN ERESOLVE overriding peer dependency
+npm WARN While resolving: react-reconciler@0.20.4
+npm WARN Found: react@18.2.0
+npm WARN node_modules/react
+npm WARN   react@"18.2.0" from the root project
+npm WARN   45 more (@emotion/react, @emotion/styled, ...)
+npm WARN 
+npm WARN Could not resolve dependency:
+npm WARN peer react@"^16.0.0" from react-reconciler@0.20.4
+npm WARN node_modules/react-zdog/node_modules/react-reconciler
+npm WARN   react-reconciler@"^0.20.4" from react-zdog@1.0.11
+npm WARN   node_modules/react-zdog
+npm WARN 
+npm WARN Conflicting peer dependency: react@16.14.0
+npm WARN node_modules/react
+npm WARN   peer react@"^16.0.0" from react-reconciler@0.20.4
+npm WARN   node_modules/react-zdog/node_modules/react-reconciler
+npm WARN     react-reconciler@"^0.20.4" from react-zdog@1.0.11
+npm WARN     node_modules/react-zdog
+
+up to date, audited 1071 packages in 8s
+
+133 packages are looking for funding
+  run `npm fund` for details
+
+1 high severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
