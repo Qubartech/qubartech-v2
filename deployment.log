@@ -1640,3 +1640,155 @@ npm ERR! C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-14T19_12_48_007Z-e
 
 npm ERR! A complete log of this run can be found in:
 npm ERR!     C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-14T19_12_48_007Z-debug-0.log
+npm ERR! code ERESOLVE
+npm ERR! ERESOLVE could not resolve
+npm ERR! 
+npm ERR! While resolving: react-simple-horizontal-scroller@1.0.10
+npm ERR! Found: react@18.2.0
+npm ERR! node_modules/react
+npm ERR!   react@"18.2.0" from the root project
+npm ERR!   peer react@">=16.8.0" from @emotion/react@11.10.6
+npm ERR!   node_modules/@emotion/react
+npm ERR!     @emotion/react@"^11.10.6" from the root project
+npm ERR!     peer @emotion/react@"^11.0.0-rc.0" from @emotion/styled@11.10.6
+npm ERR!     node_modules/@emotion/styled
+npm ERR!       @emotion/styled@"^11.10.6" from the root project
+npm ERR!       3 more (@mui/material, @mui/styled-engine, @mui/system)
+npm ERR!     4 more (@mui/material, @mui/styled-engine, @mui/system, react-awesome-reveal)
+npm ERR!   46 more (@emotion/styled, ...)
+npm ERR! 
+npm ERR! Could not resolve dependency:
+npm ERR! peer react@"^16.13.0" from react-simple-horizontal-scroller@1.0.10
+npm ERR! node_modules/react-simple-horizontal-scroller
+npm ERR!   react-simple-horizontal-scroller@"^1.0.10" from the root project
+npm ERR! 
+npm ERR! Conflicting peer dependency: react@16.14.0
+npm ERR! node_modules/react
+npm ERR!   peer react@"^16.13.0" from react-simple-horizontal-scroller@1.0.10
+npm ERR!   node_modules/react-simple-horizontal-scroller
+npm ERR!     react-simple-horizontal-scroller@"^1.0.10" from the root project
+npm ERR! 
+npm ERR! Fix the upstream dependency conflict, or retry
+npm ERR! this command with --force or --legacy-peer-deps
+npm ERR! to accept an incorrect (and potentially broken) dependency resolution.
+npm ERR! 
+npm ERR! 
+npm ERR! For a full report see:
+npm ERR! C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-14T20_46_13_728Z-eresolve-report.txt
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-14T20_46_13_728Z-debug-0.log
+npm ERR! code ERESOLVE
+npm ERR! ERESOLVE could not resolve
+npm ERR! 
+npm ERR! While resolving: react-simple-horizontal-scroller@1.0.10
+npm ERR! Found: react@18.2.0
+npm ERR! node_modules/react
+npm ERR!   react@"18.2.0" from the root project
+npm ERR!   peer react@">=16.8.0" from @emotion/react@11.10.6
+npm ERR!   node_modules/@emotion/react
+npm ERR!     @emotion/react@"^11.10.6" from the root project
+npm ERR!     peer @emotion/react@"^11.0.0-rc.0" from @emotion/styled@11.10.6
+npm ERR!     node_modules/@emotion/styled
+npm ERR!       @emotion/styled@"^11.10.6" from the root project
+npm ERR!       3 more (@mui/material, @mui/styled-engine, @mui/system)
+npm ERR!     4 more (@mui/material, @mui/styled-engine, @mui/system, react-awesome-reveal)
+npm ERR!   46 more (@emotion/styled, ...)
+npm ERR! 
+npm ERR! Could not resolve dependency:
+npm ERR! peer react@"^16.13.0" from react-simple-horizontal-scroller@1.0.10
+npm ERR! node_modules/react-simple-horizontal-scroller
+npm ERR!   react-simple-horizontal-scroller@"^1.0.10" from the root project
+npm ERR! 
+npm ERR! Conflicting peer dependency: react@16.14.0
+npm ERR! node_modules/react
+npm ERR!   peer react@"^16.13.0" from react-simple-horizontal-scroller@1.0.10
+npm ERR!   node_modules/react-simple-horizontal-scroller
+npm ERR!     react-simple-horizontal-scroller@"^1.0.10" from the root project
+npm ERR! 
+npm ERR! Fix the upstream dependency conflict, or retry
+npm ERR! this command with --force or --legacy-peer-deps
+npm ERR! to accept an incorrect (and potentially broken) dependency resolution.
+npm ERR! 
+npm ERR! 
+npm ERR! For a full report see:
+npm ERR! C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-16T13_01_15_180Z-eresolve-report.txt
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-16T13_01_15_180Z-debug-0.log
+npm ERR! code ERESOLVE
+npm ERR! ERESOLVE could not resolve
+npm ERR! 
+npm ERR! While resolving: react-simple-horizontal-scroller@1.0.10
+npm ERR! Found: react@18.2.0
+npm ERR! node_modules/react
+npm ERR!   react@"18.2.0" from the root project
+npm ERR!   peer react@">=16.8.0" from @emotion/react@11.10.6
+npm ERR!   node_modules/@emotion/react
+npm ERR!     @emotion/react@"^11.10.6" from the root project
+npm ERR!     peer @emotion/react@"^11.0.0-rc.0" from @emotion/styled@11.10.6
+npm ERR!     node_modules/@emotion/styled
+npm ERR!       @emotion/styled@"^11.10.6" from the root project
+npm ERR!       3 more (@mui/material, @mui/styled-engine, @mui/system)
+npm ERR!     4 more (@mui/material, @mui/styled-engine, @mui/system, react-awesome-reveal)
+npm ERR!   46 more (@emotion/styled, ...)
+npm ERR! 
+npm ERR! Could not resolve dependency:
+npm ERR! peer react@"^16.13.0" from react-simple-horizontal-scroller@1.0.10
+npm ERR! node_modules/react-simple-horizontal-scroller
+npm ERR!   react-simple-horizontal-scroller@"^1.0.10" from the root project
+npm ERR! 
+npm ERR! Conflicting peer dependency: react@16.14.0
+npm ERR! node_modules/react
+npm ERR!   peer react@"^16.13.0" from react-simple-horizontal-scroller@1.0.10
+npm ERR!   node_modules/react-simple-horizontal-scroller
+npm ERR!     react-simple-horizontal-scroller@"^1.0.10" from the root project
+npm ERR! 
+npm ERR! Fix the upstream dependency conflict, or retry
+npm ERR! this command with --force or --legacy-peer-deps
+npm ERR! to accept an incorrect (and potentially broken) dependency resolution.
+npm ERR! 
+npm ERR! 
+npm ERR! For a full report see:
+npm ERR! C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-16T13_02_28_628Z-eresolve-report.txt
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-16T13_02_28_628Z-debug-0.log
+npm ERR! code ERESOLVE
+npm ERR! ERESOLVE could not resolve
+npm ERR! 
+npm ERR! While resolving: react-simple-horizontal-scroller@1.0.10
+npm ERR! Found: react@18.2.0
+npm ERR! node_modules/react
+npm ERR!   react@"18.2.0" from the root project
+npm ERR!   peer react@">=16.8.0" from @emotion/react@11.10.6
+npm ERR!   node_modules/@emotion/react
+npm ERR!     @emotion/react@"^11.10.6" from the root project
+npm ERR!     peer @emotion/react@"^11.0.0-rc.0" from @emotion/styled@11.10.6
+npm ERR!     node_modules/@emotion/styled
+npm ERR!       @emotion/styled@"^11.10.6" from the root project
+npm ERR!       3 more (@mui/material, @mui/styled-engine, @mui/system)
+npm ERR!     4 more (@mui/material, @mui/styled-engine, @mui/system, react-awesome-reveal)
+npm ERR!   46 more (@emotion/styled, ...)
+npm ERR! 
+npm ERR! Could not resolve dependency:
+npm ERR! peer react@"^16.13.0" from react-simple-horizontal-scroller@1.0.10
+npm ERR! node_modules/react-simple-horizontal-scroller
+npm ERR!   react-simple-horizontal-scroller@"^1.0.10" from the root project
+npm ERR! 
+npm ERR! Conflicting peer dependency: react@16.14.0
+npm ERR! node_modules/react
+npm ERR!   peer react@"^16.13.0" from react-simple-horizontal-scroller@1.0.10
+npm ERR!   node_modules/react-simple-horizontal-scroller
+npm ERR!     react-simple-horizontal-scroller@"^1.0.10" from the root project
+npm ERR! 
+npm ERR! Fix the upstream dependency conflict, or retry
+npm ERR! this command with --force or --legacy-peer-deps
+npm ERR! to accept an incorrect (and potentially broken) dependency resolution.
+npm ERR! 
+npm ERR! 
+npm ERR! For a full report see:
+npm ERR! C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-16T13_02_26_399Z-eresolve-report.txt
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-03-16T13_02_26_399Z-debug-0.log

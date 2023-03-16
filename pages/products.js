@@ -3,7 +3,7 @@ import PageTitle from "./../components/pageTitle";
 import PageHeader from './../components/pageHeader';
 import PageLayout from './../components/pageLayout';
 
-export default function Products(props) {
+export default function Products() {
   return (
     <>
       <PageTitle title="Products" />

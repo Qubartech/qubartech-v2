@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@bitc/cnad": "^1.1.0",
+    "@emailjs/browser": "^3.10.0",
     "@emotion/react": "^11.10.6",
     "@emotion/styled": "^11.10.6",
     "@heroicons/react": "^2.0.16",
@@ -29,7 +30,8 @@
     "react-simple-horizontal-scroller": "^1.0.10",
     "react-slick": "^0.29.0",
     "react-toggle-dark-mode": "^1.1.1",
-    "slick-carousel": "^1.8.1"
+    "slick-carousel": "^1.8.1",
+    "sweetalert": "^2.1.2"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.13",

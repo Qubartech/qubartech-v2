@@ -4,7 +4,7 @@ import PageLayout from "./../components/pageLayout";
 import PageTitle from "./../components/pageTitle";
 import ProjectPage from "./../components/pages/project/index";
 
-export default function Projects(props) {
+export default function Projects() {
   return (
     <>
       <PageTitle title="Projects" />

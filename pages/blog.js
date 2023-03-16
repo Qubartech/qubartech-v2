@@ -3,7 +3,7 @@ import PageTitle from './../components/pageTitle';
 import PageHeader from './../components/pageHeader';
 import PageLayout from './../components/pageLayout';
 
-export default function Blog(props) {
+export default function Blog() {
   return (
     <>
       <PageTitle title="Blog" />
