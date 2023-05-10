@@ -7,23 +7,7 @@ import useWindowDimensions from "../../hook/getWindowDimensions";
 import { menuList } from "./menuList";
 import MobileDrawer from "./mobileDrawer";
 
-export default function Navbar() {
-  // const [theme, setTheme] = useState(localStorage.getItem("theme"));
-
-  // const colorTheme = theme === "dark" ? "light" : "dark";
-
-  const toggleDarkMode = () => {
-    // setTheme(colorTheme);
-  };
-
-  // useEffect(() => {
-  //   const root = document.documentElement;
-  //   root.classList.remove(colorTheme);
-  //   root.classList.add(theme === undefined ? "dark" : theme);
-
-  //   localStorage.setItem("theme", theme === undefined ? "dark" : theme);
-  // }, [colorTheme, theme])
-
+export default function Navbar({ theme, toggleDarkMode, loading }) {
   const { width } = useWindowDimensions();
   const [isSidebarOpen, setSidebarOpen] = useState(width > 768);
 
@@ -57,11 +41,13 @@ export default function Navbar() {
               ))}
             </div>
 
-            <DarkModeSwitch
-              checked={false}
-              onChange={toggleDarkMode}
-              size={20}
-            />
+            {loading && (
+              <DarkModeSwitch
+                checked={theme === "dark" ? true : false}
+                onChange={toggleDarkMode}
+                size={19}
+              />
+            )}
 
             <div className="lg:hidden" onClick={toggleSidebar}>
               <i class="bx bx-menu-alt-left text-3xl"></i>
