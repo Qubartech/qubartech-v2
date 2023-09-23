@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import NextTopLoader from "nextjs-toploader";
 import React, { useState } from "react";
 import { DarkModeSwitch } from "react-toggle-dark-mode";
 import Logo from "../../assets/images/logo_circle.svg";
@@ -54,6 +55,17 @@ export default function Navbar({ theme, toggleDarkMode, loading }) {
             </div>
 
             <MobileDrawer setSidebar={setSidebarOpen} isOpen={isSidebarOpen} />
+            <NextTopLoader
+              color="#04ba90"
+              initialPosition={0.08}
+              crawlSpeed={500}
+              height={3}
+              crawl={true}
+              showSpinner={false}
+              easing="ease"
+              speed={200}
+              shadow="0 0 10px #2299DD,0 0 5px #2299DD"
+            />
           </div>
         </div>
       </div>
