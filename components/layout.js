@@ -25,7 +25,7 @@ export default function Layout({ children }) {
           toggleDarkMode={toggleDarkMode}
           loading={mounted}
         />
-        <div className="dark:text-white bg-gray-50 dark:bg-[#111827] transition-all overflow-hidden font-Ubuntu">
+        <div className="dark:text-white bg-gray-100 dark:bg-[#111827] transition-all overflow-hidden font-Ubuntu">
           <div className="mt-20">{children}</div>
         </div>
         <Footer />

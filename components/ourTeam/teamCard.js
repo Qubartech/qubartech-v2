@@ -21,8 +21,8 @@ export default function TeamCard(props) {
         <Card className="w-full">
           <CardHeader floated={false} className="h-60 mx-2 my-2">
             <Image
-            loader = {Img}
-              src="https://www.material-tailwind.com/_next/image?url=%2Fimg%2Fteam-3.jpg&w=1920&q=100"
+              loader={Img}
+              src="https://i.ibb.co/phyw7q8/picture-profile-icon-male-icon-human-or-people-sign-and-symbol-free-vector.jpg"
               alt="profile-picture"
               className="h-full object-cover w-full"
               width={0}
