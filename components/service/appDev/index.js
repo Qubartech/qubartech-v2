@@ -1,8 +1,8 @@
 import Image from "next/image";
 import React from "react";
-import AppDevImg from "../../assets/images/gif/appDev.gif";
-import Title from "../title";
-import ListButton from "./../listButton";
+import AppDevImg from "@/assets/images/gif/appDev.gif";
+import Title from "@/components/title";
+import ListButton from "@/components/listButton";
 
 export default function AppDev(props) {
   return (

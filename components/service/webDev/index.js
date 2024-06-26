@@ -1,8 +1,8 @@
 import Image from "next/image";
 import React from "react";
-import WebImg from "../../assets/images/gif/Web-design-5.gif";
-import ListButton from "../listButton";
-import Title from "../title";
+import WebImg from "@/assets/images/gif/Web-design-5.gif";
+import ListButton from "@/components/listButton";
+import Title from "@/components/title";
 
 export default function WebSec() {
   return (
