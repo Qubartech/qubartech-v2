@@ -13,8 +13,8 @@ export default function Home() {
   return (
     <>
       <PageTitle title="Home" />
+      <Header />
       <PageLayout>
-        <Header />
         <Welcome/>
         <Service />
         <ChooseUs />
