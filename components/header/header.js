@@ -9,7 +9,7 @@ export default function Header() {
   const { height, width } = useWindowDimensions();
 
   return (
-    <div className="bg-green-50 dark:bg-[#161a19]">
+    <div className="bg-green-50 bg-gradient-to-t from-gray-100 to-green-100 dark:bg-[#161a19] dark:bg-gradient-to-t dark:from-[#111827] dark:to-[#161a19]">
       <PageLayout>
         <div
           className={`grid lg:grid-cols-12 grid-col-2 overflow-hidden ${
