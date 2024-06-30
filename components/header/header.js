@@ -9,17 +9,18 @@ export default function Header() {
   const { height, width } = useWindowDimensions();
 
   return (
-    <div className="bg-green-50">
+    <div className="bg-green-50 dark:bg-[#161a19]">
       <PageLayout>
         <div
           className={`grid lg:grid-cols-12 grid-col-2 overflow-hidden ${
             height > 694 && width > 992 && "h-[calc(100vh-100px)]"
           }`}
         >
-          <div className="lg:col-span-7 flex items-center lg:w-[660px] text-center lg:text-left mb-4">
+          <div className="lg:col-span-7 flex items-center xl:max-w-[660px] text-center lg:text-left mb-4">
             <div className="flex items-center lg:items-start flex-col">
               <div className="md:text-[60px] text-[30px] font-light uppercase">
-                Qubartech is for a more secure environment
+                <span class="text-mainColor font-medium">Qubartech</span> is for
+                a more secure environment
               </div>
               <p className="py-6 text-gray-700">
                 Lorem ipsum dolor sit, amet consectetur adipisicing elit.
