@@ -10,7 +10,8 @@ import Image from "next/image";
 import React from "react";
 import { Slide } from "react-awesome-reveal";
 
-export default function TeamCard(props) {
+export default function TeamCard({member}) {
+  const {name, position, image} = member || {};
   const Img = ({src}) => {
     return src
   }
@@ -22,7 +23,7 @@ export default function TeamCard(props) {
           <CardHeader floated={false} className="h-60 mx-2 my-2">
             <Image
               loader={Img}
-              src="https://i.ibb.co/phyw7q8/picture-profile-icon-male-icon-human-or-people-sign-and-symbol-free-vector.jpg"
+              src= {image === "" ? "https://i.ibb.co/phyw7q8/picture-profile-icon-male-icon-human-or-people-sign-and-symbol-free-vector.jpg" : image}
               alt="profile-picture"
               className="h-full object-cover w-full"
               width={0}
@@ -31,17 +32,17 @@ export default function TeamCard(props) {
           </CardHeader>
           <CardBody className="text-center p-4">
             <Typography variant="h4" color="blue-gray" className="mb-2">
-              Natalie Paisley
+              {name}
             </Typography>
             <Typography
               color="blue"
               className="text-sm font-medium text-mainColor"
               textGradient
             >
-              CEO / Co-Founder
+              {position}
             </Typography>
           </CardBody>
-          <CardFooter className="flex justify-center gap-7 pt-1">
+          {/* <CardFooter className="flex justify-center gap-7 pt-1">
             <Tooltip content="Like">
               <Typography
                 as="a"
@@ -75,7 +76,7 @@ export default function TeamCard(props) {
                 <i className="fab fa-instagram" />
               </Typography>
             </Tooltip>
-          </CardFooter>
+          </CardFooter> */}
         </Card>
       </Slide>
     </>
