@@ -11,7 +11,7 @@ export default function Footer(props) {
     <>
       <footer className="relative z-10 bg-[#0f254e] dark:bg-darkColor text-white pt-16 pb-10 lg:pt-[70px] lg:pb-10 overflow-hidden">
         <div className="px-5 lg:px-24 xl:px-32">
-          <div className="container mx-auto ">
+          <div className="max-w-screen-3xl mx-auto ">
             <div className="-mx-4 flex flex-wrap">
               <div className="w-full px-4 sm:w-2/3 lg:w-3/12">
                 <div className="flex items-center">
