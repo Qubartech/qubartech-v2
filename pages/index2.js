@@ -4,10 +4,10 @@ import HaveQuestion from "../components/haveQuestion";
 import OurTeam from "../components/ourTeam";
 import PageTitle from "../components/pageTitle";
 import Welcome from "../components/welcome";
-import ClientFeedBack from "./../components/clientFeedBack/index";
-import Header from "./../components/header/header";
-import PageLayout from "./../components/pageLayout";
-import Service from "./../components/service/service";
+import ClientFeedBack from "../components/clientFeedBack/index";
+import Header from "../components/header/header";
+import PageLayout from "../components/pageLayout";
+import Service from "../components/service/service";
 
 export default function Home() {
   return (

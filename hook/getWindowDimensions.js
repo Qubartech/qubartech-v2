@@ -1,12 +1,11 @@
-// import { useState, useEffect } from 'react';
-
+"use client";
 import { useEffect, useState } from "react";
 
 // Hook
 function useWindowDimensions() {
   const [windowSize, setWindowSize] = useState({
-    width: undefined,
-    height: undefined,
+    width: 1024,
+    height: 768,
   });
 
   useEffect(() => {
@@ -23,6 +22,7 @@ function useWindowDimensions() {
 
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
   return windowSize;
 }
 
