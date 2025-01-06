@@ -1,28 +1,28 @@
-import ChooseUs from "../components/chooseUs";
-import Faq from "../components/faq";
-import HaveQuestion from "../components/haveQuestion";
-import OurTeam from "../components/ourTeam";
-import PageTitle from "../components/pageTitle";
-import Welcome from "../components/welcome";
-import ClientFeedBack from "../components/clientFeedBack/index";
-import Header from "../components/header/header";
-import PageLayout from "../components/pageLayout";
-import Service from "../components/service/service";
+import PageTitle from "@/components/pageTitle";
+import Header from "@/components/header/header";
+import PageLayout from "@/components/pageLayout";
+import Welcome from "@/components/welcome";
+import Service from "@/components/service/service";
+import ChooseUs from "@/components/chooseUs";
+import HaveQuestion from "@/components/haveQuestion";
+import ClientFeedBack from "@/components/clientFeedBack";
+import OurTeam from "@/components/ourTeam";
+import Faq from "@/components/faq";
 
 export default function Home() {
   return (
     <>
       <PageTitle title="Home" />
       <Header />
-      {/* <PageLayout>
+      <PageLayout>
         <Welcome/>
         <Service />
         <ChooseUs />
         <HaveQuestion />
-        <ClientFeedBack />
+        {/* <ClientFeedBack /> */}
         <OurTeam />
         <Faq />
-      </PageLayout> */}
+      </PageLayout>
 
       {/* <h1 className="text-3xl font-bold">Welcome to our website</h1>
       <p>
