@@ -1,3 +1,4 @@
+"use client"
 import { AnimatePresence } from "framer-motion";
 import React, { useState } from "react";
 // import { Fade } from "react-reveal";

@@ -1,3 +1,4 @@
+"use clint"
 import emailjs from "@emailjs/browser";
 import React, { useRef, useState } from "react";
 

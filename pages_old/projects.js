@@ -1,8 +1,7 @@
-import React from "react";
-import PageHeader from "./../components/pageHeader";
-import PageLayout from "./../components/pageLayout";
-import PageTitle from "./../components/pageTitle";
-import ProjectPage from "./../components/pages/project/index";
+import PageHeader from "../components/pageHeader";
+import PageLayout from "../components/pageLayout";
+import PageTitle from "../components/pageTitle";
+import ProjectPage from "../components/pages/project/index";
 
 export default function Projects() {
   return (
