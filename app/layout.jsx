@@ -72,7 +72,11 @@ export default function RootLayout({ children }) {
           src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"
           async
         ></script>
-        <script src="https://kit.fontawesome.com/b4ed653758.js" crossorigin="anonymous"></script>
+        <script
+          src="https://kit.fontawesome.com/b4ed653758.js"
+          aria-hidden
+          async
+        ></script>
       </head>
 
       <body className="relative">
