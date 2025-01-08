@@ -48,7 +48,7 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const theme = "dark";
+  const theme = "light";
 
   return (
     <html className={theme} lang="en" style={{ colorScheme: theme }}>
@@ -72,15 +72,11 @@ export default function RootLayout({ children }) {
           src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"
           async
         ></script>
-        <script
-          src="https://kit.fontawesome.com/f70f4c2534.js"
-          aria-hidden
-          async
-        ></script>
+        <script src="https://kit.fontawesome.com/b4ed653758.js" crossorigin="anonymous"></script>
       </head>
 
       <body className="relative">
-        <AppThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <AppThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <LayoutComponent>{children}</LayoutComponent>
         </AppThemeProvider>
 
