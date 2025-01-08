@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 // import Navbar from "./Navigation/Nav";
 import { setCookie } from "cookies-next";
+import CustomLayout from "../components/layout";
 
 export default function Layout({ children }) {
   const { theme, setTheme } = useTheme();
@@ -42,7 +43,9 @@ export default function Layout({ children }) {
           toggleDarkMode={toggleDarkMode}
           loading={mounted}
         /> */}
-        {children}
+        <CustomLayout>
+          {children}
+        </CustomLayout>
         {/* <Footer /> */}
 
         <button
