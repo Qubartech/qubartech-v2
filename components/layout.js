@@ -1,9 +1,10 @@
+"use client"
 import React, { useEffect, useState } from "react";
 import Footer from "./footer/footer";
 import Navbar from "./navigation/navbar";
 import { useTheme } from "next-themes";
 
-export default function Layout({ children }) {
+export default function CustomLayout({ children }) {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 

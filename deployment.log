@@ -1882,3 +1882,7 @@ npm ERR! A complete log of this run can be found in:
 npm ERR!     C:\Users\tahir\AppData\Local\npm-cache\_logs\2023-05-10T18_33_30_190Z-debug-0.log
 ================== 
 [Thu May 11 2023 0:33:32]:: Restarting server 
+[Sat Jan 04 2025 23:36:40]:: installing dependencies
+[Sat Jan 04 2025 23:36:42]:: installing dependencies
+[Wed Jan 08 2025 21:50:35]:: npm not found in the specify path
+[Wed Jan 08 2025 22:1:31]:: npm not found in the specify path

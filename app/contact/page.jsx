@@ -1,8 +1,7 @@
-import React from "react";
-import PageHeader from "./../components/pageHeader";
-import PageLayout from "./../components/pageLayout";
-import PageTitle from "./../components/pageTitle";
-import ContactUs from './../components/pages/contact/index';
+import PageHeader from "@/components/pageHeader";
+import PageLayout from "@/components/pageLayout";
+import ContactUs from "@/components/pages/contact";
+import PageTitle from "@/components/pageTitle";
 
 export default function Contact() {
   return (

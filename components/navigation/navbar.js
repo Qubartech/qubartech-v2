@@ -1,3 +1,4 @@
+"use clint"
 import Image from "next/image";
 import Link from "next/link";
 import NextTopLoader from "nextjs-toploader";
@@ -51,7 +52,7 @@ export default function Navbar({ theme, toggleDarkMode, loading }) {
             )}
 
             <div className="lg:hidden" onClick={toggleSidebar}>
-              <i class="bx bx-menu-alt-left text-3xl"></i>
+              <i className="bx bx-menu-alt-left text-3xl"></i>
             </div>
 
             <MobileDrawer setSidebar={setSidebarOpen} isOpen={isSidebarOpen} />

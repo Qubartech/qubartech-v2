@@ -1,3 +1,4 @@
+"use client"
 import { Button } from "@material-tailwind/react";
 import Image from "next/image";
 import React from "react";
@@ -19,7 +20,7 @@ export default function Header() {
           <div className="lg:col-span-7 flex items-center xl:max-w-[660px] text-center lg:text-left mb-4">
             <div className="flex items-center lg:items-start flex-col">
               <div className="md:text-[60px] text-[30px] font-light uppercase">
-                <span class="text-mainColor font-medium">Qubartech</span> is for
+                <span className="text-mainColor font-medium">Qubartech</span> is for
                 a more secure environment
               </div>
               <p className="py-6 text-gray-700">

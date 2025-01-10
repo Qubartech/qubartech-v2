@@ -1,8 +1,7 @@
-import React from "react";
-import PageTitle from "../components/pageTitle";
-import PageHeader from './../components/pageHeader';
-import PageLayout from './../components/pageLayout';
-import TeamCard from "../components/ourTeam/teamCard";
+import TeamCard from "@/components/ourTeam/teamCard";
+import PageHeader from "@/components/pageHeader";
+import PageLayout from "@/components/pageLayout";
+import PageTitle from "@/components/pageTitle";
 import teamMember from "@/utils/teamMember";
 
 export default function OurTeam() {

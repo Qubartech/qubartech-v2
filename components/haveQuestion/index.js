@@ -1,3 +1,4 @@
+"use client"
 import { Button } from "@material-tailwind/react";
 import React from "react";
 import { Slide } from "react-awesome-reveal";

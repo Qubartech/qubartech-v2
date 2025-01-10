@@ -1,7 +1,6 @@
 import Link from "next/link";
-import React from "react";
 import PageLayout from "../components/pageLayout";
-import PageTitle from './../components/pageTitle';
+import PageTitle from '../components/pageTitle';
 
 export default function PageNotFound() {
   return (
