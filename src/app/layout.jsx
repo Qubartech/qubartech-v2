@@ -5,11 +5,11 @@ import AppThemeProvider from "@/context/ThemeProvider";
 // import { cookies } from "next/headers";
 
 export const metadata = {
-  title: "Tahir Ahmad - Portfolio",
-  description: `Hello! I Am ${process.env.name}. I am a full stack web developer.As a seasoned full-stack web developer, I've embarked on a journey that began in 2020, initially focusing on front-end technologies. Over time, I honed my skills in HTML5, CSS3 (with animations), Bootstrap, JavaScript, jQuery, React.js, Redux, and Next.js. In 2023, driven by a desire to broaden my expertise, I ventured into back-end development, embracing Ruby on Rails and Ruby. This transition allowed me to build robust server-side applications, manage databases, and seamlessly integrate APIs. Throughout my journey, I've remained committed to clean coding practices, ensuring that every project I undertake delivers optimal performance and scalability. My active participation in open-source projects on GitHub reflects my dedication to collaboration and innovation within the development community. With a passion for both front-end creativity and back-end architecture, I strive to exceed expectations and drive progress in every project I undertake.`,
-  author: `Qubartech, ${process.env.name}, Tahir Ahmad`,
+  title: "Qubartech",
+  description: `QubarTech is a software development company based in Bangladesh run by a team of developers with the goal of providing the best software solutions for individuals or businesses. We are dedicated and focused on developing the best quality and robust software for our local and international clients. `,
+  author: `Qubartech`,
   keywords: [
-    `Qubartech, tech, tech company, technology, Tahir Ahmad, ${process.env.name}, ${process.env.fullName} portfolio, portfolio`,
+    `Qubartech, tech, tech company, technology, software, software development, software company, software development company, web development, web development company, mobile app development, mobile app development company, web design, web design company, web design and development, web design and development company, web design and development agency, web design agency, web development agency, mobile app development agency, mobile app development agency, software development agency, software development agency, software development company in bangladesh, web development company in bangladesh, mobile app development company in bangladesh, web design company in bangladesh, web design and development company in bangladesh, web design and development agency in bangladesh, web design agency in bangladesh, web development agency in bangladesh, mobile app development agency in bangladesh, mobile app development agency in bangladesh, software development agency in bangladesh, software development agency in bangladesh`,
   ],
   icons: {
     icon: [
@@ -63,7 +63,7 @@ export default function RootLayout({ children }) {
           name="google-site-verification"
           content="KeGYsmT-gRaWpvGnbyqjjx0dyF5hMFJHj5Piue9WcYI"
         />
-        <title>Tahir Ahmad - Portfolio</title>
+        <title>Qubartech - Software Company</title>
         <link
           href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
           rel="stylesheet"

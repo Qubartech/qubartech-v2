@@ -2,10 +2,10 @@ import { ThemeProvider } from "next-themes";
 import { Provider } from "react-redux";
 import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
-import { store } from "../app/store";
 import "../assets/css/blur.css";
 import "../assets/css/global.css";
 import Layout from "../components/layout";
+import { store } from "../app/store";
 
 function MyApp({ Component, pageProps }) {
   return (
