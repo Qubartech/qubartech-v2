@@ -2,7 +2,7 @@
 import "@/assets/css/global.scss";
 import LayoutComponent from "@/components/LayoutComponent";
 import AppThemeProvider from "@/context/ThemeProvider";
-// import { cookies } from "next/headers";
+import { cookies } from 'next/headers'
 
 export const metadata = {
   title: "Qubartech",
@@ -47,8 +47,11 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
-  const theme = "light";
+export default async function RootLayout({ children }) {
+  const cookieStore = await cookies()
+  const theme = cookieStore?.get("__theme__")?.value || "dark";
+
+  // const theme = cookies().get("__theme__")?.value || "dark";
 
   return (
     <html className={theme} lang="en" style={{ colorScheme: theme }}>
@@ -80,7 +83,7 @@ export default function RootLayout({ children }) {
       </head>
 
       <body className="relative">
-        <AppThemeProvider attribute="class" defaultTheme="light" enableSystem>
+        <AppThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <LayoutComponent>{children}</LayoutComponent>
         </AppThemeProvider>
 

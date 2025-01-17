@@ -16,7 +16,7 @@ function AppThemeProviderHelper() {
   const { theme } = useTheme();
 
   useEffect(() => {
-    setCookie("__theme__", theme, {
+    setCookie("theme", theme, {
       expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 365),
       path: "/",
     });
