@@ -11,7 +11,12 @@ import MobileDrawer from "./mobileDrawer";
 
 export default function Navbar({ theme, toggleDarkMode, loading }) {
   const { width } = useWindowDimensions();
-  const [isSidebarOpen, setSidebarOpen] = useState(width > 768);
+  const [isSidebarOpen, setSidebarOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const toggleSidebar = () => {
     setSidebarOpen(!isSidebarOpen);
@@ -55,7 +60,7 @@ export default function Navbar({ theme, toggleDarkMode, loading }) {
               <i className="bx bx-menu-alt-left text-3xl"></i>
             </div>
 
-            <MobileDrawer setSidebar={setSidebarOpen} isOpen={isSidebarOpen} />
+            <MobileDrawer setSidebar={setSidebarOpen} isOpen={isMounted ? isSidebarOpen : false} />
             <NextTopLoader
               color="#04ba90"
               initialPosition={0.08}
