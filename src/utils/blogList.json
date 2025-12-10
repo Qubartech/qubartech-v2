@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Coroutines vs. Callbacks: The Similarity",
+    "author": "Rafiul Islam",
+    "authorUrl": "https://hashnode.com/@rafilul587",
+    "url": "https://blog.qubartech.com/coroutines-vs-callbacks-the-similarity",
+    "category": "Android",
+    "readTime": "5 min read",
+    "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop",
+    "description": "Exploring the similarities and differences between coroutines and callbacks in Android development.",
+    "date": "2024-12-01"
+  },
+  {
+    "id": 2,
+    "title": "What is Dispatcher, Thread and Threadpool?",
+    "author": "Rafiul Islam",
+    "authorUrl": "https://hashnode.com/@rafilul587",
+    "url": "https://blog.qubartech.com/what-is-dispatcher-thread-and-threadpool",
+    "category": "Android",
+    "readTime": "6 min read",
+    "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop",
+    "description": "Understanding Dispatchers, Threads, and Thread pools in Kotlin coroutines.",
+    "date": "2024-11-28"
+  },
+  {
+    "id": 3,
+    "title": "Why coroutines is so popular why there was no solution like this before in Android?",
+    "author": "Rafiul Islam",
+    "authorUrl": "https://hashnode.com/@rafilul587",
+    "url": "https://blog.qubartech.com/why-coroutines-is-so-popular-why-there-was-no-solution-like-this-before-in-android",
+    "category": "Android",
+    "readTime": "7 min read",
+    "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop",
+    "description": "Why Kotlin coroutines became the go-to solution for asynchronous programming in Android.",
+    "date": "2024-11-25"
+  },
+  {
+    "id": 4,
+    "title": "What is suspension in coroutines and how it works?",
+    "author": "Rafiul Islam",
+    "authorUrl": "https://hashnode.com/@rafilul587",
+    "url": "https://blog.qubartech.com/what-is-suspension-in-coroutines-and-how-it-works",
+    "category": "Android",
+    "readTime": "6 min read",
+    "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop",
+    "description": "Deep dive into how suspension works in Kotlin coroutines.",
+    "date": "2024-11-20"
+  },
+  {
+    "id": 5,
+    "title": "Deep Dive into Kotlin Coroutines, Threads, and Suspension",
+    "author": "Rafiul Islam",
+    "authorUrl": "https://hashnode.com/@rafilul587",
+    "url": "https://blog.qubartech.com/deep-dive-into-kotlin-coroutines-threads-and-suspension",
+    "category": "Kotlin",
+    "readTime": "10 min read",
+    "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop",
+    "description": "Comprehensive guide covering Kotlin coroutines, threading model, and suspension mechanics.",
+    "date": "2024-11-15"
+  },
+  {
+    "id": 6,
+    "title": "What is Android app development? How to start?",
+    "author": "Rafiul Islam",
+    "authorUrl": "https://hashnode.com/@rafilul587",
+    "url": "https://blog.qubartech.com/what-is-android-app-development-how-to-start",
+    "category": "Android",
+    "readTime": "8 min read",
+    "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop",
+    "description": "Beginner's guide to getting started with Android app development.",
+    "date": "2024-11-10"
+  }
+]

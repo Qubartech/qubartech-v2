@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1,
+    "name": "PlayQue - Track Playlists",
+    "category": "productivity",
+    "description": "A productivity app to track your long list of favorite playlists. Get motivated to watch/complete educational and tech playlists while tracking your progress.",
+    "features": [
+      "Add playlists via URL or search",
+      "Track completed videos",
+      "Daily and custom reminders",
+      "Progress monitoring",
+      "Multi-platform support"
+    ],
+    "icon": "📺",
+    "color": "from-purple-500 to-pink-500",
+    "tags": ["Productivity", "Playlist", "Tracker", "Motivation"],
+    "image": "https://i.ibb.co/30n0hm9/playque-productivity-app-image.png",
+    "link": "#",
+    "status": "live"
+  },
+  {
+    "id": 2,
+    "name": "DIU Results",
+    "category": "education",
+    "description": "A comprehensive result tracking system for DIU students. Easily access and monitor academic performance.",
+    "features": [
+      "Real-time result tracking",
+      "GPA calculation",
+      "Course analytics",
+      "Performance insights",
+      "Grade history"
+    ],
+    "icon": "🎓",
+    "color": "from-blue-500 to-cyan-500",
+    "tags": ["Education", "Results", "Academic", "Tracking"],
+    "image": "https://i.ibb.co.com/N2fhkTgj/diu-results-feature.png",
+    "link": "#",
+    "status": "live"
+  }
+]

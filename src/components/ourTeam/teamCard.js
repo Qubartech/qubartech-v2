@@ -1,84 +1,43 @@
 'use client'
-import {
-  Card,
-  CardBody,
-  CardFooter,
-  CardHeader,
-  Tooltip,
-  Typography,
-} from "@material-tailwind/react";
 import Image from "next/image";
 import React from "react";
 import { Slide } from "react-awesome-reveal";
 
 export default function TeamCard({member}) {
   const {name, position, image} = member || {};
-  const Img = ({src}) => {
-    return src
-  }
+  const defaultImage = "https://i.ibb.co/phyw7q8/picture-profile-icon-male-icon-human-or-people-sign-and-symbol-free-vector.jpg";
   
   return (
     <>
-      <Slide direction="up" cascade triggerOnce damping="0.9">
-        <Card className="w-full">
-          <CardHeader floated={false} className="h-60 mx-2 my-2">
+      <Slide direction="up" cascade triggerOnce damping="0.9" className="h-full">
+        <div className="group relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700 flex flex-col h-full">
+          {/* Image Container */}
+          <div className="relative h-56 sm:h-64 md:h-72 w-full overflow-hidden bg-gray-100 dark:bg-gray-700 flex-shrink-0">
             <Image
-              loader={Img}
-              src= {image === "" ? "https://i.ibb.co/phyw7q8/picture-profile-icon-male-icon-human-or-people-sign-and-symbol-free-vector.jpg" : image}
-              alt="profile-picture"
-              className="h-full object-cover w-full"
-              width={0}
-              height={0}
+              src={image || defaultImage}
+              alt={`${name} - ${position}`}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 20vw"
+              className="object-cover group-hover:scale-110 transition-transform duration-500"
+              priority={false}
             />
-          </CardHeader>
-          <CardBody className="text-center p-4">
-            <Typography variant="h4" color="blue-gray" className="mb-2">
+            {/* Overlay gradient */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          </div>
+          
+          {/* Content */}
+          <div className="p-4 sm:p-5 md:p-6 text-center flex-grow flex flex-col justify-center">
+            <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 dark:text-white mb-1.5 sm:mb-2 group-hover:text-mainColor dark:group-hover:text-mainColor transition-colors line-clamp-2">
               {name}
-            </Typography>
-            <Typography
-              color="blue"
-              className="text-sm font-medium text-mainColor"
-              textGradient
-            >
+            </h3>
+            <p className="text-xs sm:text-sm md:text-base font-medium text-mainColor dark:text-mainColor/90 line-clamp-2">
               {position}
-            </Typography>
-          </CardBody>
-          {/* <CardFooter className="flex justify-center gap-7 pt-1">
-            <Tooltip content="Like">
-              <Typography
-                as="a"
-                href="#facebook"
-                variant="lead"
-                color="blue"
-                textGradient
-              >
-                <i className="fab fa-facebook" />
-              </Typography>
-            </Tooltip>
-            <Tooltip content="Follow">
-              <Typography
-                as="a"
-                href="#twitter"
-                variant="lead"
-                color="light-blue"
-                textGradient
-              >
-                <i className="fab fa-twitter" />
-              </Typography>
-            </Tooltip>
-            <Tooltip content="Follow">
-              <Typography
-                as="a"
-                href="#instagram"
-                variant="lead"
-                color="purple"
-                textGradient
-              >
-                <i className="fab fa-instagram" />
-              </Typography>
-            </Tooltip>
-          </CardFooter> */}
-        </Card>
+            </p>
+          </div>
+          
+          {/* Bottom accent bar */}
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-mainColor to-blue-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+        </div>
       </Slide>
     </>
   );
