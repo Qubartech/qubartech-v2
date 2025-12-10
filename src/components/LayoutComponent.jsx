@@ -3,9 +3,7 @@ import { useWindowScrollPositions } from "@/hook/useWindowScrollPositions";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 // import Footer from "./Footer";
-import { usePathname } from "next/navigation";
 // import Navbar from "./Navigation/Nav";
-import { setCookie } from "cookies-next";
 import CustomLayout from "../components/layout";
 
 export default function Layout({ children }) {
@@ -14,7 +12,7 @@ export default function Layout({ children }) {
 
   const { scrollY } = useWindowScrollPositions();
   const colorTheme = theme === "dark" ? "light" : "dark";
-  const path = usePathname();
+  // const path = usePathname();
 
   const backToTop = () => {
     if (typeof window !== "undefined") {
@@ -24,11 +22,6 @@ export default function Layout({ children }) {
 
   const toggleDarkMode = () => {
     setTheme(colorTheme);
-
-    setCookie("__theme__", colorTheme, {
-      expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 365),
-      path: "/",
-    });
   };
 
   useEffect(() => {
@@ -43,15 +36,15 @@ export default function Layout({ children }) {
           toggleDarkMode={toggleDarkMode}
           loading={mounted}
         /> */}
-        <CustomLayout>
-          {children}
-        </CustomLayout>
+        <CustomLayout>{children}</CustomLayout>
         {/* <Footer /> */}
 
         <button
           x-data="topBtn"
           id="topButton"
-          className={`fixed z-10 p-2 sm:p-3 bg-gray-100 text-black rounded-full shadow-md bottom-[7.4rem] right-[13px]  sm:bottom-[3.4rem] sm:right-24  animate-bounce ${scrollY > 250 ? "block" : "hidden"}`}
+          className={`fixed z-10 p-2 sm:p-3 bg-gray-100 text-black rounded-full shadow-md bottom-[7.4rem] right-[13px]  sm:bottom-[3.4rem] sm:right-24  animate-bounce ${
+            scrollY > 250 ? "block" : "hidden"
+          }`}
           onClick={backToTop}
         >
           <svg

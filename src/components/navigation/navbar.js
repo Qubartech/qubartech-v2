@@ -1,4 +1,4 @@
-"use clint"
+"use client"
 import Image from "next/image";
 import Link from "next/link";
 import NextTopLoader from "nextjs-toploader";

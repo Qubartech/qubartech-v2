@@ -1,8 +1,8 @@
 /* eslint-disable jsx-a11y/aria-unsupported-elements */
 import "@/assets/css/global.scss";
 import LayoutComponent from "@/components/LayoutComponent";
-import AppThemeProvider from "@/context/ThemeProvider";
-import { cookies } from 'next/headers'
+import AppThemeProvider, { THEME_COOKIE_KEY } from "@/context/ThemeProvider";
+import { cookies } from "next/headers";
 
 export const metadata = {
   title: "Qubartech",
@@ -48,13 +48,17 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  const cookieStore = await cookies()
-  const theme = cookieStore?.get("__theme__")?.value || "dark";
-
-  // const theme = cookies().get("__theme__")?.value || "dark";
+  const cookieStore = await cookies();
+  const theme = cookieStore?.get(THEME_COOKIE_KEY)?.value || "dark";
+  const initialTheme = theme === "dark" ? "dark" : "light";
 
   return (
-    <html className={theme} lang="en" style={{ colorScheme: theme }}>
+    <html
+      className={initialTheme}
+      lang="en"
+      style={{ colorScheme: initialTheme }}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="manifest" href="/site.webmanifest" />
         <link
@@ -82,8 +86,8 @@ export default async function RootLayout({ children }) {
         ></script>
       </head>
 
-      <body className="relative">
-        <AppThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+      <body className="relative bg-gray-100 text-gray-900 dark:bg-[#0b1327] dark:text-gray-100 transition-colors">
+        <AppThemeProvider>
           <LayoutComponent>{children}</LayoutComponent>
         </AppThemeProvider>
 
