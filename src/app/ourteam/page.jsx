@@ -4,6 +4,21 @@ import PageLayout from "@/components/pageLayout";
 import PageTitle from "@/components/pageTitle";
 import teamMember from "@/utils/teamMember";
 
+export const metadata = {
+  title: "Our Team - Qubartech | Talented Developers & Experts",
+  description:
+    "Meet our talented team of software developers, designers, and engineers. Learn about the experts behind Qubartech's success.",
+  alternates: {
+    canonical: "https://qubartech.com/ourteam",
+  },
+  openGraph: {
+    title: "Our Team - Qubartech",
+    description: "Meet our talented team of experts",
+    url: "https://qubartech.com/ourteam",
+    type: "website",
+  },
+};
+
 export default function OurTeam() {
   return (
     <>

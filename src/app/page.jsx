@@ -9,34 +9,69 @@ import ClientFeedBack from "@/components/clientFeedBack";
 import OurTeam from "@/components/ourTeam";
 import Faq from "@/components/faq";
 
+export const metadata = {
+  title: "Home - Qubartech | Professional Software Development",
+  description:
+    "Welcome to Qubartech - Your trusted partner for custom software development, web design, mobile apps, and IT solutions.",
+  alternates: {
+    canonical: "https://qubartech.com",
+  },
+  openGraph: {
+    title: "Qubartech - Professional Software Development",
+    description: "Custom web, mobile, and software solutions for your business",
+    url: "https://qubartech.com",
+    type: "website",
+  },
+};
+
 export default function Home() {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Qubartech",
+    description: "Professional software development and IT solutions company",
+    url: "https://qubartech.com",
+    logo: "https://qubartech.com/logo.png",
+    sameAs: [
+      "https://twitter.com/QubarTech",
+      "https://www.linkedin.com/company/qubartech",
+      "https://www.facebook.com/QubarTech",
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+880-161-088-1871",
+      contactType: "Customer Support",
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "BD",
+      addressLocality: "Bangladesh",
+    },
+    areaServed: ["BD", "US", "GB", "IN"],
+    serviceType: [
+      "Web Development",
+      "Mobile App Development",
+      "Software Development",
+      "IT Consulting",
+    ],
+  };
+
   return (
     <>
       <PageTitle title="Home" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <Header />
       <PageLayout>
-        <Welcome/>
+        <Welcome />
         <Service />
         <ChooseUs />
         <HaveQuestion />
-        {/* <ClientFeedBack /> */}
         <OurTeam />
         <Faq />
       </PageLayout>
-
-      {/* <h1 className="text-3xl font-bold">Welcome to our website</h1>
-      <p>
-        QubarTech is a software development company based in Bangladesh run by a
-        team of developers with the goal of providing the best software
-        solutions for individuals or businesses. We are dedicated and focused on
-        developing the best quality and robust software for our local and
-        international clients. We are recognized for our great communication
-        skills and relationships with our clients. We try to figure out our
-        client&apos;s exact problems and needs by asking necessary questions
-        regarding the requirements. We don&apos;t just finish project take
-        payment and close the deal, we also take responsibility and provide
-        support for any future problems and updates.
-      </p> */}
     </>
   );
 }
