@@ -2,11 +2,41 @@
   "name": "qubartech-v2",
   "version": "0.1.0",
   "private": true,
+  "description": "QubarTech - A software development company based in Bangladesh providing the best software solutions for individuals and businesses",
+  "author": {
+    "name": "Qubartech",
+    "email": "info@qubartech.com",
+    "url": "https://qubartech.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Qubartech/qubartech-v2.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Qubartech/qubartech-v2/issues"
+  },
+  "homepage": "https://qubartech.com",
+  "keywords": [
+    "qubartech",
+    "software development",
+    "web development",
+    "mobile app development",
+    "next.js",
+    "react",
+    "tailwindcss",
+    "bangladesh",
+    "tech company"
+  ],
   "scripts": {
     "dev": "next dev --turbo",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
   },
   "dependencies": {
     "@bitc/cnad": "^1.1.0",

@@ -86,7 +86,7 @@ export default async function RootLayout({ children }) {
         ></script>
       </head>
 
-      <body className="relative bg-gray-100 text-gray-900 dark:bg-[#0b1327] dark:text-gray-100 transition-colors">
+      <body className="relative bg-gray-100 text-gray-900 dark:bg-[#2e3547] dark:text-gray-100 transition-colors">
         <AppThemeProvider>
           <LayoutComponent>{children}</LayoutComponent>
         </AppThemeProvider>
