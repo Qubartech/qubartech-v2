@@ -21,7 +21,7 @@ export default function Header() {
           }`}
         >
           <div className="lg:col-span-7 xl:max-w-[720px] flex flex-col gap-8 text-center lg:text-left">
-            <div className="inline-flex items-center justify-center gap-2 self-center rounded-full border border-indigo-100 bg-white/70 px-4 py-2 text-sm font-semibold text-indigo-700 shadow-sm backdrop-blur dark:border-indigo-900/40 dark:bg-indigo-900/30 dark:text-indigo-200 lg:self-start">
+            <div className="inline-flex items-center justify-center gap-2 self-center rounded-full border border-indigo-100 bg-white/70 px-4 py-2 text-sm font-semibold text-indigo-700 shadow-sm backdrop-blur dark:border-indigo-600/80 dark:bg-indigo-900/30 dark:text-indigo-200 lg:self-start">
               <span className="h-2 w-2 rounded-full bg-green-500" aria-hidden="true"></span>
               Software craftsmanship for modern teams
             </div>
