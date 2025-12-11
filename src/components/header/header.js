@@ -1,5 +1,4 @@
-"use client"
-import { Button } from "@material-tailwind/react";
+"use client";
 import Image from "next/image";
 import React from "react";
 import Img from "../../assets/images/business-5840871_1280.webp";
@@ -8,54 +7,70 @@ import PageLayout from "../pageLayout";
 
 export default function Header() {
   const { height, width } = useWindowDimensions();
+  const fillViewport = height > 720 && width > 1024;
 
   return (
-    <div className="bg-green-50 bg-gradient-to-t from-gray-100 to-green-100 dark:bg-[#161a19] dark:bg-gradient-to-t dark:from-[#111827] dark:to-[#161a19]">
+    <div className="relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-indigo-50 dark:from-[#0b1020] dark:via-[#0f172a] dark:to-[#0b1020]">
+      <div className="absolute -left-10 top-10 h-72 w-72 rounded-full bg-mainColor/20 blur-3xl" />
+      <div className="absolute right-0 top-1/4 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
+
       <PageLayout>
         <div
-          className={`grid lg:grid-cols-12 grid-col-2 overflow-hidden ${
-            height > 694 && width > 992 && "h-[calc(100vh-100px)]"
+          className={`grid grid-cols-1 items-center gap-10 overflow-hidden lg:grid-cols-12 ${
+            fillViewport ? "h-[calc(100vh-100px)]" : "py-12"
           }`}
         >
-          <div className="lg:col-span-7 flex items-center xl:max-w-[660px] text-center lg:text-left mb-4">
-            <div className="flex items-center lg:items-start flex-col">
-              <div className="md:text-[60px] text-[30px] font-light uppercase">
-                <span className="text-mainColor font-medium">Qubartech</span> is for
-                a more secure environment
-              </div>
-              <p className="py-6 text-gray-700">
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                Aliquam reprehenderit ut laudantium quia qui nam quasi, tenetur
-                corporis deserunt eos suscipit exercitationem, quas nobis. Ullam
-                impedit quisquam sed voluptatum id.
+          <div className="lg:col-span-7 xl:max-w-[720px] flex flex-col gap-8 text-center lg:text-left">
+            <div className="inline-flex items-center justify-center gap-2 self-center rounded-full border border-indigo-100 bg-white/70 px-4 py-2 text-sm font-semibold text-indigo-700 shadow-sm backdrop-blur dark:border-indigo-600/80 dark:bg-indigo-900/30 dark:text-indigo-200 lg:self-start">
+              <span className="h-2 w-2 rounded-full bg-green-500" aria-hidden="true"></span>
+              Software craftsmanship for modern teams
+            </div>
+
+            <div className="space-y-4">
+              <h1 className="text-3xl font-semibold leading-tight text-gray-900 md:text-5xl md:leading-[1.1] dark:text-white">
+                Build secure, scalable software with
+                <span className="bg-gradient-to-r from-mainColor via-indigo-500 to-purple-600 bg-clip-text text-transparent"> Qubartech</span>
+              </h1>
+              <p className="text-lg text-gray-700 md:text-xl dark:text-gray-300">
+                We design, ship, and support cloud-native products with rigorous security, fast delivery, and measurable business outcomes.
               </p>
+            </div>
 
-              <div className="flex gap-5">
-                <Button
-                  className="flex items-center gap-3 bg-mainColor"
-                  size="lg"
-                >
-                  Learn more
-                </Button>
+            <div className="flex flex-col items-center gap-4 sm:flex-row lg:items-start">
+              <button className="inline-flex items-center justify-center rounded-xl bg-mainColor px-6 py-3 text-base font-semibold text-white shadow-lg shadow-mainColor/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mainColor">
+                Start a project
+              </button>
+              <button className="inline-flex items-center justify-center rounded-xl border border-indigo-200 px-6 py-3 text-base font-semibold text-indigo-700 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:border-indigo-900/50 dark:text-indigo-100 dark:hover:border-indigo-500 dark:hover:text-white">
+                View capabilities
+              </button>
+            </div>
 
-                <Button
-                  className="flex items-center gap-3 text-mainColor border-mainColor"
-                  size="lg"
-                  variant="outlined"
+            <div className="grid grid-cols-1 gap-4 text-left sm:grid-cols-3">
+              {[{ label: "Enterprise projects", value: "120+" }, { label: "Avg. launch time", value: "8 weeks" }, { label: "Uptime across fleets", value: "99.98%" }].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-gray-200/80 bg-white/70 px-4 py-3 text-sm shadow-sm backdrop-blur transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-800/60 dark:bg-gray-900/60"
                 >
-                  Contact Us
-                </Button>
-              </div>
+                  <div className="text-xl font-semibold text-gray-900 dark:text-white">{item.value}</div>
+                  <div className="mt-1 text-gray-600 dark:text-gray-300">{item.label}</div>
+                </div>
+              ))}
             </div>
           </div>
-          <div className="lg:col-span-5 flex items-center my-9 lg:my-0">
-            <Image
-              src={Img}
-              alt="sad"
-              width={0}
-              height={0}
-              className="w-auto"
-            />
+
+          <div className="lg:col-span-5 relative flex items-center justify-center">
+            <div className="relative w-full max-w-[620px] rounded-[28px] border border-indigo-100/70 bg-white/60 p-4 shadow-2xl shadow-indigo-100/70 backdrop-blur dark:border-indigo-900/40 dark:bg-[#0d1428]/70 dark:shadow-none pc">
+              <div className="absolute inset-x-6 top-6 h-12 rounded-2xl bg-gradient-to-r from-mainColor via-indigo-500 to-purple-600 blur-2xl opacity-60" aria-hidden="true" />
+              <div className="relative overflow-hidden rounded-[20px] border border-white/60 shadow-lg shadow-indigo-200/50 dark:border-indigo-900/60 p-5">
+                <Image
+                  src={Img}
+                  alt="Engineering team collaborating"
+                  className="h-full w-full object-cover"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-gray-900/30 via-transparent to-transparent dark:from-gray-900/50" />
+              </div>
+            </div>
           </div>
         </div>
       </PageLayout>

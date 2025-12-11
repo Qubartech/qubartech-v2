@@ -7,22 +7,20 @@ import Title from "@/components/title";
 export default function WebSec() {
   return (
     <>
-      <div className="grid grid-cols-1 xl:grid-cols-2 items-center gap">
-        <div className="text-center  lg:text-left">
+      <div className="grid grid-cols-1 items-center gap-10 xl:grid-cols-2">
+        <div className="text-center lg:text-left">
           <Title title="Web & Mobile Development" />
-          <div className="my-4 text-gray-700">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            Exercitationem repellendus perferendis quae fuga commodi officiis
-            soluta cumque dolor nobis odit, vel omnis nostrum ex impedit cum,
-            consequuntur illum cupiditate. Aliquam!
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 place-items-center">
+          <p className="my-4 text-gray-700 dark:text-gray-300">
+            From responsive web apps to high‑performance mobile experiences, we design and ship
+            secure, scalable products using modern frameworks and cloud‑native architectures.
+          </p>
+          <div className="grid grid-cols-1 place-items-stretch gap-4 md:grid-cols-2 md:gap-6">
             <ListButton buttonName="Responsive Design" />
             <ListButton buttonName="UI / UX Design" />
-            <ListButton buttonName="Javascript Development" />
+            <ListButton buttonName="JavaScript Development" />
             <ListButton buttonName="React Development" />
-            <ListButton buttonName="Next Development" />
-            <ListButton buttonName="Node Development" />
+            <ListButton buttonName="Next.js Development" />
+            <ListButton buttonName="Node.js Development" />
           </div>
         </div>
         <div className="my-9 lg:my-0">

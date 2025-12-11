@@ -19,11 +19,10 @@ export default function AppDev(props) {
         </div>
         <div className="text-center lg:text-left">
           <Title title="App Development" />
-          <div className="my-4 text-gray-700">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            Exercitationem repellendus perferendis quae fuga commodi officiis
-            soluta cumque dolor nobis odit, vel omnis nostrum ex impedit cum,
-            consequuntur illum cupiditate. Aliquam!
+          <div className="my-4 text-gray-700 dark:text-gray-300">
+            We build fast, secure mobile apps with native performance and modern UI
+            patterns. From Kotlin and Jetpack Compose to robust CI/CD and testing,
+            we ship reliable experiences users love.
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7 place-items-center">
             <ListButton buttonName="kotlin Development" />
