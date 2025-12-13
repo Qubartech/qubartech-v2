@@ -5,8 +5,6 @@ import Img from "../../assets/images/business-5840871_1280.webp";
 import useWindowDimensions from "./../../hook/getWindowDimensions";
 import PageLayout from "../pageLayout";
 import AnimatedGradientText from "@/components/magicui/animated-gradient-text";
-import ShimmerButton from "@/components/magicui/shimmer-button";
-import MagneticButton from "@/components/magicui/magnetic-button";
 import ParticlesBackground from "@/components/magicui/particles";
 
 export default function Header() {
@@ -25,7 +23,7 @@ export default function Header() {
             fillViewport ? "h-[calc(100vh-100px)]" : "py-12"
           }`}
         >
-          <div className="lg:col-span-7 xl:max-w-[720px] flex flex-col gap-8 text-center lg:text-left">
+          <div className="lg:col-span-7 xl:max-w-[720px] flex flex-col gap-8  lg:text-left">
             <AnimatedGradientText className="self-center lg:self-start">
               <span className="h-2 w-2 rounded-full bg-green-500 mr-2" aria-hidden="true"></span>
               <span className="text-sm font-semibold">Software craftsmanship for modern teams</span>
@@ -41,7 +39,7 @@ export default function Header() {
               </p>
             </div>
 
-            <div className="flex flex-col items-center gap-4 sm:flex-row lg:items-start">
+            {/* <div className="flex flex-col items-center gap-4 sm:flex-row lg:items-start">
               <MagneticButton>
                 <ShimmerButton
                   background="linear-gradient(135deg, #04ba90 0%, #059669 100%)"
@@ -55,6 +53,16 @@ export default function Header() {
                   View capabilities
                 </button>
               </MagneticButton>
+            </div> */}
+
+
+            <div className="flex flex-col items-center gap-4 sm:flex-row lg:items-start">
+              <button className="inline-flex items-center justify-center rounded-xl bg-mainColor px-6 py-3 text-base font-semibold text-white shadow-lg shadow-mainColor/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mainColor">
+                Start a project
+              </button>
+              <button className="inline-flex items-center justify-center rounded-xl border border-indigo-200 px-6 py-3 text-base font-semibold text-indigo-700 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:border-indigo-900/50 dark:text-indigo-100 dark:hover:border-indigo-500 dark:hover:text-white">
+                View capabilities
+              </button>
             </div>
 
             <div className="grid grid-cols-1 gap-4 text-left sm:grid-cols-3">

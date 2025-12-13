@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import BorderBeam from "@/components/magicui/border-beam";
-import ShimmerButton from "@/components/magicui/shimmer-button";
 
 export default function BlogCard({ blog, index }) {
   const { title, author, category, readTime, image, description, url, date } =

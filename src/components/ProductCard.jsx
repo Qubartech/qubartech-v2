@@ -2,7 +2,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import ShimmerButton from "@/components/magicui/shimmer-button";
 import MagneticButton from "@/components/magicui/magnetic-button";
 
 export default function ProductCard({ product, index }) {
@@ -142,17 +141,9 @@ export default function ProductCard({ product, index }) {
             {description}
           </motion.p>
 
-          {/* CTA Button */}
-          <MagneticButton>
-            <ShimmerButton
-              shimmerColor="#ffffff"
-              shimmerSize="0.1em"
-              background="linear-gradient(135deg, #04ba90 0%, #3b82f6 100%)"
-              className="px-8 py-4 rounded-2xl font-semibold"
-            >
-              Explore More →
-            </ShimmerButton>
-          </MagneticButton>
+          <button className="inline-block px-8 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-mainColor to-blue-500 hover:shadow-lg transition-all duration-300">
+            Explore More →
+          </button>
         </motion.div>
       </div>
 

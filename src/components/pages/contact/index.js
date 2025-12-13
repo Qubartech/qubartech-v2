@@ -6,8 +6,6 @@ import { Fade } from 'react-awesome-reveal';
 import swal from "sweetalert";
 import ContactInp from "./contactInp";
 import SocialContact from "./socialContact";
-import ShimmerButton from "@/components/magicui/shimmer-button";
-import MagneticButton from "@/components/magicui/magnetic-button";
 
 export default function Contact() {
   const [loading, setLoading] = useState(false);
@@ -199,27 +197,28 @@ export default function Contact() {
                 </div>
 
                 <motion.div className="text-center mt-auto" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-                  <MagneticButton>
-                    <ShimmerButton
-                      shimmerColor="#ffffff"
-                      shimmerSize="0.15em"
-                      background="linear-gradient(135deg, #04ba90 0%, #3b82f6 100%)"
-                      className="px-8 md:px-12 py-3.5 rounded-xl font-semibold"
-                      disabled={loading}
-                    >
+                  <motion.button
+                    type="submit"
+                    className="bg-gradient-to-r from-mainColor to-blue-500 hover:shadow-lg font-semibold rounded-xl text-base px-8 md:px-12 py-3.5 text-center text-white transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed relative overflow-hidden group"
+                    disabled={loading}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover:translate-x-full transition-transform duration-500" />
+                    <span className="relative flex items-center justify-center gap-2">
                       {loading ? (
-                        <span className="flex items-center justify-center gap-2">
+                        <>
                           <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                           Sending...
-                        </span>
+                        </>
                       ) : (
-                        <span className="flex items-center justify-center gap-2">
+                        <>
                           <i className="fa-solid fa-paper-plane"></i>
                           Send Message
-                        </span>
+                        </>
                       )}
-                    </ShimmerButton>
-                  </MagneticButton>
+                    </span>
+                  </motion.button>
                 </motion.div>
               </motion.form>
             ) : (
@@ -246,20 +245,18 @@ export default function Contact() {
                 <p className="text-center text-gray-600 dark:text-gray-400 max-w-md mb-8">
                   We've received your message and will get back to you as soon as possible. We appreciate your interest in QubarTech!
                 </p>
-                <MagneticButton>
-                  <ShimmerButton
-                    shimmerColor="#ffffff"
-                    shimmerSize="0.15em"
-                    background="linear-gradient(135deg, #04ba90 0%, #3b82f6 100%)"
-                    className="px-8 md:px-12 py-3.5 rounded-xl font-semibold"
-                    onClick={() => setShowContactForm(true)}
-                  >
-                    <span className="flex items-center justify-center gap-2">
-                      <i className="fa-solid fa-arrow-right"></i>
-                      Send Another Message
-                    </span>
-                  </ShimmerButton>
-                </MagneticButton>
+                <motion.button
+                  onClick={() => setShowContactForm(true)}
+                  className="bg-gradient-to-r from-mainColor to-blue-500 hover:shadow-lg font-semibold rounded-xl text-base px-8 md:px-12 py-3.5 text-center text-white transition-all duration-300 relative overflow-hidden group"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover:translate-x-full transition-transform duration-500" />
+                  <span className="relative flex items-center justify-center gap-2">
+                    <i className="fa-solid fa-arrow-right"></i>
+                    Send Another Message
+                  </span>
+                </motion.button>
               </motion.div>
             )}
           </motion.div>
