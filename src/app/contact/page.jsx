@@ -1,3 +1,4 @@
+import Faq from "@/components/faq";
 import PageHeader from "@/components/pageHeader";
 import PageLayout from "@/components/pageLayout";
 import ContactUs from "@/components/pages/contact";
@@ -26,6 +27,7 @@ export default function Contact() {
       <PageLayout>
         <div>
           <ContactUs />
+          <Faq/>
         </div>
       </PageLayout>
     </>

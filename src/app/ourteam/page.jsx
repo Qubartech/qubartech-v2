@@ -1,3 +1,5 @@
+import Faq from "@/components/faq";
+import HaveQuestion from "@/components/haveQuestion";
 import TeamCard from "@/components/ourTeam/teamCard";
 import PageHeader from "@/components/pageHeader";
 import PageLayout from "@/components/pageLayout";
@@ -30,6 +32,9 @@ export default function OurTeam() {
             <TeamCard key={idx} member={member} />
           ))}
         </div>
+
+        <HaveQuestion />
+        <Faq/>
       </PageLayout>
     </>
   );

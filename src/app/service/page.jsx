@@ -1,3 +1,4 @@
+import Faq from "@/components/faq";
 import PageHeader from "@/components/pageHeader";
 import PageLayout from "@/components/pageLayout";
 import PageTitle from "@/components/pageTitle";
@@ -6,7 +7,8 @@ import React from "react";
 
 export const metadata = {
   title: "Our Services - Qubartech | Web, Mobile & Software Development",
-  description: "Explore our comprehensive software development services: web development, mobile app development, custom solutions, and digital transformation.",
+  description:
+    "Explore our comprehensive software development services: web development, mobile app development, custom solutions, and digital transformation.",
   alternates: {
     canonical: "https://qubartech.com/service",
   },
@@ -25,9 +27,10 @@ export default function OurServicePage() {
       <PageHeader title="Our Service" />{" "}
       <PageLayout>
         <div className="pt-6">
-        <Service/>
+          <Service />
+          <Faq />
         </div>
       </PageLayout>
-    </ >
+    </>
   );
 }

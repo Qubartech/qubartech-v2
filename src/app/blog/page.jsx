@@ -2,6 +2,7 @@ import PageHeader from "@/components/pageHeader";
 import PageLayout from "@/components/pageLayout";
 import PageTitle from "@/components/pageTitle";
 import { BlogContent } from "@/components/blog/BlogContent";
+import Faq from "@/components/faq";
 
 export const metadata = {
   title: "Blog - Qubartech | Software Development Articles & Insights",
@@ -29,6 +30,7 @@ export default function Blog() {
       />
       <PageLayout>
         <BlogContent />
+        <Faq/>
       </PageLayout>
     </>
   );
