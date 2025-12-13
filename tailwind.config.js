@@ -78,6 +78,22 @@ module.exports = withMT({
   				'4': 'hsl(var(--chart-4))',
   				'5': 'hsl(var(--chart-5))'
   			}
+  		},
+  		animation: {
+  			gradient: "gradient 8s linear infinite",
+  			"border-beam": "border-beam calc(var(--duration)*1s) infinite linear",
+  		},
+  		keyframes: {
+  			gradient: {
+  				to: {
+  					backgroundPosition: "var(--bg-size) 0",
+  				},
+  			},
+  			"border-beam": {
+  				"100%": {
+  					"offset-distance": "100%",
+  				},
+  			},
   		}
   	},
   	colors: {
