@@ -2,10 +2,11 @@
 import ProductCard from "@/components/ProductCard";
 import productsList from "@/utils/productsList.json";
 import { Fade } from "react-awesome-reveal";
+import Faq from "../faq";
 
 export function ProductContent() {
   return (
-    <div className="py-12 md:py-16 lg:py-20">
+    <div className="pt-12 md:pt-12 lg:py-20">
       <Fade cascade damping={0.1} triggerOnce>
         {/* Products Showcase */}
         <div className="space-y-12 md:space-y-16 lg:space-y-20">
@@ -31,6 +32,8 @@ export function ProductContent() {
           </a>
         </div>
       </Fade>
+
+      <Faq/>
     </div>
   );
 }

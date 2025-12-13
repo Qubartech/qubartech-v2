@@ -31,10 +31,10 @@ export default function BlogCard({ blog, index }) {
       viewport={{ once: true, amount: 0.2 }}
     >
       <Link href={url} target="_blank" rel="noopener noreferrer">
-        <div className="group relative bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 dark:border-slate-800 h-full flex flex-col hover:-translate-y-2">
+        <div className="group relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 dark:border-gray-800 h-full flex flex-col hover:-trangray-y-2">
           <BorderBeam size={200} duration={15} delay={index * 2} />
           {/* Image Container */}
-          <div className="relative h-56 sm:h-64 md:h-72 w-full overflow-hidden bg-gray-100 dark:bg-slate-800">
+          <div className="relative h-56 sm:h-64 md:h-72 w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
             <Image
               src={image}
               alt={title}
@@ -73,7 +73,7 @@ export default function BlogCard({ blog, index }) {
             </p>
 
             {/* Footer */}
-            <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-slate-800">
+            <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-full bg-gradient-to-br from-mainColor to-blue-500 flex items-center justify-center text-white text-xs font-bold">
                   {author.charAt(0)}

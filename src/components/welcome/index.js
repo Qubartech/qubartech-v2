@@ -1,4 +1,4 @@
-"use client";
+"use client"
 import React from "react";
 import Title from "../title";
 import AnimatedGradientText from "@/components/magicui/animated-gradient-text";
@@ -19,7 +19,7 @@ function Welcome() {
   ];
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-gray-200/60 bg-white/50 px-4 py-10 shadow-sm ring-1 ring-transparent backdrop-blur-sm transition-colors dark:border-gray-800/80 dark:bg-gray-900/40 sm:px-8 md:px-10 mb-9">
+    <div className="relative px-4 py-10m ring-1 ring-transparent backdrop-blur-sm sm:px-8 md:px-10 mb-9  from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 rounded-3xl shadow-md hover:shadow-2xl transition-all duration-500 overflow-hidden border border-gray-100 dark:border-gray-800 py-10">
       <div className="absolute inset-0 pointer-events-none opacity-60">
         <div className="absolute -left-20 top-6 h-40 w-40 rounded-full bg-mainColor/15 blur-3xl" />
         <div className="absolute right-0 top-10 h-32 w-32 rounded-full bg-indigo-500/15 blur-3xl" />
