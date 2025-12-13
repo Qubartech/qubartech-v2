@@ -5,7 +5,7 @@ import PageLayout from "./pageLayout";
 export default function PageHeader({ title, des }) {
   return (
     <>
-      <div className="h-44 lg:h-56 overflow-hidden bg-[url('./../images/headerbg.jpg')]">
+      <div className="h-44 lg:h-56 overflow-hidden bg-[url('../assets/images/headerbg.jpg')]">
         <div className="flex items-center justify-center backdrop-blur-sm bg-[#0b1327]/50 h-full w-full text-white">
           {/* <Image src={Img} width={0} height="120px" alt="qubartech header" /> */}
           <PageLayout>

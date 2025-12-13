@@ -14,10 +14,6 @@ const nextConfig = {
     name: "Tahir Ahmad",
     fullName: "Tahir Ahmad (Sani)",
   },
-  sassOptions: {
-    includePaths: [path.join(__dirname, "src/assets/css")],
-    silenceDeprecations: ["legacy-js-api"],
-  },
   images: {
     remotePatterns: [
       {

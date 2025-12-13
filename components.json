@@ -5,8 +5,9 @@
   "tsx": true,
   "tailwind": {
     "config": "tailwind.config.js",
-    "css": "src/assets/css/global.scss",
-    "baseColor": "neutral",
+    // "css": "src/assets/css/global.css",
+    "css": "src/global.css",
+    "baseColo   r": "neutral",
     "cssVariables": true,
     "prefix": ""
   },
