@@ -1,5 +1,9 @@
+"use client";
 import React from "react";
 import Title from "../title";
+import AnimatedGradientText from "@/components/magicui/animated-gradient-text";
+import SparklesText from "@/components/magicui/sparkles-text";
+import { motion } from "framer-motion";
 
 function Welcome() {
   const highlights = [
@@ -22,12 +26,25 @@ function Welcome() {
       </div>
 
       <div className="relative space-y-6 text-center">
-        <div className="inline-flex items-center justify-center gap-2 self-center rounded-full border border-indigo-100/80 bg-white/70 px-4 py-2 text-sm font-semibold text-indigo-700 shadow-sm backdrop-blur dark:border-indigo-900/60 dark:bg-gray-900/60 dark:text-indigo-200">
-          <span className="h-2 w-2 rounded-full bg-mainColor dark:bg-emerald-300" aria-hidden="true"></span>
-          Building software that lasts
-        </div>
+        <AnimatedGradientText className="mx-auto">
+          <span className="h-2 w-2 rounded-full bg-mainColor dark:bg-emerald-300 mr-2" aria-hidden="true"></span>
+          <span className="text-sm font-semibold">Building software that lasts</span>
+        </AnimatedGradientText>
 
-        <Title title="Welcome to Qubartech" className="text-center" />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+        >
+          <Title title="Welcome to " className="text-center inline" />
+          <SparklesText
+            text="Qubartech"
+            className="text-2xl lg:text-3xl font-bold inline"
+            sparklesCount={8}
+            colors={{ first: "#04ba90", second: "#3b82f6" }}
+          />
+        </motion.div>
 
         <p className="mx-auto max-w-3xl text-base font-medium leading-7 text-gray-700 dark:text-gray-400 sm:text-lg">
           We are a Bangladesh-based team crafting secure, scalable web and mobile products. From discovery to delivery, we partner closely to ship reliable experiences for global clients.

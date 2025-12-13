@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Slide } from "react-awesome-reveal";
+import BorderBeam from "@/components/magicui/border-beam";
 
 export default function ServiceCard({ title, icon }) {
   const itemVariants = {
@@ -16,13 +17,14 @@ export default function ServiceCard({ title, icon }) {
     <motion.div variants={itemVariants}>
       <Slide direction="up" triggerOnce>
         <motion.div
-          className="relative group bg-white dark:bg-gray-800 rounded-2xl p-8 flex flex-col items-center justify-center
-            border border-gray-100 dark:border-gray-700 hover:border-mainColor dark:hover:border-blue-400
+          className="relative group bg-white dark:bg-slate-900 rounded-2xl p-8 flex flex-col items-center justify-center
+            border border-gray-100 dark:border-slate-800 hover:border-mainColor dark:hover:border-blue-400
             shadow-md dark:shadow-lg hover:shadow-xl dark:hover:shadow-2xl
             transition-all duration-300 overflow-hidden h-full min-h-64"
           whileHover={{ y: -8 }}
           whileTap={{ scale: 0.98 }}
         >
+          <BorderBeam size={250} duration={12} delay={0} />
           {/* Gradient background effect on hover */}
           <div
             className="absolute inset-0 bg-gradient-to-br from-mainColor/5 to-blue-500/5

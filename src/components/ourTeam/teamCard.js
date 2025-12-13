@@ -2,6 +2,7 @@
 import Image from "next/image";
 import React from "react";
 import { Slide } from "react-awesome-reveal";
+import BorderBeam from "@/components/magicui/border-beam";
 
 export default function TeamCard({member}) {
   const {name, position, image} = member || {};
@@ -10,8 +11,9 @@ export default function TeamCard({member}) {
   return (
     <>
       <Slide direction="up" cascade triggerOnce damping="0.9" className="h-full">
-        <div className="group relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700 flex flex-col h-full">
-          {/* Image Container */}
+        <div className="group relative bg-white dark:bg-slate-900 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-slate-800 flex flex-col h-full">
+          <BorderBeam size={180} duration={20} delay={0} />
+          {/* Image Container */}slate-8
           <div className="relative h-56 sm:h-64 md:h-72 w-full overflow-hidden bg-gray-100 dark:bg-gray-700 flex-shrink-0">
             <Image
               src={image || defaultImage}

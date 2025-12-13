@@ -5,12 +5,14 @@ import Logo from "../../assets/images/logo_circle.svg";
 import FollowUs from "./followUs";
 import footerItems from "./footerItems";
 import FooterList from "./footerList";
+import ParticlesBackground from "@/components/magicui/particles";
 
 export default function Footer(props) {
   return (
     <>
       <footer className="relative z-10 bg-[#0f254e] dark:bg-darkColor text-white pt-16 pb-10 lg:pt-[70px] lg:pb-10 overflow-hidden">
-        <div className="px-5 lg:px-24 xl:px-32">
+        <ParticlesBackground className="absolute inset-0 opacity-30" quantity={30} />
+        <div className="px-5 lg:px-24 xl:px-32 relative z-10">
           <div className="max-w-screen-3xl mx-auto ">
             <div className="-mx-4 flex flex-wrap">
               <div className="w-full px-4 sm:w-2/3 lg:w-3/12">
