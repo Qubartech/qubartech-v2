@@ -22,7 +22,10 @@ export default function About() {
   return (
     <>
       <PageTitle title="About" />
-      <PageHeader title="About us" />{" "}
+      <PageHeader
+        title="About us"
+        des="Learn about our team, mission, and values"
+      />{" "}
       <PageLayout>
         <div>
           <AboutPage />

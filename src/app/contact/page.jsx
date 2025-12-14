@@ -23,11 +23,14 @@ export default function Contact() {
   return (
     <>
       <PageTitle title="Contact Us" />
-      <PageHeader title="Contact Us" />{" "}
+      <PageHeader
+        title="Contact Us"
+        des="Contact Qubartech for your software development needs. Reach out via email, phone, or our contact form. We're ready to help!"
+      />{" "}
       <PageLayout>
         <div>
           <ContactUs />
-          <Faq/>
+          <Faq />
         </div>
       </PageLayout>
     </>

@@ -12,14 +12,14 @@ export default function TeamCard({member}) {
   return (
     <Slide direction="up" cascade triggerOnce damping="0.9" className="h-full">
       <motion.div 
-        className="group relative bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-900 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden border border-gray-100 dark:!border-gray-800 hover:border-mainColor dark:hover:border-blue-400 dark:shadow-lg dark:hover:shadow-2xl flex flex-col h-full hover:cursor-pointer"
+        className="group relative bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-900 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden border border-gray-100 dark:!border-gray-800 hover:border-mainColor dark:hover:border-blue-400 dark:shadow-lg dark:hover:shadow-2xl flex flex-col h-full hover:cursor-pointer"
         whileHover={{ y: -8 }}
         whileTap={{ scale: 0.98 }}
       >
         <BorderBeam size={200} duration={20} delay={0} />
         
         {/* Image Container */}
-        <div className="relative h-56 sm:h-64 md:h-72 w-full overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 flex-shrink-0">
+        <div className="relative h-56 sm:h-64 md:h-96 w-full overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 flex-shrink-0">
           <Image
             src={image || defaultImage}
             alt={`${name} - ${position}`}
