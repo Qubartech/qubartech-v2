@@ -1,3 +1,4 @@
+import Faq from "@/components/faq";
 import PageHeader from "@/components/pageHeader";
 import PageLayout from "@/components/pageLayout";
 import ContactUs from "@/components/pages/contact";
@@ -22,10 +23,14 @@ export default function Contact() {
   return (
     <>
       <PageTitle title="Contact Us" />
-      <PageHeader title="Contact Us" />{" "}
+      <PageHeader
+        title="Contact Us"
+        des="Contact Qubartech for your software development needs. Reach out via email, phone, or our contact form. We're ready to help!"
+      />{" "}
       <PageLayout>
         <div>
           <ContactUs />
+          <Faq />
         </div>
       </PageLayout>
     </>

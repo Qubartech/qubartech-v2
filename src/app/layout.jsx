@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/aria-unsupported-elements */
-import "@/assets/css/global.scss";
+import "./globals.css";
 import LayoutComponent from "@/components/LayoutComponent";
 import AppThemeProvider, { THEME_COOKIE_KEY } from "@/context/ThemeProvider";
 import { cookies } from "next/headers";

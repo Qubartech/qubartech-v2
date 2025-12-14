@@ -1,13 +1,20 @@
 import React from "react";
 import { Slide } from "react-awesome-reveal";
+import { motion } from "framer-motion";
 
 export default function ChooseUsCard({ amount, title }) {
   return (
     <Slide triggerOnce direction="up">
-      <div className="group relative w-full overflow-hidden rounded-2xl border border-gray-200/80 bg-white/90 px-6 py-8 shadow-lg transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-200/60 dark:border-gray-700/60 dark:bg-gray-900/80 dark:shadow-none dark:hover:shadow-indigo-900/40">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100 dark:from-indigo-900/40 dark:via-gray-900" />
-        <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br from-mainColor/60 via-indigo-500/30 to-transparent blur-3xl opacity-70" />
-        <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-mainColor via-indigo-500 to-purple-500" />
+      <motion.div 
+        className="group relative w-full from-white to-gray-50 dark:from-slate-900 dark:to-slate-900 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden border border-gray-200 dark:border-gray-800 hover:border-mainColor dark:shadow-lg dark:hover:shadow-2xl px-6 py-8 h-full dark:hover:border-blue-400"
+        whileHover={{ y: -8 }}
+        whileTap={{ scale: 0.98 }}
+      >
+        {/* Gradient background effect on hover */}
+        <div
+          className="absolute inset-0 bg-gradient-to-br from-mainColor/5 to-blue-500/5
+            dark:from-mainColor/10 dark:to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        />
 
         <div className="relative z-10 flex flex-col items-center text-center gap-4">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-mainColor via-indigo-500 to-purple-600 text-white shadow-xl shadow-mainColor/25 transition duration-500 group-hover:scale-105">
@@ -23,12 +30,17 @@ export default function ChooseUsCard({ amount, title }) {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-sm font-semibold text-mainColor/90 transition group-hover:translate-x-1 group-hover:text-indigo-600 dark:text-indigo-300">
+          <div className="flex items-center gap-2 text-sm font-semibold text-mainColor/90 transition group-hover:translate-x-1 group-hover:text-indigo-600 dark:text-blue-300">
             <span>Why we are chosen</span>
             <span aria-hidden="true">→</span>
           </div>
         </div>
-      </div>
+
+        <div
+          className="absolute bottom-0 left-1/2 transform -translate-x-1/2 h-1 bg-gradient-to-r
+            from-mainColor to-blue-500 w-0 group-hover:w-36 transition-all duration-300 rounded-full"
+        />
+      </motion.div>
     </Slide>
   );
 }

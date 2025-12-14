@@ -2,26 +2,26 @@
     {
         "name" : "Tahir Ahmad",
         "position" : "Co-Founder / Web Developer",
-        "image" : ""
+        "image" : "/image/our_teams/tahir.jpg"
     },
     {
       "name": "Rafiul Islam",
       "position": "Co-Founder / Android Developer",
-      "image": ""
+      "image": "/image/our_teams/rafiul.jpg"
     },
     {
       "name": "Rakibul Islam",
       "position": "Co-Founder / Web Developer",
-      "image": ""
+      "image": "/image/our_teams/rakib.jpg"
     },
     {
       "name": "Tanvir Shaharia",
       "position": "Android Developer",
-      "image": ""
+      "image": "/image/our_teams/tanvir.jpg"
     },
     {
       "name": "Sajal Ali",
       "position": "Web Developer",
-      "image": ""
+      "image": "/image/our_teams/sajal.jpg"
     }
 ]

@@ -4,6 +4,8 @@ import React from "react";
 import Img from "../../assets/images/business-5840871_1280.webp";
 import useWindowDimensions from "./../../hook/getWindowDimensions";
 import PageLayout from "../pageLayout";
+import AnimatedGradientText from "@/components/magicui/animated-gradient-text";
+import ParticlesBackground from "@/components/magicui/particles";
 
 export default function Header() {
   const { height, width } = useWindowDimensions();
@@ -11,6 +13,7 @@ export default function Header() {
 
   return (
     <div className="relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-indigo-50 dark:from-[#0b1020] dark:via-[#0f172a] dark:to-[#0b1020]">
+      <ParticlesBackground className="opacity-50" quantity={50} />
       <div className="absolute -left-10 top-10 h-72 w-72 rounded-full bg-mainColor/20 blur-3xl" />
       <div className="absolute right-0 top-1/4 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
 
@@ -20,11 +23,11 @@ export default function Header() {
             fillViewport ? "h-[calc(100vh-100px)]" : "py-12"
           }`}
         >
-          <div className="lg:col-span-7 xl:max-w-[720px] flex flex-col gap-8 text-center lg:text-left">
-            <div className="inline-flex items-center justify-center gap-2 self-center rounded-full border border-indigo-100 bg-white/70 px-4 py-2 text-sm font-semibold text-indigo-700 shadow-sm backdrop-blur dark:border-indigo-600/80 dark:bg-indigo-900/30 dark:text-indigo-200 lg:self-start">
-              <span className="h-2 w-2 rounded-full bg-green-500" aria-hidden="true"></span>
-              Software craftsmanship for modern teams
-            </div>
+          <div className="lg:col-span-7 xl:max-w-[720px] flex flex-col gap-8  lg:text-left">
+            <AnimatedGradientText className="self-center lg:self-start">
+              <span className="h-2 w-2 rounded-full bg-green-500 mr-2" aria-hidden="true"></span>
+              <span className="text-sm font-semibold">Software craftsmanship for modern teams</span>
+            </AnimatedGradientText>
 
             <div className="space-y-4">
               <h1 className="text-3xl font-semibold leading-tight text-gray-900 md:text-5xl md:leading-[1.1] dark:text-white">
@@ -35,6 +38,23 @@ export default function Header() {
                 We design, ship, and support cloud-native products with rigorous security, fast delivery, and measurable business outcomes.
               </p>
             </div>
+
+            {/* <div className="flex flex-col items-center gap-4 sm:flex-row lg:items-start">
+              <MagneticButton>
+                <ShimmerButton
+                  background="linear-gradient(135deg, #04ba90 0%, #059669 100%)"
+                  className="shadow-lg shadow-mainColor/30"
+                >
+                  Start a project →
+                </ShimmerButton>
+              </MagneticButton>
+              <MagneticButton>
+                <button className="inline-flex items-center justify-center rounded-xl border border-indigo-200 bg-white/50 px-6 py-3 text-base font-semibold text-indigo-700 backdrop-blur transition hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:border-indigo-900/50 dark:bg-slate-900/50 dark:text-indigo-100 dark:hover:border-indigo-500 dark:hover:text-white">
+                  View capabilities
+                </button>
+              </MagneticButton>
+            </div> */}
+
 
             <div className="flex flex-col items-center gap-4 sm:flex-row lg:items-start">
               <button className="inline-flex items-center justify-center rounded-xl bg-mainColor px-6 py-3 text-base font-semibold text-white shadow-lg shadow-mainColor/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mainColor">

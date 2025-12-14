@@ -45,7 +45,7 @@ export default function Questions() {
             <motion.div key={idx} variants={itemVariants}>
               <Slide direction="up" triggerOnce>
                 <motion.div
-                  className="group bg-white dark:bg-gray-800 px-6 md:px-8 py-5 my-3 rounded-xl 
+                  className="group bg-white dark:bg-transparent px-6 md:px-8 py-5 my-3 rounded-xl 
                     shadow-md dark:shadow-lg border border-gray-100 dark:border-gray-700 
                     hover:shadow-lg dark:hover:shadow-xl transition-all duration-300
                     cursor-pointer overflow-hidden relative"

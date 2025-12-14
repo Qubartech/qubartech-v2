@@ -1,3 +1,5 @@
+import Faq from "@/components/faq";
+import HaveQuestion from "@/components/haveQuestion";
 import TeamCard from "@/components/ourTeam/teamCard";
 import PageHeader from "@/components/pageHeader";
 import PageLayout from "@/components/pageLayout";
@@ -23,13 +25,19 @@ export default function OurTeam() {
   return (
     <>
       <PageTitle title="Our Team" />
-      <PageHeader title="Our Amazing team" />{" "}
+      <PageHeader
+        title="Our Amazing team"
+        des="Meet the talented individuals behind QubarTech"
+      />
       <PageLayout>
-        <div className="grid gap-4 mb-6 lg:mb-16 md:grid-cols-2 xl:grid-cols-5">
+        <div className="grid gap-4 mb-6 lg:mb-16 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 3xl:grid-cols-5 pt-9 content-evenly">
           {teamMember.map((member, idx) => (
             <TeamCard key={idx} member={member} />
           ))}
         </div>
+
+        <HaveQuestion />
+        <Faq />
       </PageLayout>
     </>
   );

@@ -22,7 +22,10 @@ export default function Projects() {
   return (
     <>
       <PageTitle title="Projects" />
-      <PageHeader title="Our Projects" />{" "}
+      <PageHeader
+        title="Our Projects"
+        des="Explore Qubartech's portfolio of successful projects."
+      />{" "}
       <PageLayout>
         <div>
           <ProjectPage />

@@ -1,5 +1,9 @@
+"use client"
 import React from "react";
 import Title from "../title";
+import AnimatedGradientText from "@/components/magicui/animated-gradient-text";
+import SparklesText from "@/components/magicui/sparkles-text";
+import { motion } from "framer-motion";
 
 function Welcome() {
   const highlights = [
@@ -15,19 +19,32 @@ function Welcome() {
   ];
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-gray-200/60 bg-white/50 px-4 py-10 shadow-sm ring-1 ring-transparent backdrop-blur-sm transition-colors dark:border-gray-800/80 dark:bg-gray-900/40 sm:px-8 md:px-10 mb-9">
+    <div className="relative px-4 py-10m ring-1 ring-transparent backdrop-blur-sm sm:px-8 md:px-10 mb-9  from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 rounded-3xl shadow-md hover:shadow-2xl transition-all duration-500 overflow-hidden border border-gray-100 dark:border-gray-800 py-10">
       <div className="absolute inset-0 pointer-events-none opacity-60">
         <div className="absolute -left-20 top-6 h-40 w-40 rounded-full bg-mainColor/15 blur-3xl" />
         <div className="absolute right-0 top-10 h-32 w-32 rounded-full bg-indigo-500/15 blur-3xl" />
       </div>
 
       <div className="relative space-y-6 text-center">
-        <div className="inline-flex items-center justify-center gap-2 self-center rounded-full border border-indigo-100/80 bg-white/70 px-4 py-2 text-sm font-semibold text-indigo-700 shadow-sm backdrop-blur dark:border-indigo-900/60 dark:bg-gray-900/60 dark:text-indigo-200">
-          <span className="h-2 w-2 rounded-full bg-mainColor dark:bg-emerald-300" aria-hidden="true"></span>
-          Building software that lasts
-        </div>
+        <AnimatedGradientText className="mx-auto">
+          <span className="h-2 w-2 rounded-full bg-mainColor dark:bg-emerald-300 mr-2" aria-hidden="true"></span>
+          <span className="text-sm font-semibold">Building software that lasts</span>
+        </AnimatedGradientText>
 
-        <Title title="Welcome to Qubartech" className="text-center" />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+        >
+          <Title title="Welcome to " className="text-center inline" />
+          <SparklesText
+            text="Qubartech"
+            className="text-2xl lg:text-3xl font-bold inline"
+            sparklesCount={8}
+            colors={{ first: "#04ba90", second: "#3b82f6" }}
+          />
+        </motion.div>
 
         <p className="mx-auto max-w-3xl text-base font-medium leading-7 text-gray-700 dark:text-gray-400 sm:text-lg">
           We are a Bangladesh-based team crafting secure, scalable web and mobile products. From discovery to delivery, we partner closely to ship reliable experiences for global clients.
