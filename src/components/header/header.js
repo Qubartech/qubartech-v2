@@ -66,7 +66,7 @@ export default function Header() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 text-left sm:grid-cols-3">
-              {[{ label: "Enterprise projects", value: "120+" }, { label: "Avg. launch time", value: "8 weeks" }, { label: "Uptime across fleets", value: "99.98%" }].map((item) => (
+              {[{ label: "Enterprise projects", value: "30+" }, { label: "Avg. launch time", value: "8 weeks" }, { label: "Uptime across fleets", value: "99.98%" }].map((item) => (
                 <div
                   key={item.label}
                   className="rounded-xl border border-gray-200/80 bg-white/70 px-4 py-3 text-sm shadow-sm backdrop-blur transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-800/60 dark:bg-gray-900/60"
