@@ -44,7 +44,7 @@ export default function Projects({ items }) {
                 onClick={() => handleOpen(id)}
               >
                 <LazyLoadImage
-                  src={imageSrc}
+                  src={Array.isArray(imageSrc) ? imageSrc[0] : imageSrc}
                   placeholderSrc={placeholderSrc}
                   threshold="100"
                   alt={name}

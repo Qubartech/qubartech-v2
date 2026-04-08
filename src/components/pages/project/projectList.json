@@ -2,10 +2,14 @@
   {
     "id": 1,
     "name": "404 page design",
-    "category": ["html", "css"],
+    "category": ["html", "css", "react"],
     "placeholderSrc": "https://i.ibb.co/cb8x8Rt/project1.jpg",
-    "imageSrc": "https://i.ibb.co/nMPGhDS/project1.png",
+    "imageSrc": [
+      "https://i.ibb.co/nMPGhDS/project1.png",
+      "https://i.ibb.co/cb8x8Rt/project1.jpg"
+    ],
     "link": "https://t404nf.netlify.app/",
-    "source": "https://github.com/TahirAhmad01/404_page_design"
+    "source": "https://github.com/TahirAhmad01/404_page_design",
+    "description": "This is an enhanced multi-image version similar to TahirAhmadPortfolio. It uses React Photo View for image zooming and Swiper for image carousel."
   }
 ]
