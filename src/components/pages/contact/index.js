@@ -18,10 +18,10 @@ export default function Contact() {
 
     await emailjs
       .sendForm(
-        "service_sob3n6t", //SERVICE ID
-        "template_ol3bs8a", //TEMPLATE ID
+         process.env.NEXT_PUBLIC_EMAIL_JS_SERVICE_ID,
+        process.env.NEXT_PUBLIC_EMAIL_JS_TEMPLATE_ID,
         form.current,
-        "q-Wr4qVce_T4pGFt2" // PUBLIC KEY
+        process.env.NEXT_PUBLIC_EMAIL_JS_PUBLIC_KEY
       )
       .then(
         (result) => {
@@ -97,7 +97,7 @@ export default function Contact() {
                 <SocialContact
                   icon="fa-solid fa-envelope"
                   name="email"
-                  link="mailto:tahirahmad0234@gmail.com"
+                  link="mailto:qubartech@gmail.com"
                   delay={100}
                 />
                 <SocialContact
@@ -109,32 +109,20 @@ export default function Contact() {
                 <SocialContact
                   icon="fa-brands fa-facebook-messenger"
                   name="messenger"
-                  link="https://www.messenger.com/t/tahirahmad01"
-                  delay={200}
-                />
-                <SocialContact
-                  icon="fab fa-line"
-                  name="line"
-                  link="https://line.me/ti/p/DTFqKxFPcn"
+                  link="https://www.facebook.com/messages/t/qubartech/"
                   delay={200}
                 />
                 <SocialContact
                   icon="fab fa-linkedin-in"
                   name="linkedin"
-                  link="https://www.linkedin.com/in/tahirahmad01/"
+                  link="https://www.linkedin.com/in/qubartech/"
                   delay={250}
                 />
                 <SocialContact
                   icon="fab fa-twitter"
                   name="twitter"
-                  link="https://twitter.com/tahir_ahmad01"
+                  link="https://twitter.com/qubartech"
                   delay={300}
-                />
-                <SocialContact
-                  icon="fab fa-instagram"
-                  name="instagram"
-                  link="https://www.instagram.com/tahir_ahmad01/"
-                  delay={350}
                 />
               </ul>
             </motion.div>
