@@ -1,8 +1,7 @@
-"use client"
-import emailjs from "@emailjs/browser";
+"use client";
 import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Fade } from 'react-awesome-reveal';
+import { Fade } from "react-awesome-reveal";
 import swal from "sweetalert";
 import ContactInp from "./contactInp";
 import SocialContact from "./socialContact";
@@ -15,45 +14,50 @@ export default function Contact() {
   const sendEmail = async (e) => {
     e.preventDefault();
     setLoading(true);
+    try {
+      const formData = new FormData(form.current);
+      const payload = {
+        from_name: formData.get("from_name")?.toString().trim(),
+        email: formData.get("email")?.toString().trim(),
+        phone: formData.get("phone")?.toString().trim(),
+        subject: formData.get("subject")?.toString().trim(),
+        message: formData.get("message")?.toString().trim(),
+      };
 
-    await emailjs
-      .sendForm(
-         process.env.NEXT_PUBLIC_EMAIL_JS_SERVICE_ID,
-        process.env.NEXT_PUBLIC_EMAIL_JS_TEMPLATE_ID,
-        form.current,
-        process.env.NEXT_PUBLIC_EMAIL_JS_PUBLIC_KEY
-      )
-      .then(
-        (result) => {
-          swal({
-            title: "E-mail sent successful",
-            icon: "success",
-            button: "Close",
-            dangerMode: true,
-          }).then(setShowContactForm(false));
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-        (err) => {
-          swal({
-            title: "Something went wrong",
-            icon: "error",
-            button: "close",
-            dangerMode: true,
-          });
-        }
-      );
+        body: JSON.stringify(payload),
+      });
 
-    setLoading(false);
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Failed to send message");
+      }
+
+      swal({
+        title: "Message Sent Successfully",
+        text: "Thank you for contacting QubarTech. We have also sent a confirmation email to your inbox.",
+        icon: "success",
+        button: "Close",
+      });
+
+      form.current?.reset();
+      setShowContactForm(false);
+    } catch (err) {
+      swal({
+        title: "Could Not Send Message",
+        text: err.message || "Something went wrong. Please try again.",
+        icon: "error",
+        button: "Close",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
-
-  if (loading) {
-    swal({
-      title: "Sending message",
-      icon: "warning",
-      text: "Please wait ...",
-      button: false,
-      closeOnClickOutside: false,
-    });
-  }
 
   const containerVariants = {
     hidden: { opacity: 0 },
