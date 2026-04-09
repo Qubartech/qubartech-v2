@@ -222,7 +222,7 @@ export default function Contact() {
               >
                 <motion.div
                   className="w-24 h-24 md:w-32 md:h-32 flex items-center justify-center bg-gradient-to-br from-mainColor/20 to-blue-500/20 dark:from-mainColor/30 dark:to-blue-500/30 rounded-full border-2 border-mainColor/30 dark:border-blue-500/30 mb-6"
-                  animate={{ rotate: [0, 360] }}
+                  animate={{ rotate: [0, 0] }}
                   transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                 >
                   <motion.div
