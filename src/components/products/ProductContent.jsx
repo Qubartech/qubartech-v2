@@ -21,8 +21,8 @@ export function ProductContent() {
             Explore Our Full Product Suite
           </h3>
           <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-2xl mx-auto">
-            Discover all our innovative solutions designed to transform your
-            business and enhance productivity.
+            Discover all our innovative solutions designed to transform your business and enhance
+            productivity.
           </p>
           <a
             href="https://qubartech.com/products"
@@ -33,7 +33,7 @@ export function ProductContent() {
         </div>
       </Fade>
 
-      <Faq/>
+      <Faq />
     </div>
   );
 }

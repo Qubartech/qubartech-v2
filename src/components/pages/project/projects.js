@@ -31,18 +31,20 @@ export default function Projects({ items, isGridView }) {
             >
               <div
                 className={`relative projectBtn w-full overflow-hidden hover:cursor-pointer rounded-lg ${
-                  isGridView 
-                    ? "h-64 sm:h-52 lg:h-56" 
+                  isGridView
+                    ? "h-64 sm:h-52 lg:h-56"
                     : "flex flex-col sm:flex-row items-center gap-4 sm:gap-6 p-4 h-auto"
                 }`}
                 onClick={() => handleOpen(id)}
               >
                 {/* Image Section */}
-                <div className={`${
-                  isGridView 
-                    ? "w-full h-full absolute inset-0" 
-                    : "shrink-0 w-full sm:w-60 h-40 sm:h-28 md:h-36 overflow-hidden rounded-md relative"
-                }`}>
+                <div
+                  className={`${
+                    isGridView
+                      ? "w-full h-full absolute inset-0"
+                      : "shrink-0 w-full sm:w-60 h-40 sm:h-28 md:h-36 overflow-hidden rounded-md relative"
+                  }`}
+                >
                   <LazyLoadImage
                     src={Array.isArray(imageSrc) ? imageSrc[0] : imageSrc}
                     placeholderSrc={placeholderSrc}
@@ -61,13 +63,11 @@ export default function Projects({ items, isGridView }) {
                   // Grid View hover overlay
                   <div className="absolute bg-white/90 dark:bg-gray-900/90 backdrop-blur h-[80px] w-full -bottom-full left-0 z-30 flex justify-center items-center slide-up transition-all ease-in-out duration-500 text-black dark:text-white">
                     <div>
-                      <div className="font-semibold capitalize text-base text-center">
-                        {name}
-                      </div>
+                      <div className="font-semibold capitalize text-base text-center">{name}</div>
                       <div className="text-center text-sm mt-1">
                         {category.map((cat, idx) => (
-                          <span 
-                            key={idx} 
+                          <span
+                            key={idx}
                             className="inline-block bg-blue-100 text-blue-800 text-[10px] sm:text-xs px-2 py-0.5 rounded-full mx-0.5 sm:mx-1 dark:bg-blue-900/30 dark:text-blue-300"
                           >
                             {cat}
@@ -83,12 +83,13 @@ export default function Projects({ items, isGridView }) {
                       {name}
                     </div>
                     <div className="text-sm line-clamp-2 mt-1 mb-3 text-gray-600 dark:text-gray-400">
-                      {description || "Explore this amazing project by hovering or clicking. Built with modern tools and clean code principles."}
+                      {description ||
+                        "Explore this amazing project by hovering or clicking. Built with modern tools and clean code principles."}
                     </div>
                     <div className="flex gap-2 flex-wrap">
                       {category.map((cat, idx) => (
-                        <span 
-                          key={idx} 
+                        <span
+                          key={idx}
                           className="bg-blue-50 border border-blue-200 text-blue-700 text-xs px-2.5 py-0.5 rounded-full dark:bg-blue-900/20 dark:border-blue-800 dark:text-blue-300 capitalize"
                         >
                           {cat}
@@ -103,12 +104,7 @@ export default function Projects({ items, isGridView }) {
         })}
       </AnimatePresence>
 
-      <ProjectModal
-        open={open}
-        handleOpen={handleOpen}
-        setOpen={setOpen}
-        projectId={projectId}
-      />
+      <ProjectModal open={open} handleOpen={handleOpen} setOpen={setOpen} projectId={projectId} />
     </>
   );
 }

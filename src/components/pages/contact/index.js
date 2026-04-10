@@ -112,7 +112,8 @@ export default function Contact() {
                 </h5>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
-                We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+                We&apos;d love to hear from you. Send us a message and we&apos;ll respond as soon as
+                possible.
               </p>
               <ul className="space-y-3">
                 <SocialContact
@@ -167,12 +168,7 @@ export default function Contact() {
                 viewport={{ once: true }}
               >
                 <div className="grid gap-5 grid-cols-1 lg:grid-cols-2 w-full">
-                  <ContactInp
-                    placeholder="Your Name"
-                    type="text"
-                    name="from_name"
-                    required
-                  />
+                  <ContactInp placeholder="Your Name" type="text" name="from_name" required />
                   <ContactInp
                     placeholder="Your Email"
                     type="email"
@@ -205,7 +201,12 @@ export default function Contact() {
                   </Fade>
                 </div>
 
-                <motion.div className="text-center mt-auto" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.5 }}>
+                <motion.div
+                  className="text-center mt-auto"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                >
                   <motion.button
                     type="submit"
                     className="bg-gradient-to-r from-mainColor to-blue-500 hover:shadow-lg font-semibold rounded-xl text-base px-8 md:px-12 py-3.5 text-center text-white transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed relative overflow-hidden group"
@@ -250,9 +251,12 @@ export default function Contact() {
                     <i className="fa-solid fa-check text-4xl md:text-5xl text-mainColor dark:text-blue-400"></i>
                   </motion.div>
                 </motion.div>
-                <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3 text-center">Thank You!</h1>
+                <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3 text-center">
+                  Thank You!
+                </h1>
                 <p className="text-center text-gray-600 dark:text-gray-400 max-w-md mb-8">
-                  We've received your message and will get back to you as soon as possible. We appreciate your interest in QubarTech!
+                  We&apos;ve received your message and will get back to you as soon as possible. We
+                  appreciate your interest in QubarTech!
                 </p>
                 <motion.button
                   onClick={() => setShowContactForm(true)}

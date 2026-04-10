@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React from "react";
 import Title from "../title";
 import AnimatedGradientText from "@/components/magicui/animated-gradient-text";
@@ -27,7 +27,10 @@ function Welcome() {
 
       <div className="relative space-y-6 text-center">
         <AnimatedGradientText className="mx-auto">
-          <span className="h-2 w-2 rounded-full bg-mainColor dark:bg-emerald-300 mr-2" aria-hidden="true"></span>
+          <span
+            className="h-2 w-2 rounded-full bg-mainColor dark:bg-emerald-300 mr-2"
+            aria-hidden="true"
+          ></span>
           <span className="text-sm font-semibold">Building software that lasts</span>
         </AnimatedGradientText>
 
@@ -47,7 +50,8 @@ function Welcome() {
         </motion.div>
 
         <p className="mx-auto max-w-3xl text-base font-medium leading-7 text-gray-700 dark:text-gray-400 sm:text-lg">
-          We are a Bangladesh-based team crafting secure, scalable web and mobile products. From discovery to delivery, we partner closely to ship reliable experiences for global clients.
+          We are a Bangladesh-based team crafting secure, scalable web and mobile products. From
+          discovery to delivery, we partner closely to ship reliable experiences for global clients.
         </p>
       </div>
     </div>

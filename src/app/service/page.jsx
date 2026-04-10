@@ -24,7 +24,10 @@ export default function OurServicePage() {
   return (
     <>
       <PageTitle title="Service" />
-      <PageHeader title="Our Service" des="Explore our comprehensive software development services."/>
+      <PageHeader
+        title="Our Service"
+        des="Explore our comprehensive software development services."
+      />
       <PageLayout>
         <div className="pt-6">
           <Service />

@@ -1,7 +1,7 @@
 import PageHeader from "../components/pageHeader";
 import PageLayout from "../components/pageLayout";
 import PageTitle from "../components/pageTitle";
-import ContactUs from '../components/pages/contact/index';
+import ContactUs from "../components/pages/contact/index";
 
 export default function Contact() {
   return (
@@ -10,7 +10,7 @@ export default function Contact() {
       <PageHeader title="Contact Us" />{" "}
       <PageLayout>
         <div>
-          <ContactUs/>
+          <ContactUs />
         </div>
       </PageLayout>
     </>

@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function FollowUs({link, icon}) {
+export default function FollowUs({ link, icon }) {
   return (
     <>
       <a href={link || "#"} target="_blank" rel="noreferrer">

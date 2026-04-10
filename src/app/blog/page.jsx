@@ -30,7 +30,7 @@ export default function Blog() {
       />
       <PageLayout>
         <BlogContent />
-        <Faq/>
+        <Faq />
       </PageLayout>
     </>
   );

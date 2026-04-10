@@ -24,13 +24,7 @@ export default function WebSec() {
           </div>
         </div>
         <div className="my-9 lg:my-0">
-          <Image
-            src={WebImg}
-            alt="webDevs"
-            height="0"
-            width="0"
-            className="w-full"
-          />
+          <Image src={WebImg} alt="webDevs" height="0" width="0" className="w-full" />
         </div>
       </div>
     </>

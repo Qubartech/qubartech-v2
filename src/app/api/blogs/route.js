@@ -12,10 +12,7 @@ export async function GET(request) {
 
     // Validate limit
     if (limit < 1 || limit > 50) {
-      return Response.json(
-        { error: "Limit must be between 1 and 50" },
-        { status: 400 }
-      );
+      return Response.json({ error: "Limit must be between 1 and 50" }, { status: 400 });
     }
 
     const blogs = await fetchHashnodeBlogs(limit);
@@ -39,7 +36,7 @@ export async function GET(request) {
     );
   } catch (error) {
     console.error("Error in /api/blogs:", error);
-    
+
     // Return error response but don't throw
     // This allows client-side fallback to work
     return Response.json(
@@ -50,7 +47,7 @@ export async function GET(request) {
         data: [],
         timestamp: new Date().toISOString(),
       },
-      { 
+      {
         status: 500,
         headers: {
           // Short cache on errors to retry quickly

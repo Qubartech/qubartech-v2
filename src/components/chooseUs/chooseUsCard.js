@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 export default function ChooseUsCard({ amount, title }) {
   return (
     <Slide triggerOnce direction="up">
-      <motion.div 
+      <motion.div
         className="group relative w-full from-white to-gray-50 dark:from-slate-900 dark:to-slate-900 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden border border-gray-200 dark:border-gray-800 hover:border-mainColor dark:shadow-lg dark:hover:shadow-2xl px-6 py-8 h-full dark:hover:border-blue-400"
         whileHover={{ y: -8 }}
         whileTap={{ scale: 0.98 }}
@@ -22,9 +22,7 @@ export default function ChooseUsCard({ amount, title }) {
           </div>
 
           <div className="space-y-1">
-            <h2 className="text-3xl font-semibold text-gray-900 dark:text-white">
-              {amount}+
-            </h2>
+            <h2 className="text-3xl font-semibold text-gray-900 dark:text-white">{amount}+</h2>
             <p className="text-base font-medium text-gray-600 transition-colors duration-300 group-hover:text-gray-800 dark:text-gray-300 dark:group-hover:text-white">
               {title}
             </p>

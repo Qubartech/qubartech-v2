@@ -1,27 +1,50 @@
 [
-    {
-        "name" : "Tahir Ahmad",
-        "position" : "Co-Founder / Web Developer",
-        "image" : "/image/our_teams/tahir.jpg"
-    },
-    {
-      "name": "Rafiul Islam",
-      "position": "Co-Founder / Android Developer",
-      "image": "/image/our_teams/rafiul.jpg"
-    },
-    {
-      "name": "Rakibul Islam",
-      "position": "Co-Founder / Web Developer",
-      "image": "/image/our_teams/rakib.jpg"
-    },
-    {
-      "name": "Tanvir Shaharia",
-      "position": "Android Developer",
-      "image": "/image/our_teams/tanvir.jpg"
-    },
-    {
-      "name": "Sajal Ali",
-      "position": "Web Developer",
-      "image": "/image/our_teams/sajal.jpg"
+  {
+    "name": "Tahir Ahmad",
+    "position": "Co-Founder / Web Developer",
+    "image": "/image/our_teams/tahir.jpg",
+    "social": {
+      "linkedin": "https://www.linkedin.com/in/tah",
+      "twitter": "https://x.com/",
+      "github": "https://github.com/",
+      "portfolio": "https://portfolio.example.com/tahir-ahmad"
     }
+  },
+  {
+    "name": "Rafiul Islam",
+    "position": "Co-Founder / Android Developer",
+    "image": "/image/our_teams/rafiul.jpg",
+    "social": {
+      "linkedin": "https://www.linkedin.com/",
+      "portfolio": "https://portfolio.example.com/rafiul-islam"
+    }
+  },
+  {
+    "name": "Rakibul Islam",
+    "position": "Co-Founder / Web Developer",
+    "image": "/image/our_teams/rakib.jpg",
+    "social": {
+      "github": "https://github.com/",
+      "portfolio": "https://portfolio.example.com/rakibul-islam"
+    }
+  },
+  {
+    "name": "Tanvir Shaharia",
+    "position": "Android Developer",
+    "image": "/image/our_teams/tanvir.jpg",
+    "social": {
+      "linkedin": "https://www.linkedin.com/",
+      "github": "https://github.com/",
+      "portfolio": "https://portfolio.example.com/tanvir-shaharia"
+    }
+  },
+  {
+    "name": "Sajal Ali",
+    "position": "Web Developer",
+    "image": "/image/our_teams/sajal.jpg",
+    "social": {
+      "twitter": "https://x.com/",
+      "portfolio": "https://portfolio.example.com/sajal-ali"
+    }
+  }
 ]

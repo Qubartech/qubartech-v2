@@ -28,7 +28,7 @@ export function FilterProject({
   setSelectedCategories,
   selectedTypes,
   setSelectedTypes,
-  itemsLength
+  itemsLength,
 }) {
   const handleCategoryChange = (category) => {
     const lowerCaseCategory = category.toLowerCase();
@@ -74,8 +74,7 @@ export function FilterProject({
             <div className="grid gap-4 py-2">
               {categories.map((category) => {
                 const lowerCaseCategory = category.toLowerCase();
-                const isChecked =
-                  selectedCategories.includes(lowerCaseCategory);
+                const isChecked = selectedCategories.includes(lowerCaseCategory);
 
                 return (
                   <div className="flex items-center" key={lowerCaseCategory}>
@@ -105,10 +104,7 @@ export function FilterProject({
                 checked={selectedTypes.includes("associated")}
                 onCheckedChange={() => handleTypeChange("associated")}
               />
-              <Label
-                htmlFor="Associated"
-                className="ml-2 text-sm font-medium capitalize"
-              >
+              <Label htmlFor="Associated" className="ml-2 text-sm font-medium capitalize">
                 Associated with company
               </Label>
             </div>
@@ -119,10 +115,7 @@ export function FilterProject({
                 checked={selectedTypes.includes("personal")}
                 onCheckedChange={() => handleTypeChange("personal")}
               />
-              <Label
-                htmlFor="PersonalProject"
-                className="ml-2 text-sm font-medium capitalize"
-              >
+              <Label htmlFor="PersonalProject" className="ml-2 text-sm font-medium capitalize">
                 Personal Project
               </Label>
             </div>

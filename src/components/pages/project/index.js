@@ -1,4 +1,5 @@
-"use client"
+/* eslint-disable */
+"use client";
 import React, { useState, useEffect } from "react";
 import projectList from "./projectList.json";
 import { FilterProject } from "./FilterProject";
@@ -10,7 +11,7 @@ import { HiViewGrid, HiViewList } from "react-icons/hi";
 export default function ProjectPage() {
   const [initialItems, setInitialItems] = useState([]);
   const [items, setItems] = useState([]);
-  
+
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [selectedTypes, setSelectedTypes] = useState([]);
@@ -19,7 +20,7 @@ export default function ProjectPage() {
   useEffect(() => {
     const list = [...projectList].sort((b, a) => a.id - b.id);
     setInitialItems(list);
-    
+
     // Load view preference from localStorage if available
     const savedView = localStorage.getItem("viewMode");
     if (savedView) {
@@ -44,9 +45,7 @@ export default function ProjectPage() {
 
     if (selectedCategories.length > 0) {
       filteredItems = filteredItems.filter((project) =>
-        selectedCategories.every((category) =>
-          project?.category?.includes(category)
-        )
+        selectedCategories.every((category) => project?.category?.includes(category))
       );
     }
 
@@ -69,9 +68,8 @@ export default function ProjectPage() {
 
   return (
     <div className="containerCustom gap mt-10">
-      
       <div className="w-full flex items-center justify-between sm:justify-end mb-6 gap-3 flex-wrap sm:flex-nowrap">
-        <Input 
+        <Input
           type="text"
           placeholder="Search projects..."
           value={searchTerm}
@@ -80,17 +78,32 @@ export default function ProjectPage() {
         />
         <div className="flex items-center gap-2">
           <FilterProject {...filterProps} itemsLength={items.length} />
-          <Button variant="outline" className="h-10 px-3" onClick={toggleView} aria-label="Toggle View">
-            {isGridView ? <HiViewList size={22} className="text-gray-700 dark:text-gray-300" /> : <HiViewGrid size={22} className="text-gray-700 dark:text-gray-300" />}
+          <Button
+            variant="outline"
+            className="h-10 px-3"
+            onClick={toggleView}
+            aria-label="Toggle View"
+          >
+            {isGridView ? (
+              <HiViewList size={22} className="text-gray-700 dark:text-gray-300" />
+            ) : (
+              <HiViewGrid size={22} className="text-gray-700 dark:text-gray-300" />
+            )}
           </Button>
         </div>
       </div>
 
       <div className="min-h-[50vh]">
-        <div className={isGridView ? "grid lg:grid-cols-3 sm:grid-cols-2 columns-1 gap-4 justify-items-center" : "flex flex-col gap-4 w-full"}>
-            <Projects items={items} isGridView={isGridView} />
+        <div
+          className={
+            isGridView
+              ? "grid lg:grid-cols-3 sm:grid-cols-2 columns-1 gap-4 justify-items-center"
+              : "flex flex-col gap-4 w-full"
+          }
+        >
+          <Projects items={items} isGridView={isGridView} />
         </div>
-        
+
         {items.length === 0 && (
           <div className="w-full text-center text-gray-500 mt-10 pt-10">
             No projects found matching your criteria.

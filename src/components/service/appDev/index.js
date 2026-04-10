@@ -9,20 +9,14 @@ export default function AppDev(props) {
     <>
       <div className="grid grid-cols-1 xl:grid-cols-2 items-center gap">
         <div className="order-last xl:order-first">
-          <Image
-            src={AppDevImg}
-            alt="webDevs"
-            height="0"
-            width="0"
-            className="w-full"
-          />
+          <Image src={AppDevImg} alt="webDevs" height="0" width="0" className="w-full" />
         </div>
         <div className="text-center lg:text-left">
           <Title title="App Development" />
           <div className="my-4 text-gray-700 dark:text-gray-300">
-            We build fast, secure mobile apps with native performance and modern UI
-            patterns. From Kotlin and Jetpack Compose to robust CI/CD and testing,
-            we ship reliable experiences users love.
+            We build fast, secure mobile apps with native performance and modern UI patterns. From
+            Kotlin and Jetpack Compose to robust CI/CD and testing, we ship reliable experiences
+            users love.
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7 place-items-center">
             <ListButton buttonName="kotlin Development" />

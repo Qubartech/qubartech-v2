@@ -1,1 +1,3 @@
-404: Not Found
+export default function InputWithDebounce() {
+  return <></>;
+}

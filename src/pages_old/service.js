@@ -2,7 +2,7 @@ import React from "react";
 import PageHeader from "../components/pageHeader";
 import PageLayout from "../components/pageLayout";
 import PageTitle from "../components/pageTitle";
-import Service from '../components/service/service';
+import Service from "../components/service/service";
 
 export default function OurServicePage() {
   return (
@@ -11,9 +11,9 @@ export default function OurServicePage() {
       <PageHeader title="Our Service" />{" "}
       <PageLayout>
         <div className="pt-6">
-        <Service/>
+          <Service />
         </div>
       </PageLayout>
-    </ >
+    </>
   );
 }

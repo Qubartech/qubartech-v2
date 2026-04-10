@@ -15,7 +15,7 @@ export default function Home() {
       <PageTitle title="Home" />
       <Header />
       <PageLayout>
-        <Welcome/>
+        <Welcome />
         <Service />
         <ChooseUs />
         <HaveQuestion />
