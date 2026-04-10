@@ -29,10 +29,10 @@ function buildLeadNotificationTemplate({ fromName, email, phone, subject, messag
   const submittedAt = new Date().toLocaleString("en-US", { dateStyle: "full", timeStyle: "short" });
 
   return `
-    <div style="margin:0;padding:24px 16px;background:#f4f7fb;font-family:Segoe UI,Arial,sans-serif;color:#1f2937;">
+    <div style="margin:0;padding:24px 0px;font-family:Segoe UI,Arial,sans-serif;color:#1f2937;">
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;box-shadow:0 4px 6px rgba(0,0,0,0.05);">
         <tr>
-          <td style="padding:32px 24px;background:rgb(17, 208, 158);color:#ffffff;text-align:center;">
+          <td style="padding:32px 20px;background:rgb(17, 208, 158);color:#ffffff;text-align:center;">
             <p style="margin:0 0 8px;font-size:14px;letter-spacing:0.05em;text-transform:uppercase;font-weight:600;opacity:0.9;">New Website Inquiry</p>
             <h1 style="margin:0;font-size:24px;line-height:1.3;font-weight:700;">${WEBSITE_NAME} Contact Form</h1>
           </td>
@@ -77,10 +77,10 @@ function buildAutoReplyTemplate({ fromName, subject }) {
   const safeSubject = escapeHtml(subject);
 
   return `
-    <div style="margin:0;padding:24px 16px;background:#f4f7fb;font-family:Segoe UI,Arial,sans-serif;color:#1f2937;">
+    <div style="margin:0;padding:24px 0px;font-family:Segoe UI,Arial,sans-serif;color:#1f2937;">
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;box-shadow:0 4px 6px rgba(0,0,0,0.05);">
         <tr>
-          <td style="padding:32px 24px;background:rgb(17, 208, 158);color:#ffffff;text-align:center;">
+          <td style="padding:32px 20px;background:rgb(17, 208, 158);color:#ffffff;text-align:center;">
             <p style="margin:0 0 8px;font-size:14px;letter-spacing:0.05em;text-transform:uppercase;font-weight:600;opacity:0.9;">Message Received</p>
             <h1 style="margin:0;font-size:24px;line-height:1.3;font-weight:700;">Thanks for reaching out to ${WEBSITE_NAME}</h1>
           </td>
@@ -104,7 +104,7 @@ function buildAutoReplyTemplate({ fromName, subject }) {
         </tr>
         <tr>
           <td style="padding:20px 24px;font-size:13px;color:#6b7280;line-height:1.5;text-align:center;background:#f8fafc;border-top:1px solid #e5e7eb;">
-            This is an automated confirmation email. Please do not reply directly to this message.
+            This is an automated confirmation email.
           </td>
         </tr>
       </table>

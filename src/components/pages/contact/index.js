@@ -11,9 +11,25 @@ export default function Contact() {
   const [showContactForm, setShowContactForm] = useState(true);
   const form = useRef();
 
+  const toggleSwalFog = (active) => {
+    if (typeof document === "undefined") return;
+    document.body.classList.toggle("swal-fog-active", active);
+  };
+
   const sendEmail = async (e) => {
     e.preventDefault();
     setLoading(true);
+    toggleSwalFog(true);
+
+    swal({
+      title: "Sending...",
+      text: "Please wait while we send your message.",
+      icon: "info",
+      buttons: false,
+      closeOnClickOutside: false,
+      closeOnEsc: false,
+    });
+
     try {
       const formData = new FormData(form.current);
       const payload = {
@@ -38,7 +54,7 @@ export default function Contact() {
         throw new Error(result.error || "Failed to send message");
       }
 
-      swal({
+      await swal({
         title: "Message Sent Successfully",
         text: "Thank you for contacting QubarTech. We have also sent a confirmation email to your inbox.",
         icon: "success",
@@ -48,13 +64,14 @@ export default function Contact() {
       form.current?.reset();
       setShowContactForm(false);
     } catch (err) {
-      swal({
+      await swal({
         title: "Could Not Send Message",
         text: err.message || "Something went wrong. Please try again.",
         icon: "error",
         button: "Close",
       });
     } finally {
+      toggleSwalFog(false);
       setLoading(false);
     }
   };
@@ -222,8 +239,8 @@ export default function Contact() {
               >
                 <motion.div
                   className="w-24 h-24 md:w-32 md:h-32 flex items-center justify-center bg-gradient-to-br from-mainColor/20 to-blue-500/20 dark:from-mainColor/30 dark:to-blue-500/30 rounded-full border-2 border-mainColor/30 dark:border-blue-500/30 mb-6"
-                  animate={{ rotate: [0, 0] }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  animate={{ scale: [1, 1.12, 1] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
                 >
                   <motion.div
                     initial={{ scale: 0 }}
