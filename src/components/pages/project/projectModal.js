@@ -6,6 +6,11 @@ import { Pagination, Navigation, Autoplay } from "swiper/modules";
 import { PhotoProvider, PhotoView } from "react-photo-view";
 import projectList from "./projectList.json";
 import { IoIosArrowBack } from "react-icons/io";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { useTheme } from "next-themes";
+import Navbar from "../../navigation/navbar";
+import Footer from "../../footer/footer";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -13,6 +18,18 @@ import "swiper/css/pagination";
 import "react-photo-view/dist/react-photo-view.css";
 
 function ProjectModal({ setOpen, open, projectId }) {
+  const [mounted, setMounted] = useState(false);
+  const { theme, setTheme } = useTheme();
+
+  const colorTheme = theme === "dark" ? "light" : "dark";
+  const toggleDarkMode = () => {
+    setTheme(colorTheme);
+  };
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const handleClose = () => {
     document.body.classList.remove("overflow-hidden");
     setOpen(false);
@@ -31,7 +48,9 @@ function ProjectModal({ setOpen, open, projectId }) {
     document.body.classList.add("overflow-hidden");
   }
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -39,17 +58,18 @@ function ProjectModal({ setOpen, open, projectId }) {
           animate={{ x: 0 }}
           exit={{ x: "100%" }}
           transition={{ duration: 0.4, ease: "easeInOut" }}
-          className="fixed top-0 right-0 h-full w-full bg-gray-50 dark:bg-[#111827] z-[9999] shadow-lg"
+          className="fixed top-0 right-0 h-[100dvh] w-full bg-gray-50 dark:bg-[#111827] z-[999999] shadow-lg flex flex-col"
         >
           <div className="h-screen w-full overflow-y-auto">
-            <div className="containerCustom max-w-screen-lg py-5 mx-auto px-4 mt-16 md:mt-24">
+            <Navbar theme={theme} toggleDarkMode={toggleDarkMode} loading={mounted} />
+            <div className="containerCustom max-w-screen-lg py-5 mx-auto px-4 mt-24 mb-10">
               {/* Close Button */}
               <button
-                className="mb-5 pl-2 pr-4 py-1.5 rounded-md dark:bg-[#2b3035] bg-gray-200 hover:bg-gray-300 dark:hover:bg-[#27282f] dark:text-white text-gray-700 z-50 flex items-center gap-1 transition-colors"
+                className="mb-5 pl-2 pr-4 py-1.5 rounded-md dark:bg-[#2b3035] bg-gray-200 hover:bg-gray-300 dark:hover:bg-[#27282f] dark:text-white text-gray-700 flex items-center gap-1 transition-colors"
                 onClick={handleClose}
               >
                 <IoIosArrowBack />
-                Back
+                Back to Projects
               </button>
 
               {/* Image Section */}
@@ -138,10 +158,12 @@ function ProjectModal({ setOpen, open, projectId }) {
                 )}
               </div>
             </div>
+            <Footer />
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 
