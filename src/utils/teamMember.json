@@ -4,10 +4,11 @@
     "position": "Co-Founder / Web Developer",
     "image": "/image/our_teams/tahir.jpg",
     "social": {
-      "linkedin": "https://www.linkedin.com/in/tah",
-      "twitter": "https://x.com/",
-      "github": "https://github.com/",
-      "portfolio": "https://portfolio.example.com/tahir-ahmad"
+      "facebook": "https://www.facebook.com/TahirAhmad01/",
+      "linkedin": "https://www.linkedin.com/in/tahirahmad01/",
+      "github": "https://github.com/TahirAhmad01",
+      "portfolio": "https://tahirahmad.vercel.app/",
+      "x": "https://x.com/TahirAhmad01"
     }
   },
   {
@@ -15,8 +16,10 @@
     "position": "Co-Founder / Android Developer",
     "image": "/image/our_teams/rafiul.jpg",
     "social": {
-      "linkedin": "https://www.linkedin.com/",
-      "portfolio": "https://portfolio.example.com/rafiul-islam"
+      "facebook": "https://www.facebook.com/rafi1357",
+      "linkedin": "https://www.linkedin.com/in/rafi1357/",
+      "github": "https://github.com/rafiul587",
+      "portfolio": "https://rafiul.vercel.app/"
     }
   },
   {
@@ -24,8 +27,9 @@
     "position": "Co-Founder / Web Developer",
     "image": "/image/our_teams/rakib.jpg",
     "social": {
-      "github": "https://github.com/",
-      "portfolio": "https://portfolio.example.com/rakibul-islam"
+      "facebook": "https://www.facebook.com/rakib.dev.null",
+      "linkedin": "https://www.linkedin.com/in/rakibul-islam-b439a8226/",
+      "github": "https://github.com/rakib-587"
     }
   },
   {
@@ -33,9 +37,10 @@
     "position": "Android Developer",
     "image": "/image/our_teams/tanvir.jpg",
     "social": {
-      "linkedin": "https://www.linkedin.com/",
-      "github": "https://github.com/",
-      "portfolio": "https://portfolio.example.com/tanvir-shaharia"
+      "facebook": "https://www.facebook.com/tanvir.softwaredev",
+      "linkedin": "https://www.linkedin.com/in/tanvir-shaharia/",
+      "github": "https://github.com/tanvir-shaharia",
+      "portfolio": "https://tanvirshaharia.vercel.app/"
     }
   },
   {
@@ -43,8 +48,9 @@
     "position": "Web Developer",
     "image": "/image/our_teams/sajal.jpg",
     "social": {
-      "twitter": "https://x.com/",
-      "portfolio": "https://portfolio.example.com/sajal-ali"
+      "linkedin": "https://www.linkedin.com/in/mdsajalali/",
+      "github": "https://github.com/mdsajalali",
+      "portfolio": "https://sajalali.vercel.app/"
     }
   }
 ]

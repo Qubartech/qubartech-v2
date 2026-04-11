@@ -11,8 +11,9 @@ export default function TeamCard({ member }) {
     "https://i.ibb.co/phyw7q8/picture-profile-icon-male-icon-human-or-people-sign-and-symbol-free-vector.jpg";
   const socialLinks = [
     { key: "linkedin", icon: "fab fa-linkedin", label: "LinkedIn" },
-    { key: "twitter", icon: "fab fa-twitter", label: "Twitter" },
     { key: "github", icon: "fab fa-github", label: "GitHub" },
+    { key: "facebook", icon: "fab fa-facebook", label: "Facebook" },
+    { key: "x", icon: "fab fa-twitter", label: "Twitter" },
     { key: "portfolio", icon: "fas fa-globe", label: "Portfolio" },
   ].filter((item) => social?.[item.key]);
 
