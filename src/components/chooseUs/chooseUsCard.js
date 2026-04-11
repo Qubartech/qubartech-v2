@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { Slide } from "react-awesome-reveal";
 import { motion } from "framer-motion";
 
@@ -28,10 +29,10 @@ export default function ChooseUsCard({ amount, title }) {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-sm font-semibold text-mainColor/90 transition group-hover:translate-x-1 group-hover:text-indigo-600 dark:text-blue-300">
+          <Link href="/about" className="flex items-center gap-2 text-sm font-semibold text-mainColor/90 transition group-hover:translate-x-1 group-hover:text-indigo-600 dark:text-blue-300">
             <span>Why we are chosen</span>
             <span aria-hidden="true">→</span>
-          </div>
+          </Link>
         </div>
 
         <div
