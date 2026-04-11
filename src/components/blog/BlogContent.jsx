@@ -33,10 +33,7 @@ export function BlogContent() {
           throw new Error("No blogs received");
         }
       } catch (err) {
-        console.error(
-          "Error fetching Hasnode blogs, falling back to static list:",
-          err,
-        );
+        console.error("Error fetching Hasnode blogs, falling back to static list:", err);
         // Fallback to static blog list
         setBlogs(blogList.slice(0, 9));
         setIsFallback(true);
@@ -56,9 +53,7 @@ export function BlogContent() {
         <div className="flex justify-center items-center min-h-96">
           <div className="text-center">
             <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-mainColor"></div>
-            <p className="mt-4 text-gray-600 dark:text-gray-400">
-              Loading blogs...
-            </p>
+            <p className="mt-4 text-gray-600 dark:text-gray-400">Loading blogs...</p>
           </div>
         </div>
       )}
@@ -87,9 +82,7 @@ export function BlogContent() {
       {/* Empty State */}
       {!loading && blogs.length === 0 && !error && (
         <div className="text-center py-12">
-          <p className="text-gray-600 dark:text-gray-400">
-            No blogs available at the moment.
-          </p>
+          <p className="text-gray-600 dark:text-gray-400">No blogs available at the moment.</p>
         </div>
       )}
 
@@ -99,8 +92,8 @@ export function BlogContent() {
           Read More on Our Blog
         </h3>
         <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-2xl mx-auto">
-          Visit our full blog at blog.qubartech.com for more articles on
-          Android, Kotlin, and software development.
+          Visit our full blog at blog.qubartech.com for more articles on Android, Kotlin, and
+          software development.
         </p>
         <a
           href="https://blog.qubartech.com"

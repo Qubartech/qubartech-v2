@@ -11,10 +11,7 @@ const port = 3000;
 const app = next({ dev, hostname, port });
 const handle = app.getRequestHandler();
 cnad.config("/home/qubarte1/nodevenv/nextqubartech/16");
-cnad.watch([
-  "/home/qubarte1/nextqubartech/tmp/restart.txt",
-  "another/path/to/restart/file.txt",
-]);
+cnad.watch(["/home/qubarte1/nextqubartech/tmp/restart.txt", "another/path/to/restart/file.txt"]);
 
 app.prepare().then(() => {
   cnad.start();

@@ -126,24 +126,11 @@ export default async function RootLayout({ children }) {
         <meta name="language" content="English" />
         <meta name="distribution" content="global" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta
-          name="apple-mobile-web-app-status-bar-style"
-          content="black-translucent"
-        />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="theme-color" content="#0b1327" />
-        <link
-          href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
-          rel="stylesheet"
-        />
-        <script
-          src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"
-          async
-        ></script>
-        <script
-          src="https://kit.fontawesome.com/b4ed653758.js"
-          aria-hidden="true"
-          async
-        ></script>
+        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+        <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js" async></script>
+        <script src="https://kit.fontawesome.com/b4ed653758.js" aria-hidden="true" async></script>
 
         {/* JSON-LD Schema Markup */}
         <script

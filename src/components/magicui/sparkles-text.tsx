@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import React, { CSSProperties } from "react";
+import React, { CSSProperties, useState } from "react";
 
 export interface SparklesTextProps {
   text: string;
@@ -19,21 +19,27 @@ export default function SparklesText({
   sparklesCount = 10,
   colors = { first: "#9E7AFF", second: "#FE8BBB" },
 }: SparklesTextProps) {
-  const sparkles = Array.from({ length: sparklesCount });
+  const [sparkles] = useState(() =>
+    Array.from({ length: sparklesCount }).map(() => ({
+      x: `${Math.random() * 100}%`,
+      y: `${Math.random() * 100}%`,
+      delay: `${Math.random() * 2}s`,
+    }))
+  );
 
   return (
     <div className={cn("relative inline-block", className)}>
       <span className="relative z-10">{text}</span>
       <div className="absolute inset-0">
-        {sparkles.map((_, i) => (
+        {sparkles.map((sparkle, i) => (
           <span
             key={i}
             className="pointer-events-none absolute inline-block opacity-0"
             style={
               {
-                "--x": `${Math.random() * 100}%`,
-                "--y": `${Math.random() * 100}%`,
-                "--delay": `${Math.random() * 2}s`,
+                "--x": sparkle.x,
+                "--y": sparkle.y,
+                "--delay": sparkle.delay,
                 left: "var(--x)",
                 top: "var(--y)",
                 animation: "sparkle 2s ease-in-out infinite",

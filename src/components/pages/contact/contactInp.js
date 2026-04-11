@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Fade } from 'react-awesome-reveal';
+import { Fade } from "react-awesome-reveal";
 
 export default function ContactInp({ delay, type, placeholder, ...rest }) {
   return (

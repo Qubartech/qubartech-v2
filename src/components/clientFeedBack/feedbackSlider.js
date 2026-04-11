@@ -18,7 +18,7 @@ function SamplePrevArrow(props) {
   return (
     <div
       className={`${className} before:text-gray-500 dark:before:text-gray-400 before:content-['←'] !hidden md:!block`}
-      style={{ ...style}}
+      style={{ ...style }}
       onClick={onClick}
     />
   );

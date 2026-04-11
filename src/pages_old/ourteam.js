@@ -1,7 +1,7 @@
 import teamMember from "@/utils/teamMember";
 import TeamCard from "../components/ourTeam/teamCard";
-import PageHeader from '../components/pageHeader';
-import PageLayout from '../components/pageLayout';
+import PageHeader from "../components/pageHeader";
+import PageLayout from "../components/pageLayout";
 import PageTitle from "../components/pageTitle";
 
 export default function OurTeam() {

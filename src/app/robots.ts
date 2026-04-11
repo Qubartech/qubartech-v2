@@ -1,12 +1,12 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/admin', '/api', '/private'],
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/admin", "/api", "/private"],
     },
-    sitemap: 'https://qubartech.com/sitemap.xml',
-  }
+    sitemap: "https://qubartech.com/sitemap.xml",
+  };
 }

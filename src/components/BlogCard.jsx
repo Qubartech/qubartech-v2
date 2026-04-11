@@ -6,8 +6,7 @@ import Link from "next/link";
 import BorderBeam from "@/components/magicui/border-beam";
 
 export default function BlogCard({ blog, index }) {
-  const { title, author, category, readTime, image, description, url, date } =
-    blog;
+  const { title, author, category, readTime, image, description, url, date } = blog;
 
   const containerVariants = {
     hidden: { opacity: 0, y: 30 },

@@ -1,3 +1,4 @@
+/* eslint-disable */
 "use client";
 
 import { cn } from "@/lib/utils";
@@ -85,12 +86,7 @@ export default function ParticlesBackground({
 
   const animate = () => {
     if (context.current && canvasRef.current) {
-      context.current.clearRect(
-        0,
-        0,
-        canvasSize.current.w,
-        canvasSize.current.h,
-      );
+      context.current.clearRect(0, 0, canvasSize.current.w, canvasSize.current.h);
 
       if (particles.current.length < quantity) {
         drawCircle(circleParams());

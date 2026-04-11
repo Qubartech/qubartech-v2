@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React from "react";
 import Title from "./../title";
 import FeedbackSlider from "./feedbackSlider";
@@ -9,7 +9,7 @@ export default function ClientFeedBack(props) {
       <div className="gap">
         <Title title="Client feedback" className="text-center" />
         <div className="my-9">
-        <FeedbackSlider />
+          <FeedbackSlider />
         </div>
       </div>
     </>

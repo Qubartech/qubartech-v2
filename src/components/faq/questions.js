@@ -58,8 +58,7 @@ export default function Questions() {
                     className="absolute left-0 top-0 min-h-[700px] w-1 bg-gradient-to-b from-mainColor to-blue-500
                       transform origin-top transition-transform duration-300"
                     style={{
-                      transform:
-                        open === idx + 1 ? "scaleY(1)" : "scaleY(0.3)",
+                      transform: open === idx + 1 ? "scaleY(1)" : "scaleY(0.3)",
                     }}
                   />
 

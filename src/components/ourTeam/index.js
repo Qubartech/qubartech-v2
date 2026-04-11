@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React from "react";
 import Title from "../title";
 import TeamCard from "./teamCard";

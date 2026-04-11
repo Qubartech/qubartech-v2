@@ -1,4 +1,5 @@
-"use client"
+/* eslint-disable react-hooks/set-state-in-effect */
+"use client";
 import React, { useEffect, useState } from "react";
 import Footer from "./footer/footer";
 import Navbar from "./navigation/navbar";
@@ -21,11 +22,7 @@ export default function CustomLayout({ children }) {
   return (
     <>
       <div>
-        <Navbar
-          theme={theme}
-          toggleDarkMode={toggleDarkMode}
-          loading={mounted}
-        />
+        <Navbar theme={theme} toggleDarkMode={toggleDarkMode} loading={mounted} />
         <div className="dark:text-white bg-gray-100 dark:bg-[rgba(26,37,60,0.4)] transition-all overflow-hidden font-Ubuntu">
           <div className="mt-20">{children}</div>
         </div>

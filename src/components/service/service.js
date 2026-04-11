@@ -1,10 +1,10 @@
-"use client"
+"use client";
 import React from "react";
 import { motion } from "framer-motion";
 import Title from "../title";
 import ServiceCard from "./serviceCard";
-import WebSec from './webDev/index';
-import AppDev from './appDev/index';
+import WebSec from "./webDev/index";
+import AppDev from "./appDev/index";
 
 export default function Service(props) {
   const containerVariants = {

@@ -66,7 +66,9 @@ export async function fetchHashnodeBlogs(limit = 10) {
     }
 
     if (!response.ok) {
-      throw new Error(`Hasnode API error: ${response.status} - ${data.errors?.[0]?.message || response.statusText}`);
+      throw new Error(
+        `Hasnode API error: ${response.status} - ${data.errors?.[0]?.message || response.statusText}`
+      );
     }
 
     if (data.errors) {
@@ -85,7 +87,9 @@ export async function fetchHashnodeBlogs(limit = 10) {
         url: post.url,
         category: post.tags?.[0]?.name || "General",
         readTime: `${post.readTimeInMinutes} min read`,
-        image: post.coverImage?.url || "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop",
+        image:
+          post.coverImage?.url ||
+          "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop",
         description: post.brief || "Check out this blog post",
         date: new Date(post.publishedAt).toISOString().split("T")[0],
         slug: post.slug,
@@ -163,7 +167,7 @@ export async function fetchHashnodeBlogBySlug(slug) {
       image: post.coverImage?.url,
       description: post.brief,
       date: new Date(post.publishedAt).toISOString().split("T")[0],
-      tags: post.tags.map(tag => tag.name),
+      tags: post.tags.map((tag) => tag.name),
     };
   } catch (error) {
     console.error("Error fetching Hasnode blog:", error);

@@ -17,13 +17,7 @@ export default function Footer(props) {
             <div className="-mx-4 flex flex-wrap">
               <div className="w-full px-4 sm:w-2/3 lg:w-3/12">
                 <div className="flex items-center">
-                  <Image
-                    src={Logo}
-                    alt="logo"
-                    width={0}
-                    height={0}
-                    className="w-9"
-                  />
+                  <Image src={Logo} alt="logo" width={0} height={0} className="w-9" />
                   <div className="ptSans text-2xl lg:text-2xl font-medium ml-2">
                     <Link href="/">
                       <span className="text-white">Qubar</span>
@@ -33,9 +27,8 @@ export default function Footer(props) {
                 </div>
 
                 <p className="mb-7 text-base text-body-color mt-5 text-gray-200 ">
-                  QubarTech is a software development company based in
-                  Bangladesh run by a team of developers with the goal of
-                  providing the best software solutions.
+                  QubarTech is a software development company based in Bangladesh run by a team of
+                  developers with the goal of providing the best software solutions.
                 </p>
               </div>
               {/* <div className="w-full px-4 sm:w-1/2 lg:w-2/12">
@@ -233,9 +226,7 @@ export default function Footer(props) {
 
               <div className="w-full px-4 sm:w-1/2 lg:w-3/12">
                 <div className="mb-10 w-full">
-                  <h4 className="mb-9 text-lg font-semibold text-dark">
-                    Follow Us On
-                  </h4>
+                  <h4 className="mb-9 text-lg font-semibold text-dark">Follow Us On</h4>
                   <div className="mb-6 flex items-center gap-3">
                     {/* <a
                     href="javascript:void(0)"
@@ -298,10 +289,7 @@ export default function Footer(props) {
                       icon="fa-brands fa-linkedin-in"
                       link="https://www.linkedin.com/company/qubartech/"
                     />
-                    <FollowUs
-                      icon="fa-brands fa-twitter"
-                      link="https://twitter.com/QubarTech"
-                    />
+                    <FollowUs icon="fa-brands fa-twitter" link="https://twitter.com/QubarTech" />
                     <FollowUs
                       icon="fa-brands fa-instagram"
                       liink="https://www.instagram.com/qubartech.inc/"

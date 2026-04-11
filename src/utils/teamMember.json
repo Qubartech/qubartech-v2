@@ -1,27 +1,56 @@
 [
-    {
-        "name" : "Tahir Ahmad",
-        "position" : "Co-Founder / Web Developer",
-        "image" : "/image/our_teams/tahir.jpg"
-    },
-    {
-      "name": "Rafiul Islam",
-      "position": "Co-Founder / Android Developer",
-      "image": "/image/our_teams/rafiul.jpg"
-    },
-    {
-      "name": "Rakibul Islam",
-      "position": "Co-Founder / Web Developer",
-      "image": "/image/our_teams/rakib.jpg"
-    },
-    {
-      "name": "Tanvir Shaharia",
-      "position": "Android Developer",
-      "image": "/image/our_teams/tanvir.jpg"
-    },
-    {
-      "name": "Sajal Ali",
-      "position": "Web Developer",
-      "image": "/image/our_teams/sajal.jpg"
+  {
+    "name": "Tahir Ahmad",
+    "position": "Co-Founder / Web Developer",
+    "image": "/image/our_teams/tahir.jpg",
+    "social": {
+      "facebook": "https://www.facebook.com/TahirAhmad01/",
+      "linkedin": "https://www.linkedin.com/in/tahirahmad01/",
+      "github": "https://github.com/TahirAhmad01",
+      "portfolio": "https://tahirahmad.vercel.app/",
+      "x": "https://x.com/TahirAhmad01"
     }
+  },
+  {
+    "name": "Rafiul Islam",
+    "position": "Co-Founder / Android Developer",
+    "image": "/image/our_teams/rafiul.jpg",
+    "social": {
+      "facebook": "https://www.facebook.com/rafi1357",
+      "linkedin": "https://www.linkedin.com/in/rafi1357/",
+      "github": "https://github.com/rafiul587",
+      "portfolio": "https://rafiul.vercel.app/"
+    }
+  },
+  {
+    "name": "Rakibul Islam",
+    "position": "Co-Founder / Web Developer",
+    "image": "/image/our_teams/rakib.jpg",
+    "social": {
+      "facebook": "https://www.facebook.com/rakib.dev.null",
+      "linkedin": "https://www.linkedin.com/in/rakibul-islam-b439a8226/",
+      "github": "https://github.com/rakib-587"
+    }
+  },
+  {
+    "name": "Tanvir Shaharia",
+    "position": "Android Developer",
+    "image": "/image/our_teams/tanvir.jpg",
+    "social": {
+      "facebook": "https://www.facebook.com/tanvir.softwaredev",
+      "linkedin": "https://www.linkedin.com/in/tanvir-shaharia/",
+      "github": "https://github.com/tanvir-shaharia",
+      "portfolio": "https://tanvirshaharia.vercel.app/"
+    }
+  },
+  {
+    "name": "Sajal Ali",
+    "position": "Web Developer",
+    "image": "/image/our_teams/sajal.jpg",
+    "social": {
+      "linkedin": "https://www.linkedin.com/in/mdsajalali/",
+      "github": "https://github.com/mdsajalali",
+      "portfolio": "https://sajalali.vercel.app/"
+    }
+  }
 ]

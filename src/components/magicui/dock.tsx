@@ -6,10 +6,7 @@ import React, { PropsWithChildren, useRef } from "react";
 
 export const DockIcon = motion.div;
 
-export function Dock({
-  children,
-  className,
-}: PropsWithChildren<{ className?: string }>) {
+export function Dock({ children, className }: PropsWithChildren<{ className?: string }>) {
   let mouseX = useMotionValue(Infinity);
 
   return (
@@ -18,7 +15,7 @@ export function Dock({
       onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
         "mx-auto flex h-16 items-end gap-4 rounded-2xl border-2 bg-gray-50 px-4 pb-3 dark:bg-slate-900",
-        className,
+        className
       )}
     >
       {React.Children.map(children, (child) => {
@@ -49,7 +46,9 @@ export function DockItem({
     <motion.div
       ref={ref}
       style={{ width }}
-      className={cn("flex aspect-square cursor-pointer items-center justify-center rounded-full bg-gray-200 dark:bg-slate-800")}
+      className={cn(
+        "flex aspect-square cursor-pointer items-center justify-center rounded-full bg-gray-200 dark:bg-slate-800"
+      )}
       {...props}
     />
   );

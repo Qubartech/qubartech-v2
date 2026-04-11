@@ -1,116 +1,169 @@
-import { Box, Modal, Typography } from "@mui/material";
-import React from "react";
-import projectList from "./projectList";
+/* eslint-disable */
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination, Navigation, Autoplay } from "swiper/modules";
+import { PhotoProvider, PhotoView } from "react-photo-view";
+import projectList from "./projectList.json";
+import { IoIosArrowBack } from "react-icons/io";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { useTheme } from "next-themes";
+import Navbar from "../../navigation/navbar";
+import Footer from "../../footer/footer";
 
-const style = {
-  position: "absolute",
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
-  maxHeight: "90vh",
-  border: "none",
-  boxShadow: 90,
-  p: 1,
-};
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import "react-photo-view/dist/react-photo-view.css";
 
 function ProjectModal({ setOpen, open, projectId }) {
-  const handleClose = () => setOpen(false);
+  const [mounted, setMounted] = useState(false);
+  const { theme, setTheme } = useTheme();
 
-  const findProject = projectList.filter(
-    (project) => project?.id === projectId
-  );
+  const colorTheme = theme === "dark" ? "light" : "dark";
+  const toggleDarkMode = () => {
+    setTheme(colorTheme);
+  };
 
-  let content = null;
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
-  content = findProject.map((project, idx) => {
-    const { name, imageSrc, category, link, source } = project || {};
-    return (
-      <>
-        <div
-          className="min-h-[5vh] max-h-[42vh] overflow-hidden scrollbar-hide rounded-lg"
-          key={idx}
+  const handleClose = () => {
+    document.body.classList.remove("overflow-hidden");
+    setOpen(false);
+  };
+
+  const findProject = projectList.find((project) => project?.id === projectId);
+
+  if (!findProject) return null;
+
+  const { name, imageSrc, category = [], link, source, description } = findProject || {};
+
+  // Normalize imageSrc to an array to support the multi-image feature
+  const images = Array.isArray(imageSrc) ? imageSrc : [imageSrc].filter(Boolean);
+
+  if (open) {
+    document.body.classList.add("overflow-hidden");
+  }
+
+  if (!mounted) return null;
+
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ x: "100%" }}
+          animate={{ x: 0 }}
+          exit={{ x: "100%" }}
+          transition={{ duration: 0.4, ease: "easeInOut" }}
+          className="fixed top-0 right-0 h-[100dvh] w-full bg-gray-50 dark:bg-[#111827] z-[999999] shadow-lg flex flex-col"
         >
-          <img src={imageSrc} alt={name} />
-        </div>
-        <div className="py-3 px-3">
-          <Typography
-            id="modal-modal-title"
-            variant="h5"
-            component="h2"
-            className="capitalize font-medium"
-          >
-            {name}
-          </Typography>
+          <div className="h-screen w-full overflow-y-auto">
+            <Navbar theme={theme} toggleDarkMode={toggleDarkMode} loading={mounted} />
+            <div className="containerCustom max-w-screen-lg py-5 mx-auto px-4 mt-24 mb-10">
+              {/* Close Button */}
+              <button
+                className="mb-5 pl-2 pr-4 py-1.5 rounded-md dark:bg-[#2b3035] bg-gray-200 hover:bg-gray-300 dark:hover:bg-[#27282f] dark:text-white text-gray-700 flex items-center gap-1 transition-colors"
+                onClick={handleClose}
+              >
+                <IoIosArrowBack />
+                Back to Projects
+              </button>
 
-          <div className="text-xs md:text-sm text-gray-700 dark:text-gray-400 mt-2 mb-2">
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-            Reprehenderit maiores quasi quod quidem blanditiis culpa, deserunt
-            atque tempore ullam ratione eos quaerat, odit perferendis illum
-            placeat facere recusandae dolore asperiores.
-          </div>
+              {/* Image Section */}
+              <div className="overflow-hidden rounded-lg relative select-none bg-gray-100 dark:bg-[#1f2937] aspect-[16/9] sm:aspect-auto sm:h-[60vh] flex items-center justify-center">
+                <PhotoProvider>
+                  {images.length > 1 ? (
+                    <Swiper
+                      navigation
+                      modules={[Navigation, Pagination, Autoplay]}
+                      className="mySwiper w-full h-full"
+                      pagination={{ type: "progressbar" }}
+                      loop
+                    >
+                      {images.map((img, idx) => (
+                        <SwiperSlide
+                          key={idx}
+                          className="!h-full relative flex items-center justify-center"
+                        >
+                          <PhotoView src={img}>
+                            <img
+                              src={img}
+                              alt={`${name} - ${idx + 1}`}
+                              className="w-full h-full object-contain cursor-zoom-in"
+                            />
+                          </PhotoView>
+                        </SwiperSlide>
+                      ))}
+                    </Swiper>
+                  ) : (
+                    images[0] && (
+                      <PhotoView src={images[0]}>
+                        <img
+                          src={images[0]}
+                          alt={name}
+                          className="w-full h-full object-contain cursor-zoom-in"
+                        />
+                      </PhotoView>
+                    )
+                  )}
+                </PhotoProvider>
+              </div>
 
-          <div className=" mb-5">
-            {/* <span className="font-medium">Using:</span>{" "} */}
-            {category.map((cat, idx) => (
-              <>
-                {/* <span key={idx}>{(idx ? ", " : "") + cat}</span> */}
-                <div
-                  className="bg-blue-100 text-blue-800 text-xs font-medium mr-1 px-2.5 py-0.5 rounded-2xl dark:bg-blue-200 dark:text-blue-800 capitalize inline-block"
-                  key={idx}
-                >
-                  {cat}
+              {/* Content Section */}
+              <div className="py-6">
+                <h2 className="text-3xl font-bold capitalize dark:text-white text-gray-900">
+                  {name}
+                </h2>
+
+                <p className="text-base text-gray-700 dark:text-gray-300 mt-4 mb-6 leading-relaxed">
+                  {description ||
+                    "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reprehenderit maiores quasi quod quidem blanditiis culpa, deserunt atque tempore ullam ratione"}
+                </p>
+
+                {/* Categories */}
+                <div className="mb-6 flex flex-wrap gap-2">
+                  {category.map((cat, idx) => (
+                    <div
+                      key={idx}
+                      className="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full dark:bg-blue-900/30 dark:text-blue-300 capitalize inline-block"
+                    >
+                      {cat}
+                    </div>
+                  ))}
                 </div>
-              </>
-            ))}
-          </div>
 
-          {(link || source) && (
-            <div className="mt-3">
-              {link && (
-                <a href={link} target="_blank" rel="noreferrer">
-                  <button className="bg-mainColor hover:bg-[#038063] text-sm text-white font-medium py-2 px-3 rounded-lg inline-flex items-center">
-                    <i className="fa-solid fa-share-from-square mr-2"></i>
-                    <span>Live Preview</span>
-                  </button>
-                </a>
-              )}{" "}
-              {source && (
-                <a href={source} target="_blank" rel="noreferrer">
-                  <button className="bg-gray-800 hover:bg-gray-900 text-sm text-white font-medium py-2 px-3 rounded-lg inline-flex items-center">
-                    <i className="fa-brands fa-github mr-2"></i>
-                    <span>Github</span>
-                  </button>
-                </a>
-              )}{" "}
+                {/* Links */}
+                {(link || source) && (
+                  <div className="mt-6 flex gap-3">
+                    {link && (
+                      <a href={link} target="_blank" rel="noreferrer">
+                        <button className="bg-blue-600 hover:bg-blue-700 text-sm text-white font-medium py-2.5 px-4 rounded-lg inline-flex items-center transition-colors">
+                          <span className="mr-2">↗</span>
+                          <span>Live Preview</span>
+                        </button>
+                      </a>
+                    )}
+                    {source && (
+                      <a href={source} target="_blank" rel="noreferrer">
+                        <button className="bg-gray-800 hover:bg-gray-900 text-sm text-white font-medium py-2.5 px-4 rounded-lg inline-flex items-center transition-colors">
+                          <span className="mr-2">&lt;/&gt;</span>
+                          <span>Source Code</span>
+                        </button>
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
-          )}
-        </div>
-      </>
-    );
-  });
-
-  return (
-    <>
-      <Modal
-        open={open}
-        onClose={handleClose}
-        aria-labelledby="modal-modal-title"
-        aria-describedby="modal-modal-description"
-      >
-        <Box
-          sx={style}
-          className="w-[96%] md:w-[700px] outline-none rounded-xl overflow-x-auto  scrollbar-hide dark:text-white bg-gray-50 dark:bg-[#1f2937]"
-        >
-          <button
-            className="absolute top-3 right-3 h-8 w-8 dark:bg-[#464f56] bg-gray-200 hover:bg-gray-300 dark:hover:bg-[#27282f] dark:text-white text-gray-700 rounded-full"
-            onClick={handleClose}
-          >
-            <i className="fa-solid fa-xmark"></i>
-          </button>
-          {content}
-        </Box>
-      </Modal>
-    </>
+            <Footer />
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
   );
 }
 

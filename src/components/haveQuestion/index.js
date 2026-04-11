@@ -1,7 +1,8 @@
-"use client"
+"use client";
 import React from "react";
 import { Slide } from "react-awesome-reveal";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 export default function HaveQuestion(props) {
   return (
@@ -41,7 +42,8 @@ export default function HaveQuestion(props) {
                   transition={{ delay: 0.2 }}
                   className="text-base md:text-md text-gray-600 dark:text-gray-400"
                 >
-                  Don&apos;t hesitate to contact us. Our team is always ready to help and answer any questions you might have.
+                  Don&apos;t hesitate to contact us. Our team is always ready to help and answer any
+                  questions you might have.
                 </motion.p>
               </div>
 
@@ -59,13 +61,25 @@ export default function HaveQuestion(props) {
                   className="px-8 md:px-12 py-4 md:py-5 rounded-2xl font-bold text-white bg-gradient-to-r from-mainColor to-blue-500 hover:shadow-xl transition-all duration-300 group/btn relative overflow-hidden"
                 >
                   {/* Button shine effect */}
-                  <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover/btn:translate-x-full transition-transform duration-500" />
-                  <span className="relative flex items-center gap-2">
-                    Contact Us
-                    <svg className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                  </span>
+                  <Link href="/contact">
+                    <span className="absolute inset-0 bg-white/20 transform -skew-x-12 group-hover/btn:translate-x-full transition-transform duration-500" />
+                    <span className="relative flex items-center gap-2">
+                      Contact Us
+                      <svg
+                        className="w-5 h-5 transition-transform group-hover/btn:translate-x-1"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 7l5 5m0 0l-5 5m5-5H6"
+                        />
+                      </svg>
+                    </span>
+                  </Link>
                 </motion.button>
               </motion.div>
             </div>
