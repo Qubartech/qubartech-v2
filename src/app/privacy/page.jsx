@@ -6,7 +6,7 @@ export const metadata = {
   title: "Privacy Policy - QubarTech | Software Development Company",
   description: "Privacy policy and data protection guidelines for QubarTech.",
   alternates: {
-    canonical: "https://qubartech.com/privecy", // Using the matched route
+    canonical: "https://qubartech.com/privacy", // Using the matched route
   },
 };
 
@@ -111,7 +111,69 @@ export default function PrivacyPolicy() {
 
           <section className="space-y-4">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              6. Contact Us
+              6. Google Workspace Add-ons Policy (CV/Resume Version Manager)
+            </h2>
+            <div className="h-0.5 w-12 rounded-full bg-sky-400 dark:bg-cyan-500"></div>
+            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
+              For users of our{" "}
+              <strong className="text-slate-800 dark:text-slate-300">
+                CV/Resume Version Manager
+              </strong>{" "}
+              Google Docs add-on, we strictly safeguard user privacy by operating completely inside the
+              Google Workspace sandbox.
+            </p>
+            <ul className="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-400">
+              <li>
+                <strong className="text-slate-800 dark:text-slate-300">Data Access & Use:</strong> The
+                add-on only accesses your active Google Document to capture snapshot text, and accesses
+                Google Drive and Google Sheets to store the snapshots and version indices. This data is
+                used solely to provide version history, exports (PDF/DOC), and rollbacks.
+              </li>
+              <li>
+                <strong className="text-slate-800 dark:text-slate-300">Data Storage:</strong> All data,
+                documents, and logs are saved exclusively within your personal Google account.
+                QubarTech does not host, cache, or store your documents or private indices on our
+                servers.
+              </li>
+              <li>
+                <strong className="text-slate-800 dark:text-slate-300">Google API Scopes:</strong> We
+                use the minimal required scopes:{" "}
+                <code className="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">
+                  documents.currentonly
+                </code>{" "}
+                (to read/revert CV text),{" "}
+                <code className="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">
+                  drive.file
+                </code>{" "}
+                (to create and save PDF/DOC snapshots in your Drive), and{" "}
+                <code className="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">
+                  spreadsheets
+                </code>{" "}
+                (to log index entries in your Sheet).
+              </li>
+              <li>
+                <strong className="text-slate-800 dark:text-slate-300">
+                  Google Limited Use Policy:
+                </strong>{" "}
+                The add-on's use and transfer of information received from Google APIs will adhere to
+                the{" "}
+                <a
+                  href="https://developers.google.com/terms/api-services-user-data-policy"
+                  className="text-sky-500 hover:underline dark:text-cyan-400"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Google API Services User Data Policy
+                </a>
+                , including the Limited Use requirements. We never sell, transfer, or share your data
+                with any third parties.
+              </li>
+            </ul>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              7. Contact Us
             </h2>
             <div className="h-0.5 w-12 rounded-full bg-sky-400 dark:bg-cyan-500"></div>
             <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">

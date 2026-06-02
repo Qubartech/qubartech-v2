@@ -2,10 +2,11 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import MagneticButton from "@/components/magicui/magnetic-button";
 
 export default function ProductCard({ product, index }) {
-  const { name, description, image, icon, color } = product;
+  const { name, description, image, icon, color, link } = product;
   const isEven = index % 2 === 0;
 
   const containerVariants = {
@@ -141,9 +142,9 @@ export default function ProductCard({ product, index }) {
             {description}
           </motion.p>
 
-          <button className="inline-block px-8 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-mainColor to-blue-500 hover:shadow-lg transition-all duration-300">
+          <Link href={link || "#"} className="inline-block px-8 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-mainColor to-blue-500 hover:shadow-lg transition-all duration-300">
             Explore More →
-          </button>
+          </Link>
         </motion.div>
       </div>
 

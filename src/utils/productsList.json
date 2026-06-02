@@ -36,5 +36,24 @@
     "image": "https://i.ibb.co.com/N2fhkTgj/diu-results-feature.png",
     "link": "#",
     "status": "live"
+  },
+  {
+    "id": 3,
+    "name": "CV/Resume Version Manager",
+    "category": "productivity",
+    "description": "A powerful Google Docs add-on to manage different versions of your CV or Resume tailored for various jobs. Save named snapshots, organize them by category, export to PDF or DOC, and checkout any version directly from history.",
+    "features": [
+      "Categorized snapshots for specific jobs",
+      "Instant checkout to revert to any historical version",
+      "Automatic PDF and DOC export generation",
+      "Fully stored inside your personal Google Drive",
+      "Version index persistently saved in Google Spreadsheets"
+    ],
+    "icon": "📄",
+    "color": "from-emerald-500 to-teal-500",
+    "tags": ["Google Docs", "Resume", "CV", "Version Control", "Productivity"],
+    "image": null,
+    "link": "/cv-version-manager",
+    "status": "live"
   }
 ]
