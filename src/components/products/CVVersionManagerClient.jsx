@@ -137,9 +137,9 @@ export default function CVVersionManagerClient() {
         <div className="absolute top-1/3 right-1/4 -z-10 h-96 w-96 rounded-full bg-teal-500/10 blur-3xl dark:bg-teal-500/5"></div>
 
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Hero Content */}
-            <div className="lg:col-span-7 space-y-6 text-left">
+            <div className="lg:col-span-6 space-y-6 text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400">
                 <Sparkles className="h-4 w-4 animate-pulse" />
                 Google Workspace Add-on
@@ -173,7 +173,7 @@ export default function CVVersionManagerClient() {
               <div className="flex flex-wrap items-center gap-6 pt-6 text-slate-500 dark:text-slate-400 text-sm">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 text-emerald-500" />
-                  <span>Google docs integrated</span>
+                  <span>Google Docs integrated</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-5 w-5 text-emerald-500" />
@@ -186,153 +186,44 @@ export default function CVVersionManagerClient() {
               </div>
             </div>
 
-            {/* Sidebar Visual Mockup */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-[380px] bg-white dark:bg-[#151c2c] rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-200/60 dark:border-slate-800/80 overflow-hidden ring-1 ring-slate-100 dark:ring-white/5">
-                {/* Mockup Header */}
-                <div className="bg-slate-50 dark:bg-slate-900/60 px-5 py-4 border-b border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="h-7.5 w-7.5 rounded-lg bg-emerald-500 flex items-center justify-center text-white font-bold text-sm">
-                      VM
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-sm text-slate-950 dark:text-white leading-none">
-                        Version Manager
-                      </h4>
-                      <span className="text-[10px] text-slate-400 dark:text-slate-500 leading-none">
-                        Google Docs Add-on
+            {/* Interactive Cover Photo Style Staggered Mockup */}
+            <div className="lg:col-span-6 flex items-center justify-center relative min-h-[400px] md:min-h-[480px] pt-8 lg:pt-0">
+              {/* Glowing Background Blur Effects */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl dark:bg-emerald-500/5 animate-pulse"></div>
+              <div className="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 -z-10 h-72 w-72 rounded-full bg-teal-500/10 blur-3xl dark:bg-teal-500/5"></div>
+
+              {/* Staggered Deck Container */}
+              <div className="relative w-full max-w-[420px] mx-auto h-[380px] md:h-[450px] flex items-center justify-center">
+                {/* 1. Setup branch view (Left, rotated counter-clockwise, placed slightly up) */}
+                <div className="absolute left-2 md:left-4 top-2 w-[160px] md:w-[190px] z-10 transition-all duration-500 hover:z-30 hover:-translate-y-3">
+                  <div className="bg-white dark:bg-[#0c101b] rounded-2xl p-1.5 shadow-[0_15px_35px_rgba(0,0,0,0.08)] border border-slate-200/80 dark:border-slate-800/80 -rotate-3 hover:rotate-0 transition-transform duration-500">
+                    <img
+                      src="https://i.ibb.co/ycFdFH1f/Screenshot-2026-05-31-at-1-07-34-PM.png"
+                      alt="CV Manager Configure Setup"
+                      className="w-full h-auto rounded-xl object-contain shadow-sm"
+                      loading="eager"
+                    />
+                    <div className="mt-2 px-2 pb-1 text-center">
+                      <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-wider uppercase block">
+                        Category & Setup
                       </span>
                     </div>
                   </div>
-                  <div className="h-2 w-2 rounded-full bg-emerald-500"></div>
                 </div>
 
-                {/* Mockup Body */}
-                <div className="p-5 space-y-4">
-                  {/* Top Input Area */}
-                  <div className="space-y-2">
-                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
-                      Save Current Version
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Snapshot Name (e.g., Google SWE v1)"
-                      disabled
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 text-slate-400"
+                {/* 2. Version Timeline view (Right, rotated clockwise, placed slightly down) */}
+                <div className="absolute right-2 md:right-4 bottom-2 w-[160px] md:w-[190px] z-20 transition-all duration-500 hover:z-30 hover:-translate-y-3">
+                  <div className="bg-white dark:bg-[#0c101b] rounded-2xl p-1.5 shadow-[0_25px_50px_rgba(0,0,0,0.12)] border border-slate-200/80 dark:border-slate-800/80 rotate-3 hover:rotate-0 transition-transform duration-500">
+                    <img
+                      src="https://i.ibb.co/C3hnCmBC/Screenshot-2026-05-31-at-1-07-05-PM.png"
+                      alt="CV Manager Timeline & Versions"
+                      className="w-full h-auto rounded-xl object-contain shadow-sm"
+                      loading="eager"
                     />
-                    <div className="grid grid-cols-2 gap-2">
-                      <select
-                        disabled
-                        className="w-full text-xs px-3.5 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 text-slate-400"
-                      >
-                        <option>Category...</option>
-                      </select>
-                      <button
-                        disabled
-                        className="w-full py-2 bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-semibold text-xs rounded-xl cursor-not-allowed flex items-center justify-center gap-1"
-                      >
-                        <Sparkles className="h-3 w-3" /> Save Version
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Version List */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
-                        Saved Versions (3)
-                      </label>
-                      <span className="text-[10px] text-emerald-500 font-semibold">
-                        In Sheets Log
+                    <div className="mt-2 px-2 pb-1 text-center">
+                      <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-wider uppercase block">
+                        Timeline & Checkout
                       </span>
-                    </div>
-
-                    <div className="space-y-2">
-                      {/* Active Version */}
-                      <div className="p-3 rounded-2xl bg-emerald-50/40 dark:bg-emerald-500/5 border border-emerald-500/30 flex flex-col gap-1">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                            <span className="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
-                            Google SWE Candidate v2
-                          </span>
-                          <span className="text-[9px] px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-                            Active
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between text-[10px] text-slate-400">
-                          <span>Category: Software Eng.</span>
-                          <span>Saved 2 hrs ago</span>
-                        </div>
-                        <div className="flex items-center gap-2 mt-1">
-                          <span className="text-[9px] text-slate-500 flex items-center gap-1 cursor-default hover:text-emerald-500">
-                            <Download className="h-2.5 w-2.5" /> PDF
-                          </span>
-                          <span className="text-[9px] text-slate-500 flex items-center gap-1 cursor-default hover:text-emerald-500">
-                            <Download className="h-2.5 w-2.5" /> DOCX
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Version 2 */}
-                      <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/80 flex flex-col gap-1 opacity-80 hover:opacity-100 transition-opacity">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                            Meta PM Consultant v1
-                          </span>
-                          <span className="text-[9px] font-bold text-slate-400">
-                            v1.1
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between text-[10px] text-slate-400">
-                          <span>Category: PM</span>
-                          <span>Saved 1 day ago</span>
-                        </div>
-                        <div className="flex gap-2 items-center justify-between mt-1">
-                          <div className="flex gap-2">
-                            <span className="text-[9px] text-slate-500 flex items-center gap-0.5">
-                              <Download className="h-2.5 w-2.5" /> PDF
-                            </span>
-                            <span className="text-[9px] text-slate-500 flex items-center gap-0.5">
-                              <Download className="h-2.5 w-2.5" /> DOCX
-                            </span>
-                          </div>
-                          <button
-                            disabled
-                            className="px-2 py-0.5 text-[9px] font-semibold text-emerald-500 dark:text-emerald-400 border border-emerald-500/20 rounded-md hover:bg-emerald-500/5"
-                          >
-                            Checkout
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Version 1 */}
-                      <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/80 flex flex-col gap-1 opacity-80 hover:opacity-100 transition-opacity">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                            Startup General Resume
-                          </span>
-                          <span className="text-[9px] font-bold text-slate-400">
-                            v1.0
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between text-[10px] text-slate-400">
-                          <span>Category: General</span>
-                          <span>Saved 4 days ago</span>
-                        </div>
-                        <div className="flex gap-2 items-center justify-between mt-1">
-                          <div className="flex gap-2">
-                            <span className="text-[9px] text-slate-500 flex items-center gap-0.5">
-                              <Download className="h-2.5 w-2.5" /> PDF
-                            </span>
-                          </div>
-                          <button
-                            disabled
-                            className="px-2 py-0.5 text-[9px] font-semibold text-emerald-500 dark:text-emerald-400 border border-emerald-500/20 rounded-md hover:bg-emerald-500/5"
-                          >
-                            Checkout
-                          </button>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -393,12 +284,9 @@ export default function CVVersionManagerClient() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
             {steps.map((st, idx) => (
               <div key={idx} className="relative p-6 bg-white dark:bg-[#151c2c]/40 rounded-3xl border border-slate-200/40 dark:border-slate-800/50 flex flex-col text-left">
-                <span className="text-5xl font-black text-emerald-500/10 dark:text-emerald-500/5 absolute right-6 top-6 select-none">
+                <span className="text-5xl font-black text-slate-200 dark:text-slate-800/80 mb-4 select-none block">
                   {st.number}
                 </span>
-                <div className="h-8 w-8 rounded-full bg-emerald-500 text-white font-bold text-sm flex items-center justify-center mb-4">
-                  {idx + 1}
-                </div>
                 <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
                   {st.title}
                 </h4>
