@@ -386,7 +386,7 @@ export default function Footer(props) {
           </span>
         </div>
         <span className="block text-sm text-gray-500 text-center dark:text-gray-400">
-          © 2023{" "}
+          © {new Date().getFullYear()}{" "}
           <Link href="/" className="hover:text-white">
             Qubartech
           </Link>

@@ -50,7 +50,7 @@ const footerItems = [
       },
       {
         name: "Privacy Policy",
-        link: "/privecy",
+        link: "/privacy",
       },
       {
         name: "Licensing",
