@@ -39,7 +39,7 @@ export async function generateMetadata({ params }) {
     title: `${displayName} Privacy Policy - QubarTech`,
     description: `Privacy policy and data usage details for ${displayName} by QubarTech.`,
     alternates: {
-      canonical: `https://qubartech.com/products/${productName}/privacy`,
+      canonical: `https://qubartech.com/products/${productName}/privecy`,
     },
   };
 }
