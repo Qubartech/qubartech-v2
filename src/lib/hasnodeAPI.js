@@ -44,11 +44,18 @@ export async function fetchHashnodeBlogs(limit = 10) {
   `;
 
   try {
+    const headers = {
+      "Content-Type": "application/json",
+    };
+    if (process.env.HASHNODE_TOKEN) {
+      headers["Authorization"] = process.env.HASHNODE_TOKEN.startsWith("Bearer ")
+        ? process.env.HASHNODE_TOKEN
+        : `Bearer ${process.env.HASHNODE_TOKEN}`;
+    }
+
     const response = await fetch(HASNODE_GRAPHQL_URL, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify({ query }),
       next: { revalidate: 3600 }, // Revalidate every hour
     });
@@ -135,11 +142,18 @@ export async function fetchHashnodeBlogBySlug(slug) {
   `;
 
   try {
+    const headers = {
+      "Content-Type": "application/json",
+    };
+    if (process.env.HASHNODE_TOKEN) {
+      headers["Authorization"] = process.env.HASHNODE_TOKEN.startsWith("Bearer ")
+        ? process.env.HASHNODE_TOKEN
+        : `Bearer ${process.env.HASHNODE_TOKEN}`;
+    }
+
     const response = await fetch(HASNODE_GRAPHQL_URL, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify({ query }),
       next: { revalidate: 3600 },
     });

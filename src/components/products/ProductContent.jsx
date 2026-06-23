@@ -4,13 +4,15 @@ import productsList from "@/utils/productsList.json";
 import { Fade } from "react-awesome-reveal";
 import Faq from "../faq";
 
-export function ProductContent() {
+export function ProductContent({ products }) {
+  const listToRender = products && products.length > 0 ? products : productsList;
+
   return (
     <div className="pt-12 md:pt-12 lg:py-20">
       <Fade cascade damping={0.1} triggerOnce>
         {/* Products Showcase */}
         <div className="space-y-12 md:space-y-16 lg:space-y-20">
-          {productsList.map((product, index) => (
+          {listToRender.map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} />
           ))}
         </div>
