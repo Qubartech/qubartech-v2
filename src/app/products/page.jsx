@@ -30,7 +30,7 @@ async function getProducts() {
     const json = await res.json();
     if (json && json.success && Array.isArray(json.data)) {
       return json.data
-        .filter((p) => p.isActive)
+        .filter((p) => p.isActive && p.hasProjectManagement !== false)
         .map((p) => {
           let parsedFeatures = [];
           try {
