@@ -44,6 +44,59 @@ export async function generateMetadata({ params }) {
   };
 }
 
+function parseInline(text) {
+  if (!text) return "";
+  
+  const regex = /(\*\*.*?\*\*|\*[^*]+?\*|\`.*?\`|\[.*?\]\(.*?\))/g;
+  const parts = text.split(regex);
+  
+  return parts.map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      const innerText = part.slice(2, -2);
+      return (
+        <strong key={idx} className="font-bold text-slate-800 dark:text-slate-200">
+          {parseInline(innerText)}
+        </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*")) {
+      const innerText = part.slice(1, -1);
+      return (
+        <em key={idx} className="italic">
+          {parseInline(innerText)}
+        </em>
+      );
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      const innerText = part.slice(1, -1);
+      return (
+        <code key={idx} className="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded text-rose-600 dark:text-rose-400">
+          {innerText}
+        </code>
+      );
+    }
+    if (part.startsWith("[") && part.includes("](")) {
+      const match = part.match(/\[(.*?)\]\((.*?)\)/);
+      if (match) {
+        const linkText = match[1];
+        const url = match[2];
+        return (
+          <a
+            key={idx}
+            href={url}
+            className="text-sky-500 hover:underline dark:text-cyan-400"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {parseInline(linkText)}
+          </a>
+        );
+      }
+    }
+    return part;
+  });
+}
+
 function renderMarkdown(text) {
   if (!text) return <p className="text-slate-500 italic">No policy content configured.</p>;
   
@@ -55,21 +108,21 @@ function renderMarkdown(text) {
     if (trimmed.startsWith("### ")) {
       return (
         <h4 key={idx} className="text-lg font-bold text-slate-800 dark:text-slate-200 mt-6 mb-2">
-          {trimmed.replace(/^###\s+/, "")}
+          {parseInline(trimmed.replace(/^###\s+/, ""))}
         </h4>
       );
     }
     if (trimmed.startsWith("## ")) {
       return (
         <h3 key={idx} className="text-xl font-bold text-slate-905 dark:text-white mt-8 mb-3">
-          {trimmed.replace(/^##\s+/, "")}
+          {parseInline(trimmed.replace(/^##\s+/, ""))}
         </h3>
       );
     }
     if (trimmed.startsWith("# ")) {
       return (
         <h2 key={idx} className="text-2xl font-black tracking-tight text-slate-900 dark:text-white mt-10 mb-4">
-          {trimmed.replace(/^#\s+/, "")}
+          {parseInline(trimmed.replace(/^#\s+/, ""))}
         </h2>
       );
     }
@@ -79,7 +132,7 @@ function renderMarkdown(text) {
       return (
         <ul key={idx} className="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-400 my-4">
           {items.map((item, itemIdx) => (
-            <li key={itemIdx}>{item}</li>
+            <li key={itemIdx}>{parseInline(item)}</li>
           ))}
         </ul>
       );
@@ -90,7 +143,7 @@ function renderMarkdown(text) {
       return (
         <ol key={idx} className="list-decimal pl-6 space-y-2 text-slate-600 dark:text-slate-400 my-4">
           {items.map((item, itemIdx) => (
-            <li key={itemIdx}>{item}</li>
+            <li key={itemIdx}>{parseInline(item)}</li>
           ))}
         </ol>
       );
@@ -98,7 +151,7 @@ function renderMarkdown(text) {
 
     return (
       <p key={idx} className="text-base leading-relaxed text-slate-600 dark:text-slate-400 mb-4 whitespace-pre-line">
-        {trimmed}
+        {parseInline(trimmed)}
       </p>
     );
   });
