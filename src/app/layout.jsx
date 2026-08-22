@@ -5,22 +5,24 @@ import AppThemeProvider, { THEME_COOKIE_KEY } from "@/context/ThemeProvider";
 import { cookies } from "next/headers";
 
 export const metadata = {
-  title: "Qubartech - Professional Software Development Company",
-  description: `QubarTech is a professional software development company based in Bangladesh. We provide custom web development, mobile app development, digital solutions, and IT services for businesses globally.`,
+  title: "Qubartech | Enterprise AI Solutions & Software Engineering",
+  description: `QubarTech is an Enterprise AI Solutions and Intelligent Software Engineering company. We design and build Autonomous AI Agents, Enterprise RAG, Custom LLMs, and high-performance Web & Mobile applications.`,
   author: "Qubartech",
   publisher: "Qubartech",
   applicationName: "Qubartech",
   keywords: [
+    "enterprise AI solutions",
+    "autonomous AI agents",
+    "enterprise RAG systems",
+    "custom LLM fine-tuning",
+    "AI software development",
+    "machine learning engineering",
     "software development company",
     "web development agency",
     "mobile app development",
     "custom software solutions",
     "IT services Bangladesh",
-    "web design and development",
-    "software development Bangladesh",
-    "tech company",
     "digital transformation",
-    "app development",
   ],
   icons: {
     icon: [
@@ -143,7 +145,7 @@ export default async function RootLayout({ children }) {
               url: "https://qubartech.com",
               logo: "https://qubartech.com/logo.png",
               description:
-                "Professional software development company providing web, mobile, and custom IT solutions",
+                "Enterprise AI Solutions and Intelligent Software Engineering company providing Autonomous AI Agents, Enterprise RAG, Custom LLMs, web, mobile, and cloud software.",
               sameAs: [
                 "https://twitter.com/QubarTech",
                 "https://www.linkedin.com/company/qubartech",

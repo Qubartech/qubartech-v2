@@ -1,43 +1,72 @@
 const footerItems = [
   {
-    name: "Company",
+    name: "AI & Solutions",
     menu: [
       {
-        name: "About",
-        link: "/about",
+        name: "AI Solutions Hub",
+        link: "/ai-solutions",
       },
       {
-        name: "service",
+        name: "Autonomous AI Agents",
+        link: "/ai-solutions#ai-calculator-section",
+      },
+      {
+        name: "Enterprise RAG Systems",
+        link: "/ai-solutions#ai-playground-section",
+      },
+      {
+        name: "Custom LLM Fine-Tuning",
+        link: "/ai-solutions",
+      },
+      {
+        name: "Full-Stack AI Software",
         link: "/service",
-      },
-      {
-        name: "blog",
-        link: "/blog",
-      },
-      {
-        name: "products",
-        link: "/products",
       },
     ],
   },
   {
-    name: "Help center",
+    name: "Company",
     menu: [
       {
-        name: "Facebook",
-        link: "https://www.facebook.com/qubartech",
+        name: "About Us",
+        link: "/about",
       },
       {
-        name: "Linkedin",
+        name: "Services & Capabilities",
+        link: "/service",
+      },
+      {
+        name: "AI & Tech Blog",
+        link: "/blog",
+      },
+      {
+        name: "Products Suite",
+        link: "/products",
+      },
+      {
+        name: "Case Studies",
+        link: "/projects",
+      },
+    ],
+  },
+  {
+    name: "Connect",
+    menu: [
+      {
+        name: "Book AI Consultation",
+        link: "/contact",
+      },
+      {
+        name: "LinkedIn",
         link: "https://www.linkedin.com/company/qubartech",
       },
       {
-        name: "Twitter",
+        name: "Twitter / X",
         link: "https://twitter.com/QubarTech",
       },
       {
-        name: "Contact Us",
-        link: "/contact",
+        name: "Facebook",
+        link: "https://www.facebook.com/qubartech",
       },
     ],
   },
@@ -45,20 +74,16 @@ const footerItems = [
     name: "Legal",
     menu: [
       {
-        name: "About Us",
-        link: "/about",
-      },
-      {
         name: "Privacy Policy",
         link: "/privacy",
       },
       {
-        name: "Licensing",
-        link: "/licensing",
+        name: "Terms of Service",
+        link: "/terms",
       },
       {
-        name: "Terms & Conditions",
-        link: "/terms",
+        name: "Licensing",
+        link: "/licensing",
       },
     ],
   },

@@ -3,17 +3,18 @@
 import { useWindowScrollPositions } from "@/hook/useWindowScrollPositions";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-// import Footer from "./Footer";
-// import Navbar from "./Navigation/Nav";
 import CustomLayout from "../components/layout";
+import AIAssistantChat from "./ai/AIAssistantChat";
+import AIStrategyModal from "./ai/AIStrategyModal";
 
 export default function Layout({ children }) {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [strategyModalOpen, setStrategyModalOpen] = useState(false);
+  const [strategyTopic, setStrategyTopic] = useState("");
 
   const { scrollY } = useWindowScrollPositions();
   const colorTheme = theme === "dark" ? "light" : "dark";
-  // const path = usePathname();
 
   const backToTop = () => {
     if (typeof window !== "undefined") {
@@ -25,6 +26,11 @@ export default function Layout({ children }) {
     setTheme(colorTheme);
   };
 
+  const handleOpenStrategyModal = (topic = "Enterprise AI Architecture") => {
+    setStrategyTopic(topic);
+    setStrategyModalOpen(true);
+  };
+
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -32,24 +38,31 @@ export default function Layout({ children }) {
   return (
     <div>
       <div className="relative dark:text-white bg-gray-200 dark:bg-[#111827] transition-all overflow-hidden font-nunito">
-        {/* <Navbar
-          theme={theme}
-          toggleDarkMode={toggleDarkMode}
-          loading={mounted}
-        /> */}
         <CustomLayout>{children}</CustomLayout>
-        {/* <Footer /> */}
+
+        {/* Global Floating AI Sales Consultant */}
+        {mounted && (
+          <>
+            <AIAssistantChat onOpenStrategyModal={handleOpenStrategyModal} />
+            <AIStrategyModal
+              isOpen={strategyModalOpen}
+              onClose={() => setStrategyModalOpen(false)}
+              defaultTopic={strategyTopic}
+            />
+          </>
+        )}
 
         <button
           x-data="topBtn"
           id="topButton"
-          className={`fixed z-10 p-2 sm:p-3 bg-gray-100 text-black rounded-full shadow-md bottom-[7.4rem] right-[13px]  sm:bottom-[3.4rem] sm:right-24  animate-bounce ${
-            scrollY > 250 ? "block" : "hidden"
+          aria-label="Back to top"
+          className={`fixed z-30 p-2 sm:p-3 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 rounded-full shadow-lg bottom-24 right-6 sm:bottom-6 sm:left-6 sm:right-auto transition-all duration-300 hover:scale-110 ${
+            scrollY > 300 ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
           }`}
           onClick={backToTop}
         >
           <svg
-            className="w-7 h-7"
+            className="w-5 h-5"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"

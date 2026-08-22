@@ -4,24 +4,30 @@ export const menuList = [
     name: "Home",
   },
   {
+    link: "/ai-solutions",
+    name: "AI Solutions",
+    badge: "AI",
+    isHighlighted: true,
+  },
+  {
+    link: "/service",
+    name: "Services",
+  },
+  {
     link: "/about",
     name: "About",
   },
   {
-    link: "/service",
-    name: "Service",
-  },
-  {
     link: "/projects",
-    name: "projects",
+    name: "Projects",
   },
   {
     link: "/products",
-    name: "products",
+    name: "Products",
   },
   {
     link: "/blog",
-    name: "blog",
+    name: "Blog",
   },
   {
     link: "/ourteam",
@@ -29,6 +35,6 @@ export const menuList = [
   },
   {
     link: "/contact",
-    name: "Contact us",
+    name: "Contact",
   },
 ];

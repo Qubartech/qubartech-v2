@@ -1,115 +1,115 @@
 "use client";
-import Image from "next/image";
-import Link from "next/link";
 import React from "react";
-import Img from "../../assets/images/business-5840871_1280.webp";
 import useWindowDimensions from "./../../hook/getWindowDimensions";
 import PageLayout from "../pageLayout";
 import AnimatedGradientText from "@/components/magicui/animated-gradient-text";
 import ParticlesBackground from "@/components/magicui/particles";
+import AIHeroVisual from "@/components/ai/AIHeroVisual";
 
-export default function Header() {
+export default function Header({ onOpenStrategyModal }) {
   const { height, width } = useWindowDimensions();
   const fillViewport = height > 720 && width > 1024;
 
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <div className="relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-indigo-50 dark:from-[#0b1020] dark:via-[#0f172a] dark:to-[#0b1020]">
-      <ParticlesBackground className="opacity-50" quantity={50} />
-      <div className="absolute -left-10 top-10 h-72 w-72 rounded-full bg-mainColor/20 blur-3xl" />
-      <div className="absolute right-0 top-1/4 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
+    <div className="relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-emerald-50/40 dark:from-[#0b1020] dark:via-[#0f172a] dark:to-[#07111e]">
+      <ParticlesBackground className="opacity-40" quantity={60} />
+      <div className="absolute -left-10 top-10 h-80 w-80 rounded-full bg-mainColor/20 blur-3xl pointer-events-none" />
+      <div className="absolute right-0 top-1/4 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none" />
+      <div className="absolute left-1/3 bottom-0 h-64 w-64 rounded-full bg-purple-500/15 blur-3xl pointer-events-none" />
 
       <PageLayout>
         <div
           className={`grid grid-cols-1 items-center gap-10 overflow-hidden lg:grid-cols-12 ${
-            fillViewport ? "h-[calc(100vh-100px)]" : "py-12"
+            fillViewport ? "min-h-[calc(100vh-90px)] py-8" : "py-12"
           }`}
         >
-          <div className="lg:col-span-7 xl:max-w-[720px] flex flex-col gap-8  lg:text-left">
+          <div className="lg:col-span-7 xl:max-w-[740px] flex flex-col gap-7 text-center lg:text-left z-10">
+            {/* AI Focus Badge */}
             <AnimatedGradientText className="self-center lg:self-start">
-              <span className="h-2 w-2 rounded-full bg-green-500 mr-2" aria-hidden="true"></span>
-              <span className="text-sm font-semibold">Software craftsmanship for modern teams</span>
+              <span className="h-2 w-2 rounded-full bg-emerald-400 mr-2 animate-ping" aria-hidden="true"></span>
+              <span className="text-xs sm:text-sm font-bold tracking-wide">
+                🚀 Next-Gen AI Engineering & Autonomous Agent Systems
+              </span>
             </AnimatedGradientText>
 
+            {/* Headline */}
             <div className="space-y-4">
-              <h1 className="text-3xl font-semibold leading-tight text-gray-900 md:text-5xl md:leading-[1.1] dark:text-white">
-                Build secure, scalable software with
-                <span className="bg-gradient-to-r from-mainColor via-indigo-500 to-purple-600 bg-clip-text text-transparent">
-                  {" "}
-                  Qubartech
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-gray-900 dark:text-white tracking-tight">
+                Enterprise AI Solutions & Intelligent Software That{" "}
+                <span className="bg-gradient-to-r from-mainColor via-indigo-400 to-purple-500 bg-clip-text text-transparent">
+                  Scale Your Revenue
                 </span>
               </h1>
-              <p className="text-lg text-gray-700 md:text-xl dark:text-gray-300">
-                We design, ship, and support cloud-native products with rigorous security, fast
-                delivery, and measurable business outcomes.
+              <p className="text-base sm:text-lg md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed font-normal">
+                We design, fine-tune, and deploy production-grade AI systems — from{" "}
+                <strong className="text-mainColor dark:text-emerald-400 font-semibold">Autonomous Multi-Agent Workflows</strong> and{" "}
+                <strong className="text-indigo-600 dark:text-indigo-400 font-semibold">Zero-Hallucination Enterprise RAG</strong> to{" "}
+                <strong className="text-purple-600 dark:text-purple-400 font-semibold">Custom LLMs & AI-Native Applications</strong> that deliver measurable ROI.
               </p>
             </div>
 
-            {/* <div className="flex flex-col items-center gap-4 sm:flex-row lg:items-start">
-              <MagneticButton>
-                <ShimmerButton
-                  background="linear-gradient(135deg, #04ba90 0%, #059669 100%)"
-                  className="shadow-lg shadow-mainColor/30"
-                >
-                  Start a project →
-                </ShimmerButton>
-              </MagneticButton>
-              <MagneticButton>
-                <button className="inline-flex items-center justify-center rounded-xl border border-indigo-200 bg-white/50 px-6 py-3 text-base font-semibold text-indigo-700 backdrop-blur transition hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:border-indigo-900/50 dark:bg-slate-900/50 dark:text-indigo-100 dark:hover:border-indigo-500 dark:hover:text-white">
-                  View capabilities
-                </button>
-              </MagneticButton>
-            </div> */}
+            {/* Action Buttons */}
+            <div className="flex flex-col items-center gap-3.5 sm:flex-row lg:items-start">
+              <button
+                onClick={() => {
+                  if (onOpenStrategyModal) onOpenStrategyModal("Enterprise AI Consultation");
+                }}
+                className="w-full sm:w-auto inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-mainColor via-emerald-600 to-indigo-600 px-7 py-3.5 text-base font-bold text-white shadow-xl shadow-mainColor/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-mainColor/40 focus-visible:outline focus-visible:outline-2 group"
+              >
+                <span>Book Free AI Strategy Call</span>
+                <svg className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
 
-            <div className="flex flex-col items-center gap-4 sm:flex-row lg:items-start">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-xl bg-mainColor px-6 py-3 text-base font-semibold text-white shadow-lg shadow-mainColor/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mainColor"
+              <button
+                onClick={() => scrollToSection("ai-calculator-section")}
+                className="w-full sm:w-auto inline-flex items-center justify-center rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-white/70 dark:bg-gray-900/70 px-6 py-3.5 text-base font-semibold text-indigo-700 dark:text-indigo-300 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-800 dark:hover:border-indigo-500 dark:hover:text-white shadow-sm"
               >
-                Start a project
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center justify-center rounded-xl border border-indigo-200 px-6 py-3 text-base font-semibold text-indigo-700 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:border-indigo-900/50 dark:text-indigo-100 dark:hover:border-indigo-500 dark:hover:text-white"
+                <span>💰 Calculate AI ROI</span>
+              </button>
+
+              <button
+                onClick={() => scrollToSection("ai-playground-section")}
+                className="w-full sm:w-auto inline-flex items-center justify-center rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/40 px-5 py-3.5 text-base font-semibold text-emerald-700 dark:text-emerald-300 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400 shadow-sm"
               >
-                View capabilities
-              </Link>
+                <span>⚡ Test Live Demos</span>
+              </button>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 text-left sm:grid-cols-3">
+            {/* AI Performance Statistics */}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-left pt-2">
               {[
-                { label: "Enterprise projects", value: "30+" },
-                { label: "Avg. launch time", value: "8 weeks" },
-                { label: "Uptime across fleets", value: "99.98%" },
-              ].map((item) => (
+                { label: "Model & Citation Precision", value: "99.4%" },
+                { label: "Rapid PoC to Production", value: "4-8 Wks" },
+                { label: "Avg. Cost Reduction", value: "60%+" },
+                { label: "Data Privacy & Compliance", value: "SOC2/GDPR" },
+              ].map((item, idx) => (
                 <div
-                  key={item.label}
-                  className="rounded-xl border border-gray-200/80 bg-white/70 px-4 py-3 text-sm shadow-sm backdrop-blur transition hover:-translate-y-1 hover:shadow-lg dark:border-gray-800/60 dark:bg-gray-900/60"
+                  key={idx}
+                  className="rounded-2xl border border-gray-200/80 dark:border-gray-800/80 bg-white/80 dark:bg-gray-900/80 px-3.5 py-3 text-xs shadow-sm backdrop-blur transition hover:-translate-y-1 hover:shadow-md"
                 >
-                  <div className="text-xl font-semibold text-gray-900 dark:text-white">
+                  <div className="text-lg sm:text-xl font-extrabold text-gray-900 dark:text-white bg-gradient-to-r from-mainColor to-indigo-500 bg-clip-text text-transparent">
                     {item.value}
                   </div>
-                  <div className="mt-1 text-gray-600 dark:text-gray-300">{item.label}</div>
+                  <div className="mt-0.5 text-gray-600 dark:text-gray-400 font-medium leading-tight text-[11px]">
+                    {item.label}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative flex items-center justify-center">
-            <div className="relative w-full max-w-[620px] rounded-[28px] border border-indigo-100/70 bg-white/60 p-4 shadow-2xl shadow-indigo-100/70 backdrop-blur dark:border-indigo-900/40 dark:bg-[#0d1428]/70 dark:shadow-none pc">
-              <div
-                className="absolute inset-x-6 top-6 h-12 rounded-2xl bg-gradient-to-r from-mainColor via-indigo-500 to-purple-600 blur-2xl opacity-60"
-                aria-hidden="true"
-              />
-              <div className="relative overflow-hidden rounded-[20px] border border-white/60 shadow-lg shadow-indigo-200/50 dark:border-indigo-900/60 p-5">
-                <Image
-                  src={Img}
-                  alt="Engineering team collaborating"
-                  className="h-full w-full object-cover"
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-gray-900/30 via-transparent to-transparent dark:from-gray-900/50" />
-              </div>
-            </div>
+          {/* Hero Visual Card with Interactive Live AI Neural HUD */}
+          <div className="lg:col-span-5 relative flex items-center justify-center w-full">
+            <AIHeroVisual />
           </div>
         </div>
       </PageLayout>

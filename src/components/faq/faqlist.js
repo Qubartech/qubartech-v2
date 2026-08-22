@@ -1,37 +1,28 @@
 const faqList = [
   {
     id: 1,
-    question: "What is Qubartech",
-    answer: `QubarTech is a software development company based in Bangladesh run by a
-        team of developers with the goal of providing the best software
-        solutions for individuals or businesses. We are dedicated and focused on
-        developing the best quality and robust software for our local and
-        international clients. We are recognized for our great communication
-        skills and relationships with our clients. We try to figure out our
-        client&apos;s exact problems and needs by asking necessary questions
-        regarding the requirements. We don&apos;t just finish project take
-        payment and close the deal, we also take responsibility and provide
-        support for any future problems and updates.`,
+    question: "What AI solutions and services does Qubartech build?",
+    answer: `At Qubartech, we specialize in end-to-end Enterprise AI Engineering. Our core competencies include Autonomous AI Multi-Agent Systems (LangGraph, CrewAI), Zero-Hallucination Enterprise RAG over private corporate knowledge bases, Custom LLM Fine-Tuning (Llama 3.3, DeepSeek, Mistral), Computer Vision & Document OCR Extraction (IDP), Predictive Machine Learning, and Full-Stack AI-Native Web & Mobile SaaS applications.`,
   },
   {
     id: 2,
-    question: "What services does QubarTech offer?",
-    answer: `We offer a comprehensive range of software development services including custom web development, mobile app development (iOS & Android), API development, cloud solutions, and digital transformation consulting. Our services are tailored to meet the unique needs of each client, from startups to enterprise-level organizations.`,
+    question: "How do you protect our proprietary data and prevent AI training leakage?",
+    answer: `Data security and confidentiality are our highest priorities. We architect strictly isolated, zero-data-retention AI pipelines. When using commercial models (like OpenAI, Anthropic, or Gemini), we enforce enterprise zero-retention API policies where your data is never used for training. For sensitive healthcare (HIPAA), financial, or defense workflows, we deploy self-hosted open-weight models (Llama 3, DeepSeek) inside your private cloud VPC (AWS, GCP, or Azure) or air-gapped on-premise servers.`,
   },
   {
     id: 3,
-    question: "How long does a typical project take?",
-    answer: `Project timelines vary based on complexity, scope, and requirements. Simple projects may take 2-4 weeks, while medium-complexity projects typically take 2-4 months. Large enterprise solutions can take 6+ months. We always provide detailed timelines and milestones after thoroughly understanding your requirements.`,
+    question: "How long does it take to launch an AI solution from concept to production?",
+    answer: `We follow rapid agile sprints. An AI Proof of Concept (PoC) or custom MVP typically ships within 3 to 4 weeks. Full-scale enterprise multi-agent platforms and private fine-tuned systems are delivered and hardened for production in 6 to 10 weeks, complete with automated evals, observability, CI/CD, and SOC2-compliant access controls.`,
   },
   {
     id: 4,
-    question: "Do you provide ongoing support after project completion?",
-    answer: `Absolutely! We believe in long-term partnerships with our clients. We provide maintenance, bug fixes, updates, and enhancements even after the project launch. Our support team is always available to address any issues and implement new features as your business grows.`,
+    question: "What is your engagement and pricing model for AI projects?",
+    answer: `We offer transparent, milestone-driven pricing models: (1) Fixed-Price AI MVP Sprints for defined deliverables, (2) Dedicated AI Engineering Pods (Senior AI/ML Architects, Python backend engineers, and Full-Stack developers embedded with your team), and (3) Long-term SLA support and continuous model optimization. You can use our interactive AI ROI Calculator on this page for instant estimates.`,
   },
   {
     id: 5,
-    question: "What technologies and frameworks do you use?",
-    answer: `We work with modern technologies including React, Next.js, Node.js, Python, TypeScript, and more. We choose the best tech stack for each project based on your specific requirements, scalability needs, and business goals. We stay updated with the latest industry standards to deliver cutting-edge solutions.`,
+    question: "Do you offer post-launch AI monitoring, evaluation, and fine-tuning?",
+    answer: `Yes! AI models require active observability. We integrate comprehensive telemetry, token usage tracking, latency monitoring, and automated hallucination/eval pipelines (using tools like LangSmith, Arize, and custom eval suites) to ensure your AI maintains 99%+ accuracy as your data evolves.`,
   },
 ];
 
