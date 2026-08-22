@@ -37,31 +37,74 @@ async function getProducts() {
         .map((p) => {
           let parsedFeatures = [];
           try {
-            parsedFeatures = p.features ? (p.features.startsWith('[') ? JSON.parse(p.features) : p.features.split(',').map(s => s.trim())) : [];
+            parsedFeatures = p.features
+              ? p.features.startsWith("[")
+                ? JSON.parse(p.features)
+                : p.features.split(",").map((s) => s.trim())
+              : [];
           } catch {
-            parsedFeatures = p.features ? p.features.split(',').map(s => s.trim()) : [];
+            parsedFeatures = p.features ? p.features.split(",").map((s) => s.trim()) : [];
           }
 
           let parsedTags = [];
           try {
-            parsedTags = p.tags ? (p.tags.startsWith('[') ? JSON.parse(p.tags) : p.tags.split(',').map(s => s.trim())) : [];
+            parsedTags = p.tags
+              ? p.tags.startsWith("[")
+                ? JSON.parse(p.tags)
+                : p.tags.split(",").map((s) => s.trim())
+              : [];
           } catch {
-            parsedTags = p.tags ? p.tags.split(',').map(s => s.trim()) : [];
+            parsedTags = p.tags ? p.tags.split(",").map((s) => s.trim()) : [];
+          }
+
+          let parsedTechStack = [];
+          try {
+            parsedTechStack = p.techStack
+              ? p.techStack.startsWith("[")
+                ? JSON.parse(p.techStack)
+                : p.techStack.split(",").map((s) => s.trim())
+              : [];
+          } catch {
+            parsedTechStack = p.techStack ? p.techStack.split(",").map((s) => s.trim()) : [];
+          }
+
+          let parsedStats = [];
+          try {
+            parsedStats = p.stats
+              ? p.stats.startsWith("[")
+                ? JSON.parse(p.stats)
+                : []
+              : [];
+          } catch {
+            parsedStats = [];
           }
 
           return {
             id: p.id,
             slug: p.slug || p.id.toString(),
             name: p.name,
-            category: p.category,
-            description: p.description,
+            shortName: p.shortName || p.name,
+            tagline: p.tagline || p.description,
+            badge: p.badge || (p.isNonProfit ? "❤️ Non-Profit Initiative" : "Product Showcase"),
+            isNonProfit: Boolean(p.isNonProfit),
+            category: p.category || "Software",
+            description: p.description || "",
             features: parsedFeatures,
-            icon: p.icon,
-            color: p.color,
+            icon: p.icon || "📦",
+            color: p.color || "from-blue-600 to-indigo-600",
+            coverGradient: p.coverGradient || "from-slate-950 via-indigo-950 to-gray-950",
             tags: parsedTags,
-            image: p.image,
-            link: p.link,
-            status: p.status,
+            image: p.image || null,
+            liveUrl: p.link || null,
+            link: p.link || null,
+            githubUrl: p.githubUrl || null,
+            techStack: parsedTechStack,
+            mission: p.mission || null,
+            stats: parsedStats,
+            detailsContent: p.detailsContent || null,
+            status: p.status || "live",
+            hasDetails: p.hasDetails ?? true,
+            hasPrivacy: p.hasPrivacy ?? true,
           };
         });
     }

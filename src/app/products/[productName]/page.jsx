@@ -9,9 +9,214 @@ import BorderBeam from "@/components/magicui/border-beam";
 import HaveQuestion from "@/components/haveQuestion";
 import Faq from "@/components/faq";
 
+export const revalidate = 60; // Cache and revalidate every 60 seconds
+
+async function getProduct(productName) {
+  const erpUrl = process.env.NEXT_PUBLIC_ERP_API_URL;
+  if (erpUrl) {
+    try {
+      const res = await fetch(`${erpUrl}/qubartech/products/${productName}`, {
+        next: { revalidate: 60 },
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.success && json.data) {
+          const p = json.data;
+
+          let parsedFeatures = [];
+          try {
+            parsedFeatures = p.features
+              ? p.features.startsWith("[")
+                ? JSON.parse(p.features)
+                : p.features.split(",").map((s) => s.trim())
+              : [];
+          } catch {
+            parsedFeatures = p.features ? p.features.split(",").map((s) => s.trim()) : [];
+          }
+
+          let parsedTags = [];
+          try {
+            parsedTags = p.tags
+              ? p.tags.startsWith("[")
+                ? JSON.parse(p.tags)
+                : p.tags.split(",").map((s) => s.trim())
+              : [];
+          } catch {
+            parsedTags = p.tags ? p.tags.split(",").map((s) => s.trim()) : [];
+          }
+
+          let parsedTechStack = [];
+          try {
+            parsedTechStack = p.techStack
+              ? p.techStack.startsWith("[")
+                ? JSON.parse(p.techStack)
+                : p.techStack.split(",").map((s) => s.trim())
+              : [];
+          } catch {
+            parsedTechStack = p.techStack ? p.techStack.split(",").map((s) => s.trim()) : [];
+          }
+
+          let parsedStats = [];
+          try {
+            parsedStats = p.stats
+              ? p.stats.startsWith("[")
+                ? JSON.parse(p.stats)
+                : []
+              : [];
+          } catch {
+            parsedStats = [];
+          }
+
+          return {
+            id: p.id,
+            slug: p.slug || p.id.toString(),
+            name: p.name,
+            shortName: p.shortName || p.name,
+            tagline: p.tagline || p.description,
+            badge: p.badge || (p.isNonProfit ? "❤️ Non-Profit Initiative" : "Product Showcase"),
+            isNonProfit: Boolean(p.isNonProfit),
+            category: p.category || "Software",
+            description: p.description || "",
+            features: parsedFeatures,
+            icon: p.icon || "📦",
+            color: p.color || "from-blue-600 to-indigo-600",
+            coverGradient: p.coverGradient || "from-slate-950 via-indigo-950 to-gray-950",
+            tags: parsedTags,
+            image: p.image || null,
+            liveUrl: p.link || null,
+            githubUrl: p.githubUrl || null,
+            techStack: parsedTechStack,
+            mission: p.mission || null,
+            stats: parsedStats,
+            detailsContent: p.detailsContent || null,
+            status: p.status || "live",
+          };
+        }
+      }
+    } catch {
+      // Fallback to local
+    }
+  }
+
+  return getProductBySlug(productName);
+}
+
+function parseInline(text) {
+  if (!text) return "";
+
+  const regex = /(\*\*.*?\*\*|\*[^*]+?\*|\`.*?\`|\[.*?\]\(.*?\))/g;
+  const parts = text.split(regex);
+
+  return parts.map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      const innerText = part.slice(2, -2);
+      return (
+        <strong key={idx} className="font-bold text-gray-900 dark:text-white">
+          {parseInline(innerText)}
+        </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*")) {
+      const innerText = part.slice(1, -1);
+      return (
+        <em key={idx} className="italic">
+          {parseInline(innerText)}
+        </em>
+      );
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      const innerText = part.slice(1, -1);
+      return (
+        <code key={idx} className="text-xs font-mono bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-emerald-600 dark:text-emerald-400">
+          {innerText}
+        </code>
+      );
+    }
+    if (part.startsWith("[") && part.includes("](")) {
+      const match = part.match(/\[(.*?)\]\((.*?)\)/);
+      if (match) {
+        const linkText = match[1];
+        const url = match[2];
+        return (
+          <a
+            key={idx}
+            href={url}
+            className="text-mainColor hover:underline dark:text-emerald-400 font-semibold"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {parseInline(linkText)}
+          </a>
+        );
+      }
+    }
+    return part;
+  });
+}
+
+function renderMarkdown(text) {
+  if (!text) return null;
+
+  const blocks = text.split(/\n\s*\n/);
+  return blocks.map((block, idx) => {
+    const trimmed = block.trim();
+    if (!trimmed) return null;
+
+    if (trimmed.startsWith("### ")) {
+      return (
+        <h4 key={idx} className="text-lg font-bold text-gray-900 dark:text-white mt-6 mb-2">
+          {parseInline(trimmed.replace(/^###\s+/, ""))}
+        </h4>
+      );
+    }
+    if (trimmed.startsWith("## ")) {
+      return (
+        <h3 key={idx} className="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-3">
+          {parseInline(trimmed.replace(/^##\s+/, ""))}
+        </h3>
+      );
+    }
+    if (trimmed.startsWith("# ")) {
+      return (
+        <h2 key={idx} className="text-2xl font-black tracking-tight text-gray-900 dark:text-white mt-8 mb-4">
+          {parseInline(trimmed.replace(/^#\s+/, ""))}
+        </h2>
+      );
+    }
+
+    if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
+      const items = trimmed.split(/\n[-*]\s+/).map((item) => item.replace(/^[-*]\s+/, ""));
+      return (
+        <ul key={idx} className="list-disc pl-6 space-y-2 text-gray-600 dark:text-gray-300 my-4 text-sm sm:text-base">
+          {items.map((item, itemIdx) => (
+            <li key={itemIdx}>{parseInline(item)}</li>
+          ))}
+        </ul>
+      );
+    }
+
+    if (/^\d+\.\s+/.test(trimmed)) {
+      const items = trimmed.split(/\n\d+\.\s+/).map((item) => item.replace(/^\d+\.\s+/, ""));
+      return (
+        <ol key={idx} className="list-decimal pl-6 space-y-2 text-gray-600 dark:text-gray-300 my-4 text-sm sm:text-base">
+          {items.map((item, itemIdx) => (
+            <li key={itemIdx}>{parseInline(item)}</li>
+          ))}
+        </ol>
+      );
+    }
+
+    return (
+      <p key={idx} className="text-sm sm:text-base leading-relaxed text-gray-600 dark:text-gray-300 mb-4 whitespace-pre-line">
+        {parseInline(trimmed)}
+      </p>
+    );
+  });
+}
+
 export async function generateMetadata({ params }) {
   const { productName } = await params;
-  const product = getProductBySlug(productName);
+  const product = await getProduct(productName);
 
   if (!product) {
     return {
@@ -43,7 +248,7 @@ export function generateStaticParams() {
 
 export default async function ProductDetailPage({ params }) {
   const { productName } = await params;
-  const product = getProductBySlug(productName);
+  const product = await getProduct(productName);
 
   if (!product) {
     notFound();
@@ -138,16 +343,18 @@ export default async function ProductDetailPage({ params }) {
               </div>
 
               {/* Tag chips */}
-              <div className="flex flex-wrap gap-1.5 pt-2">
-                {product.tags.map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-800 text-[11px] font-medium text-gray-600 dark:text-gray-400"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
+              {product.tags && product.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-2">
+                  {product.tags.map((tag, idx) => (
+                    <span
+                      key={idx}
+                      className="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-800 text-[11px] font-medium text-gray-600 dark:text-gray-400"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Right Card / Visual */}
@@ -230,12 +437,12 @@ export default async function ProductDetailPage({ params }) {
                   </p>
                   <div className="pt-2">
                     <a
-                      href={product.liveUrl}
+                      href={product.liveUrl || "https://alquran.qubartech.com/"}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 text-sm font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
                     >
-                      <span>Open Al-Quran Platform (alquran.qubartech.com)</span>
+                      <span>Open Al-Quran Platform</span>
                       <span>→</span>
                     </a>
                   </div>
@@ -262,69 +469,84 @@ export default async function ProductDetailPage({ params }) {
               </div>
 
               {/* Core Features Grid */}
-              <div className="space-y-4">
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
-                  Key Capabilities & Features
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {product.features.map((feat, idx) => (
-                    <div
-                      key={idx}
-                      className="p-5 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 shadow-sm space-y-2 hover:border-mainColor/40 transition duration-200"
-                    >
-                      <div className="text-2xl">{feat.icon || "✓"}</div>
-                      <h4 className="text-base font-bold text-gray-900 dark:text-white">
-                        {feat.title || feat}
-                      </h4>
-                      {feat.desc && (
-                        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                          {feat.desc}
-                        </p>
-                      )}
-                    </div>
-                  ))}
+              {product.features && product.features.length > 0 && (
+                <div className="space-y-4">
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                    Key Capabilities & Features
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {product.features.map((feat, idx) => (
+                      <div
+                        key={idx}
+                        className="p-5 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 shadow-sm space-y-2 hover:border-mainColor/40 transition duration-200"
+                      >
+                        <div className="text-2xl">{feat.icon || "✓"}</div>
+                        <h4 className="text-base font-bold text-gray-900 dark:text-white">
+                          {feat.title || feat}
+                        </h4>
+                        {feat.desc && (
+                          <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                            {feat.desc}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
+
+              {/* Extended Markdown Details / Architecture */}
+              {product.detailsContent && (
+                <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 shadow-xl space-y-4">
+                  <div className="prose dark:prose-invert max-w-none">
+                    {renderMarkdown(product.detailsContent)}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Sidebar Details */}
             <div className="lg:col-span-4 space-y-6">
               {/* Tech Stack Card */}
-              <div className="p-6 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 shadow-xl space-y-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                  Built With Modern Tech
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {product.techStack.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-semibold"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+              {product.techStack && product.techStack.length > 0 && (
+                <div className="p-6 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 shadow-xl space-y-4">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                    Built With Modern Tech
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {product.techStack.map((tech, idx) => (
+                      <span
+                        key={idx}
+                        className="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-semibold"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Launch Action Card */}
-              <div className="p-6 rounded-3xl bg-gradient-to-br from-mainColor/10 via-indigo-500/10 to-purple-500/10 border border-mainColor/30 text-center space-y-4 shadow-xl">
-                <div className="text-3xl">🚀</div>
-                <h4 className="text-lg font-bold text-gray-900 dark:text-white">
-                  Experience {product.shortName || product.name}
-                </h4>
-                <p className="text-xs text-gray-600 dark:text-gray-400">
-                  Try the live product in action or integrate it into your daily workflow.
-                </p>
-                <a
-                  href={product.liveUrl}
-                  target={product.liveUrl.startsWith("http") ? "_blank" : "_self"}
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-mainColor to-indigo-600 hover:shadow-lg transition-all"
-                >
-                  <span>Open Live Application</span>
-                  <span>↗</span>
-                </a>
-              </div>
+              {product.liveUrl && (
+                <div className="p-6 rounded-3xl bg-gradient-to-br from-mainColor/10 via-indigo-500/10 to-purple-500/10 border border-mainColor/30 text-center space-y-4 shadow-xl">
+                  <div className="text-3xl">🚀</div>
+                  <h4 className="text-lg font-bold text-gray-900 dark:text-white">
+                    Experience {product.shortName || product.name}
+                  </h4>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">
+                    Try the live product in action or integrate it into your daily workflow.
+                  </p>
+                  <a
+                    href={product.liveUrl}
+                    target={product.liveUrl.startsWith("http") ? "_blank" : "_self"}
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-mainColor to-indigo-600 hover:shadow-lg transition-all"
+                  >
+                    <span>Open Live Application</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+              )}
 
               {/* More Products Links */}
               <div className="p-6 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200/80 dark:border-gray-800 shadow-xl space-y-3">

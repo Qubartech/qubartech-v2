@@ -208,6 +208,73 @@ export const productsData = [
     techStack: ["Next.js", "React", "Chart.js", "TailwindCSS", "Node.js", "PostgreSQL"],
     mission: "Empowering university students with clear, actionable academic insights to monitor their growth and achieve their educational ambitions.",
   },
+  {
+    id: 5,
+    slug: "business-erp",
+    name: "QubarTech Business ERP - Enterprise Operations Suite",
+    shortName: "Business ERP",
+    isNonProfit: false,
+    badge: "🏢 Enterprise Suite",
+    category: "Enterprise & Productivity",
+    tagline: "Modern Unified ERP for Engineering Teams: Projects, Sprints, Real-Time Time Tracking, Invoicing & HRM",
+    description: "An end-to-end enterprise resource planning platform engineered specifically for modern software agencies and tech companies. Streamlines project roadmaps, Kanban tasks, automated developer time tracking, financial accounts & double-entry transactions, employee attendance, and client deliverables.",
+    liveUrl: "https://erp.qubartech.com",
+    githubUrl: "https://github.com/qubartech",
+    icon: "💼",
+    color: "from-blue-600 via-indigo-600 to-violet-700",
+    coverGradient: "from-slate-950 via-indigo-950 to-gray-950",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+    tags: ["Enterprise", "ERP", "Project Management", "Time Tracking", "HRM", "Financial Accounting", "Next.js", "Prisma"],
+    stats: [
+      { label: "Core Modules", value: "7+ Systems" },
+      { label: "Architecture", value: "Next.js 16 + Prisma" },
+      { label: "Database", value: "PostgreSQL & Supabase" },
+      { label: "Security", value: "Role-Based Access Control" },
+    ],
+    features: [
+      {
+        title: "Integrated Project & Sprint Kanban",
+        desc: "Organize project epics, task backlogs, team assignees, and real-time sprint delivery milestones with Git commit tracking.",
+        icon: "📊",
+      },
+      {
+        title: "Live Time Tracker with Sprint Timers",
+        desc: "Automated developer work logs with active duration counters, break timers, and granular timesheet summaries.",
+        icon: "⏱️",
+      },
+      {
+        title: "Financial Accounts & Transaction Ledger",
+        desc: "Manage multi-currency account balances, track deposits, vendor payouts, payroll distributions, and project cost breakdowns.",
+        icon: "💳",
+      },
+      {
+        title: "HRM, Leaves & Attendance Portal",
+        desc: "Streamline team check-ins, daily check-outs, leave requests, holiday calendars, and employee profiles.",
+        icon: "👥",
+      },
+      {
+        title: "Automated PDF Document Generator",
+        desc: "Generate professional client invoices, salary slips, NDAs, and corporate offer letters in seconds.",
+        icon: "📄",
+      },
+      {
+        title: "Public Product & Team CMS",
+        desc: "Manage public website showcase listings, team profiles, and live Markdown privacy policies dynamically.",
+        icon: "🌐",
+      },
+    ],
+    techStack: ["Next.js 16", "React 19", "TypeScript", "Prisma ORM", "PostgreSQL", "TailwindCSS v4", "TanStack Query", "Supabase"],
+    mission: "Engineered to replace bloated, fragmented agency tooling with a single, ultra-fast, and cohesive internal operating system tailored for high-output engineering teams.",
+    detailsContent: `# QubarTech Business ERP
+A modern, unified internal operating system tailored for engineering teams and digital agencies.
+
+## Core Capabilities
+- **Project & Task Management**: Interactive Kanban boards, task assignments, priority levels, and commit history.
+- **Developer Time Tracking**: Active task stopwatch, sprint counters, and timesheet analytics.
+- **Financial Accounting**: Double-entry ledger, accounts, deposits, transfers, and expense tracking.
+- **Attendance & HR**: Daily employee check-in/out, leave requests, and company holiday calendars.
+- **Document Generator**: One-click generation of invoices, payslips, offer letters, and NDAs.`,
+  },
 ];
 
 export function getProductBySlug(slug) {
