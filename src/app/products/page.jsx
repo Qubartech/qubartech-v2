@@ -19,21 +19,32 @@ export const metadata = {
   },
 };
 
-export const revalidate = 60; // Cache and revalidate every 60 seconds
+export const dynamic = "force-dynamic";
+
+function isItemActive(p) {
+  if (p.isActive === false || p.isActive === "false" || p.isActive === 0) return false;
+  if (p.isActive === true || p.isActive === "true" || p.isActive === 1) return true;
+  return p.isActive !== undefined ? Boolean(p.isActive) : true;
+}
+
+function hasProjectMgmt(p) {
+  if (p.hasProjectManagement === false || p.hasProjectManagement === "false" || p.hasProjectManagement === 0) return false;
+  return true;
+}
 
 async function getProducts() {
   const erpUrl = process.env.NEXT_PUBLIC_ERP_API_URL;
   if (!erpUrl) return productsData;
 
   try {
-    const res = await fetch(`${erpUrl}/qubartech/products`, {
-      next: { revalidate: 60 },
+    const res = await fetch(`${erpUrl}/qubartech/products?active=true`, {
+      cache: "no-store",
     });
     if (!res.ok) throw new Error("Failed to fetch");
     const json = await res.json();
     if (json && json.success && Array.isArray(json.data) && json.data.length > 0) {
       return json.data
-        .filter((p) => p.isActive && p.hasProjectManagement !== false)
+        .filter((p) => isItemActive(p) && hasProjectMgmt(p))
         .map((p) => {
           let parsedFeatures = [];
           try {

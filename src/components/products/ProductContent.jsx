@@ -13,7 +13,12 @@ export function ProductContent({ products }) {
   const [searchQuery, setSearchQuery] = useState("");
 
   const allProducts = useMemo(() => {
-    return products && products.length > 0 ? products : productsData;
+    const list = products && products.length > 0 ? products : productsData;
+    return list.filter((p) => {
+      const isInactive = p.isActive === false || p.isActive === "false" || p.isActive === 0;
+      const noPm = p.hasProjectManagement === false || p.hasProjectManagement === "false" || p.hasProjectManagement === 0;
+      return !isInactive && !noPm;
+    });
   }, [products]);
 
   const categories = [

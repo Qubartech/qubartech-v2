@@ -23,6 +23,7 @@ export default function ProductCard({ product, index }) {
     isNonProfit = false,
     badge,
     category,
+    status = "live",
   } = product;
 
   const targetLiveUrl = liveUrl || link || "#";
@@ -83,7 +84,7 @@ export default function ProductCard({ product, index }) {
                   </span>
                 </div>
                 <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] border border-emerald-500/20 flex-shrink-0">
-                  {isNonProfit ? "100% Free" : "Active Live"}
+                  {isNonProfit ? "100% Free" : status === "beta" ? "Beta" : status === "development" ? "In Development" : "Live"}
                 </span>
               </div>
             </div>

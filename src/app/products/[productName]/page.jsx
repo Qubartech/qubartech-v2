@@ -9,19 +9,23 @@ import BorderBeam from "@/components/magicui/border-beam";
 import HaveQuestion from "@/components/haveQuestion";
 import Faq from "@/components/faq";
 
-export const revalidate = 60; // Cache and revalidate every 60 seconds
+export const dynamic = "force-dynamic";
 
 async function getProduct(productName) {
   const erpUrl = process.env.NEXT_PUBLIC_ERP_API_URL;
   if (erpUrl) {
     try {
       const res = await fetch(`${erpUrl}/qubartech/products/${productName}`, {
-        next: { revalidate: 60 },
+        cache: "no-store",
       });
       if (res.ok) {
         const json = await res.json();
         if (json && json.success && json.data) {
           const p = json.data;
+
+          if (p.isActive === false || p.isActive === "false" || p.isActive === 0) {
+            return null;
+          }
 
           let parsedFeatures = [];
           try {
@@ -90,6 +94,7 @@ async function getProduct(productName) {
             stats: parsedStats,
             detailsContent: p.detailsContent || null,
             status: p.status || "live",
+            isActive: p.isActive,
           };
         }
       }
@@ -98,7 +103,11 @@ async function getProduct(productName) {
     }
   }
 
-  return getProductBySlug(productName);
+  const local = getProductBySlug(productName);
+  if (local && (local.isActive === false || local.isActive === "false" || local.isActive === 0)) {
+    return null;
+  }
+  return local;
 }
 
 function parseInline(text) {
