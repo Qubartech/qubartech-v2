@@ -5,8 +5,8 @@ import AppThemeProvider, { THEME_COOKIE_KEY } from "@/context/ThemeProvider";
 import { cookies } from "next/headers";
 
 export const metadata = {
-  title: "Qubartech | Enterprise AI Solutions & Software Engineering",
-  description: `QubarTech is an Enterprise AI Solutions and Intelligent Software Engineering company. We design and build Autonomous AI Agents, Enterprise RAG, Custom LLMs, and high-performance Web & Mobile applications.`,
+  title: "Qubartech | Next-Gen AI Startup & Software Engineering",
+  description: `QubarTech is a modern AI & software engineering startup. We help founders and businesses build Autonomous AI Agents, Enterprise RAG, Custom LLMs, and high-performance Web & Mobile applications.`,
   author: "Qubartech",
   publisher: "Qubartech",
   applicationName: "Qubartech",

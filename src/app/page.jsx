@@ -14,16 +14,16 @@ import OurTeam from "@/components/ourTeam";
 import Faq from "@/components/faq";
 
 export const metadata = {
-  title: "Qubartech | Enterprise AI Solutions & Intelligent Software Engineering",
+  title: "Qubartech | Next-Gen AI Startup & Intelligent Systems Engineering",
   description:
-    "Partner with Qubartech to build production-grade Autonomous AI Agents, Enterprise RAG, Custom LLM Fine-Tuning, and AI-Powered Web & Mobile Software.",
+    "Qubartech is a fast-paced AI engineering startup. We help founders and businesses build and launch Autonomous AI Agents, Enterprise RAG, and AI-Powered Software in weeks.",
   alternates: {
     canonical: "https://qubartech.com",
   },
   openGraph: {
-    title: "Qubartech - Enterprise AI Solutions & Software Engineering",
+    title: "Qubartech - Next-Gen AI Startup & Systems Engineering",
     description:
-      "Design, build, and deploy production AI systems, autonomous agent workflows, and full-stack software that scale your revenue.",
+      "Design, build, and deploy production AI agents, zero-hallucination RAG, and AI-native applications that launch fast.",
     url: "https://qubartech.com",
     type: "website",
   },
@@ -35,7 +35,7 @@ export default function Home() {
     "@type": "Organization",
     name: "Qubartech",
     description:
-      "Enterprise AI Solutions and Intelligent Software Engineering company specializing in Autonomous Agents, RAG, and Custom LLMs.",
+      "Next-Gen AI and Modern Software Engineering Startup specializing in Autonomous AI Agents, Enterprise RAG, and Custom LLMs.",
     url: "https://qubartech.com",
     logo: "https://qubartech.com/logo.png",
     sameAs: [
@@ -55,18 +55,17 @@ export default function Home() {
     },
     areaServed: ["US", "GB", "EU", "CA", "AU", "BD", "IN"],
     serviceType: [
+      "AI Startup MVP Development",
       "Autonomous AI Agents",
       "Enterprise RAG & Knowledge Bases",
       "Custom LLM Fine-Tuning",
-      "AI Software Development",
-      "Machine Learning Engineering",
-      "Web & Mobile App Development",
+      "Full-Stack AI Web & Mobile Apps",
     ],
   };
 
   return (
     <>
-      <PageTitle title="Home - AI Solutions & Engineering" />
+      <PageTitle title="Home - AI Startup & Engineering" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

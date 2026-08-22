@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Slide } from "react-awesome-reveal";
 import { motion } from "framer-motion";
 
-export default function ChooseUsCard({ amount, title }) {
+export default function ChooseUsCard({ amount, title, icon = "bx-rocket", subtitle = "Startup Advantage" }) {
   return (
     <Slide triggerOnce direction="up">
       <motion.div
@@ -19,18 +19,20 @@ export default function ChooseUsCard({ amount, title }) {
 
         <div className="relative z-10 flex flex-col items-center text-center gap-4">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-mainColor via-indigo-500 to-purple-600 text-white shadow-xl shadow-mainColor/25 transition duration-500 group-hover:scale-105">
-            <i className="bx bx-task text-3xl" aria-hidden="true"></i>
+            <i className={`bx ${icon} text-3xl`} aria-hidden="true"></i>
           </div>
 
           <div className="space-y-1">
-            <h2 className="text-3xl font-semibold text-gray-900 dark:text-white">{amount}+</h2>
-            <p className="text-base font-medium text-gray-600 transition-colors duration-300 group-hover:text-gray-800 dark:text-gray-300 dark:group-hover:text-white">
+            <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white bg-gradient-to-r from-mainColor to-indigo-500 bg-clip-text text-transparent">
+              {amount}
+            </h2>
+            <p className="text-base font-semibold text-gray-800 transition-colors duration-300 group-hover:text-mainColor dark:text-gray-200 dark:group-hover:text-emerald-400">
               {title}
             </p>
           </div>
 
           <Link href="/about" className="flex items-center gap-2 text-sm font-semibold text-mainColor/90 transition group-hover:translate-x-1 group-hover:text-indigo-600 dark:text-blue-300">
-            <span>Why we are chosen</span>
+            <span>{subtitle}</span>
             <span aria-hidden="true">→</span>
           </Link>
         </div>

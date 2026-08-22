@@ -92,16 +92,16 @@ export default function AIStrategyModal({ isOpen, onClose, defaultTopic = "" }) 
           <div className="text-left mb-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mainColor/10 border border-mainColor/30 text-mainColor text-xs font-semibold uppercase tracking-wider mb-2">
               <span className="w-2 h-2 rounded-full bg-mainColor animate-pulse" />
-              Free 30-Min AI Discovery Call
+              Free 30-Min Founder-to-Founder AI Call
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              Accelerate Your Business with{" "}
+              Launch Your Next AI Product with{" "}
               <span className="bg-gradient-to-r from-mainColor via-indigo-400 to-purple-500 bg-clip-text text-transparent">
-                Custom AI
+                Agile AI Sprints
               </span>
             </h2>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              Speak directly with our senior AI architects. Receive an actionable feasibility breakdown, tech stack plan, and fixed-cost estimation.
+              Speak directly with our founding AI architects. Receive an actionable feasibility breakdown, tech stack plan, and rapid MVP launch schedule.
             </p>
           </div>
 

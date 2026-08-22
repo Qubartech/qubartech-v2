@@ -27,9 +27,9 @@ export default function Footer(props) {
                 </div>
 
                 <p className="mb-7 text-sm leading-relaxed text-body-color mt-4 text-gray-300">
-                  QubarTech is an Enterprise AI Solutions & Intelligent Software Engineering company.
-                  We build production-grade Autonomous Agents, Enterprise RAG, and high-performance
-                  full-stack products that accelerate business revenue.
+                  QubarTech is a next-gen AI & software engineering startup. We help founders and
+                  businesses build production-ready Autonomous AI Agents, Enterprise RAG, and
+                  high-performance web & mobile products that scale revenue.
                 </p>
               </div>
               {/* <div className="w-full px-4 sm:w-1/2 lg:w-2/12">

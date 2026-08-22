@@ -146,21 +146,20 @@ Would you like to see a live document extraction demo?`;
       trimmedMsg.includes("who are you") ||
       trimmedMsg.includes("help")
     ) {
-      reply = `👋 **Welcome to Qubartech AI!** I am your **AI Solutions Advisor**.
+      reply = `👋 **Welcome to Qubartech AI!** I am your **AI Solutions & Startup Advisor**.
 
-We help businesses, startups, and enterprises design, build, and deploy production-grade AI systems that generate tangible revenue and slash operational costs:
+We are an agile, founder-led AI engineering startup built to help founders and modern businesses launch production-grade AI systems in record time:
 
-✨ **What we build for our clients:**
+✨ **What we engineer & ship:**
 - 🤖 **Autonomous AI Agents & Multi-Agent Workflows**
-- 🔍 **Enterprise RAG & Private Knowledge Engines**
+- 🔍 **Zero-Hallucination Enterprise RAG & Knowledge Bases**
 - 🧠 **Custom LLM Fine-Tuning & Private Local Models**
-- 📈 **Predictive AI & Deep Learning Systems**
-- 🚀 **Full-Stack AI Web & Mobile SaaS Products**
+- 🚀 **Rapid 0 → 1 AI MVPs & Full-Stack AI SaaS Apps**
 
-How can I help accelerate your AI roadmap today?`;
+How can we help accelerate your AI startup or business roadmap today?`;
       suggestedActions = [
-        "Estimate AI Project Cost",
-        "Explore Enterprise RAG",
+        "Estimate AI MVP Timeline & Cost",
+        "Explore Autonomous Agents",
         "Test Live AI Demos",
         "Book Free AI Discovery Call",
       ];

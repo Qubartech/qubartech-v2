@@ -7,16 +7,16 @@ import { motion } from "framer-motion";
 
 function Welcome() {
   const highlights = [
-    "Enterprise AI Strategy & System Architecture",
-    "Zero-Hallucination RAG & Private LLM Deployment",
-    "Continuous AI Monitoring, Evals & Iteration",
+    "0 → 1 Rapid AI Prototyping & MVP in 2–4 Weeks",
+    "Modern AI-Native Stack (LangGraph, Claude, Llama 3, Next.js)",
+    "Founder-Led Engineering & 100% Dedicated Attention",
   ];
 
   const stats = [
-    { label: "AI & Custom Projects", value: "140+" },
-    { label: "PoC Launch Timeline", value: "4 Weeks" },
-    { label: "Client Satisfaction", value: "99.2%" },
-    { label: "Zero Data Leakage", value: "100% Secure" },
+    { label: "Launch Velocity", value: "0 → 1" },
+    { label: "Rapid MVP Sprint", value: "2-4 Wks" },
+    { label: "Direct Founder Access", value: "100%" },
+    { label: "Zero Legacy Tech Debt", value: "AI-First" },
   ];
 
   return (
@@ -33,7 +33,7 @@ function Welcome() {
             aria-hidden="true"
           ></span>
           <span className="text-xs sm:text-sm font-semibold">
-            Engineering Enterprise AI & Intelligent Software
+            ⚡ Next-Gen AI Startup & Innovation Launchpad
           </span>
         </AnimatedGradientText>
 
@@ -53,7 +53,7 @@ function Welcome() {
         </motion.div>
 
         <p className="mx-auto max-w-3xl text-base sm:text-lg font-medium leading-relaxed text-gray-700 dark:text-gray-300">
-          We are an elite software engineering and artificial intelligence powerhouse. We partner with ambitious startups, fast-growing tech brands, and enterprises worldwide to architect, build, and deploy production-grade AI solutions with uncompromising security and rapid execution.
+          We are a fast-moving AI & modern software startup built from the ground up for the intelligence era. We partner with founders, modern businesses, and forward-thinking teams to turn bold visions into revenue-generating AI agents, intelligent apps, and automated workflows — shipping fast without legacy overhead.
         </p>
 
         {/* Highlights Row */}

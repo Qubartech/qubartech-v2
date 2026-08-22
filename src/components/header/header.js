@@ -31,27 +31,27 @@ export default function Header({ onOpenStrategyModal }) {
           }`}
         >
           <div className="lg:col-span-7 xl:max-w-[740px] flex flex-col gap-7 text-center lg:text-left z-10">
-            {/* AI Focus Badge */}
+            {/* Startup Focus Badge */}
             <AnimatedGradientText className="self-center lg:self-start">
               <span className="h-2 w-2 rounded-full bg-emerald-400 mr-2 animate-ping" aria-hidden="true"></span>
               <span className="text-xs sm:text-sm font-bold tracking-wide">
-                🚀 Next-Gen AI Engineering & Autonomous Agent Systems
+                🚀 Next-Gen AI Startup & Systems Engineering
               </span>
             </AnimatedGradientText>
 
             {/* Headline */}
             <div className="space-y-4">
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-gray-900 dark:text-white tracking-tight">
-                Enterprise AI Solutions & Intelligent Software That{" "}
+                We Build Next-Gen AI Products & Autonomous Systems That{" "}
                 <span className="bg-gradient-to-r from-mainColor via-indigo-400 to-purple-500 bg-clip-text text-transparent">
-                  Scale Your Revenue
+                  Launch Fast
                 </span>
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed font-normal">
-                We design, fine-tune, and deploy production-grade AI systems — from{" "}
+                We are a fast-moving AI engineering startup. We help founders and businesses design, ship, and scale production AI — from{" "}
                 <strong className="text-mainColor dark:text-emerald-400 font-semibold">Autonomous Multi-Agent Workflows</strong> and{" "}
                 <strong className="text-indigo-600 dark:text-indigo-400 font-semibold">Zero-Hallucination Enterprise RAG</strong> to{" "}
-                <strong className="text-purple-600 dark:text-purple-400 font-semibold">Custom LLMs & AI-Native Applications</strong> that deliver measurable ROI.
+                <strong className="text-purple-600 dark:text-purple-400 font-semibold">Custom LLMs & AI-Native Applications</strong> with 0 → 1 launch velocity.
               </p>
             </div>
 
@@ -59,11 +59,11 @@ export default function Header({ onOpenStrategyModal }) {
             <div className="flex flex-col items-center gap-3.5 sm:flex-row lg:items-start">
               <button
                 onClick={() => {
-                  if (onOpenStrategyModal) onOpenStrategyModal("Enterprise AI Consultation");
+                  if (onOpenStrategyModal) onOpenStrategyModal("AI Startup MVP Consultation");
                 }}
                 className="w-full sm:w-auto inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-mainColor via-emerald-600 to-indigo-600 px-7 py-3.5 text-base font-bold text-white shadow-xl shadow-mainColor/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-mainColor/40 focus-visible:outline focus-visible:outline-2 group"
               >
-                <span>Book Free AI Strategy Call</span>
+                <span>Book Free AI Discovery Call</span>
                 <svg className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
@@ -73,7 +73,7 @@ export default function Header({ onOpenStrategyModal }) {
                 onClick={() => scrollToSection("ai-calculator-section")}
                 className="w-full sm:w-auto inline-flex items-center justify-center rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-white/70 dark:bg-gray-900/70 px-6 py-3.5 text-base font-semibold text-indigo-700 dark:text-indigo-300 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-800 dark:hover:border-indigo-500 dark:hover:text-white shadow-sm"
               >
-                <span>💰 Calculate AI ROI</span>
+                <span>💰 Estimate AI MVP Timeline</span>
               </button>
 
               <button
@@ -87,10 +87,10 @@ export default function Header({ onOpenStrategyModal }) {
             {/* AI Performance Statistics */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-left pt-2">
               {[
-                { label: "Model & Citation Precision", value: "99.4%" },
-                { label: "Rapid PoC to Production", value: "4-8 Wks" },
-                { label: "Avg. Cost Reduction", value: "60%+" },
-                { label: "Data Privacy & Compliance", value: "SOC2/GDPR" },
+                { label: "Model Grounding Precision", value: "99.8%" },
+                { label: "Rapid MVP Sprint Launch", value: "2-4 Wks" },
+                { label: "Dedicated Founder Access", value: "100%" },
+                { label: "Zero-Retention Private Cloud", value: "SOC2/GDPR" },
               ].map((item, idx) => (
                 <div
                   key={idx}
