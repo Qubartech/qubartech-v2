@@ -265,9 +265,70 @@ export default async function ProductDetailPage({ params }) {
 
   const otherProducts = productsData.filter((p) => p.slug !== product.slug);
 
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: product.name,
+    operatingSystem: "Web, Android, iOS, Cross-Platform",
+    applicationCategory: product.category || "BusinessApplication",
+    description: product.description || product.tagline,
+    url: `https://qubartech.com/products/${product.slug}`,
+    image: product.image ? `https://qubartech.com${product.image}` : "https://qubartech.com/og-image.png",
+    offers: {
+      "@type": "Offer",
+      price: product.isNonProfit ? "0.00" : "0.00",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+    author: {
+      "@type": "Organization",
+      name: "Qubartech",
+      url: "https://qubartech.com",
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://qubartech.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Products",
+        item: "https://qubartech.com/products",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: product.name,
+        item: `https://qubartech.com/products/${product.slug}`,
+      },
+    ],
+  };
+
   return (
     <>
       <PageTitle title={`${product.name} - Product Details`} />
+
+      {/* Structured Data JSON-LD for Google Rich Results */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema),
+        }}
+      />
 
       {/* Hero Header */}
       <div className={`relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24 bg-gradient-to-b from-gray-50 via-white to-gray-50 dark:from-[#080d1a] dark:via-[#0c1427] dark:to-[#090e1a]`}>

@@ -2,63 +2,90 @@ import { MetadataRoute } from "next";
 import { productsData } from "@/data/productsData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = "https://qubartech.com";
+
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: "https://qubartech.com",
+      url: `${baseUrl}`,
       lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
+      changeFrequency: "daily",
+      priority: 1.0,
     },
     {
-      url: "https://qubartech.com/ai-solutions",
+      url: `${baseUrl}/products`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/ai-solutions`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
-      url: "https://qubartech.com/about",
+      url: `${baseUrl}/service`,
       lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://qubartech.com/service",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
+      changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: "https://qubartech.com/products",
+      url: `${baseUrl}/about`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
-      url: "https://qubartech.com/blog",
+      url: `${baseUrl}/ourteam`,
       lastModified: new Date(),
       changeFrequency: "weekly",
-      priority: 0.7,
+      priority: 0.85,
     },
     {
-      url: "https://qubartech.com/ourteam",
+      url: `${baseUrl}/contact`,
       lastModified: new Date(),
       changeFrequency: "monthly",
-      priority: 0.6,
+      priority: 0.85,
     },
     {
-      url: "https://qubartech.com/contact",
+      url: `${baseUrl}/blog`,
       lastModified: new Date(),
-      changeFrequency: "monthly",
+      changeFrequency: "weekly",
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/licensing`,
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.5,
     },
   ];
 
   const productRoutes: MetadataRoute.Sitemap = productsData.map((p) => ({
-    url: `https://qubartech.com/products/${p.slug}`,
+    url: `${baseUrl}/products/${p.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly",
-    priority: p.isNonProfit ? 0.9 : 0.8,
+    priority: p.isNonProfit ? 0.95 : 0.9,
   }));
 
-  return [...staticRoutes, ...productRoutes];
+  const productPrivacyRoutes: MetadataRoute.Sitemap = productsData.map((p) => ({
+    url: `${baseUrl}/products/${p.slug}/privacy`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+
+  return [...staticRoutes, ...productRoutes, ...productPrivacyRoutes];
 }

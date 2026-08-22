@@ -1,6 +1,6 @@
 import Faq from "@/components/faq";
 import HaveQuestion from "@/components/haveQuestion";
-import TeamCard from "@/components/ourTeam/teamCard";
+import TeamDirectory from "@/components/ourTeam/TeamDirectory";
 import PageHeader from "@/components/pageHeader";
 import PageLayout from "@/components/pageLayout";
 import PageTitle from "@/components/pageTitle";
@@ -61,12 +61,10 @@ export default async function OurTeam() {
   return (
     <>
       <PageTitle title="Our Team" />
-      <PageHeader title="Our Amazing team" des="Meet the talented individuals behind QubarTech" />
+      <PageHeader title="Our Amazing Team" des="Meet the talented minds and creators behind QubarTech" />
       <PageLayout>
-        <div className="grid gap-4 mb-6 lg:mb-16 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 3xl:grid-cols-5 pt-9 content-evenly">
-          {teamMembers.map((member, idx) => (
-            <TeamCard key={idx} member={member} />
-          ))}
+        <div className="py-8 lg:py-12">
+          <TeamDirectory initialMembers={teamMembers} />
         </div>
 
         <HaveQuestion />
