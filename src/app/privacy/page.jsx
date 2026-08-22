@@ -1,192 +1,252 @@
 import React from "react";
-import PageHeader from "@/components/pageHeader";
+import Link from "next/link";
 import PageLayout from "@/components/pageLayout";
+import PageTitle from "@/components/pageTitle";
+import BorderBeam from "@/components/magicui/border-beam";
+import {
+  ShieldCheck,
+  Lock,
+  EyeOff,
+  Server,
+  FileText,
+  Mail,
+  ArrowRight,
+  Sparkles,
+  CheckCircle2,
+  AlertCircle,
+  Cpu,
+} from "lucide-react";
 
 export const metadata = {
-  title: "Privacy Policy - QubarTech | Software Development Company",
-  description: "Privacy policy and data protection guidelines for QubarTech.",
+  title: "Privacy Policy | Qubartech - AI & Software Engineering",
+  description:
+    "Learn how Qubartech protects your privacy, safeguards client intellectual property, and handles data across our AI architectures, web apps, and developer tools.",
   alternates: {
-    canonical: "https://qubartech.com/privacy", // Using the matched route
+    canonical: "https://qubartech.com/privacy",
   },
 };
 
+const policyHighlights = [
+  {
+    icon: <Lock className="w-5 h-5 text-mainColor dark:text-emerald-400" />,
+    title: "Zero Third-Party Data Sale",
+    desc: "We never sell, broker, or monetize client data, source code, or private intellectual property.",
+  },
+  {
+    icon: <EyeOff className="w-5 h-5 text-mainColor dark:text-emerald-400" />,
+    title: "Strict Confidentiality & NDA",
+    desc: "All client architectures, APIs, and business logic are protected under enforceable mutual NDAs.",
+  },
+  {
+    icon: <Server className="w-5 h-5 text-mainColor dark:text-emerald-400" />,
+    title: "Zero-Retention AI Pipelines",
+    desc: "Enterprise AI and RAG workflows are configured with zero data retention on upstream LLM providers.",
+  },
+];
+
 export default function PrivacyPolicy() {
   return (
-    <div className="pb-20">
-      <PageHeader
-        title="Privacy Policy"
-        des="Last updated: April 2026. Learn how we handle, protect, and use your data."
-      />
+    <div className="min-h-screen bg-white dark:bg-[#070b14] text-gray-900 dark:text-white pb-24">
+      <PageTitle title="Privacy Policy - Qubartech" />
+
+      {/* Hero Header */}
+      <div className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20 border-b border-gray-200/80 dark:border-gray-800/80 bg-gradient-to-b from-gray-50 via-white to-gray-50 dark:from-[#0a0f1d] dark:via-[#080c18] dark:to-[#070b14]">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-mainColor/10 dark:bg-mainColor/5 rounded-full blur-[140px] pointer-events-none -z-10" />
+
+        <PageLayout>
+          <div className="max-w-4xl mx-auto space-y-5 text-center md:text-left">
+            {/* Legal Navigation Tabs */}
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
+              <Link
+                href="/privacy"
+                className="px-3.5 py-1 rounded-full text-xs font-bold bg-mainColor text-white shadow-sm"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/terms"
+                className="px-3.5 py-1 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+              >
+                Terms of Service
+              </Link>
+              <Link
+                href="/licensing"
+                className="px-3.5 py-1 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+              >
+                Licensing & IP
+              </Link>
+            </div>
+
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-mainColor/10 dark:bg-mainColor/20 border border-mainColor/30 text-mainColor dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Data Protection & Privacy Commitment</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tight">
+              Privacy Policy & Data Governance
+            </h1>
+
+            <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed">
+              Last updated: June 2026. This policy outlines how Qubartech collects, protects, processes, and respects personal data, proprietary codebase assets, and enterprise AI communications.
+            </p>
+          </div>
+        </PageLayout>
+      </div>
 
       <PageLayout>
-        <div className="mx-auto max-w-4xl space-y-10 rounded-[2rem] bg-white p-6 sm:p-10 lg:p-14 shadow-[0_2px_20px_rgba(0,0,0,0.04)] ring-1 ring-slate-200/50 dark:bg-[#202738] dark:ring-white/5 dark:shadow-[0_8px_30px_rgba(0,0,0,0.2)]">
-          <section className="space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              1. Introduction
-            </h2>
-            <div className="h-0.5 w-12 rounded-full bg-sky-400 dark:bg-cyan-500"></div>
-            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
-              Welcome to QubarTech's Privacy Policy. At QubarTech, a premier software development
-              company, we are deeply committed to protecting your personal information and your
-              right to privacy. This policy explains how we collect, use, disclose, and safeguard
-              your information when you visit our website or use our software development and
-              consulting services.
-            </p>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-              2. Information We Collect
-            </h2>
-            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
-              We collect information that you voluntarily provide to us when you express an interest
-              in obtaining information about us or our products and services, or when you contact
-              us. This may include:
-            </p>
-            <ul className="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-400">
-              <li>
-                <strong className="text-slate-800 dark:text-slate-300">
-                  Personal Information:
-                </strong>{" "}
-                Names, email addresses, phone numbers, and job titles.
-              </li>
-              <li>
-                <strong className="text-slate-800 dark:text-slate-300">Project Information:</strong>{" "}
-                Details, specifications, and intellectual property shared for project scoping.
-              </li>
-              <li>
-                <strong className="text-slate-800 dark:text-slate-300">Analytics Data:</strong> IP
-                addresses, browser types, and usage data to improve our website experience.
-              </li>
-            </ul>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              3. How We Use Your Information
-            </h2>
-            <div className="h-0.5 w-12 rounded-full bg-sky-400 dark:bg-cyan-500"></div>
-            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
-              We use personal information collected via our website and services for a variety of
-              business purposes described below:
-            </p>
-            <ul className="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-400">
-              <li>
-                To provide and deliver products, software solutions, and services you request.
-              </li>
-              <li>To respond to your inquiries and offer project estimates.</li>
-              <li>To improve our website functionality, UX, and security.</li>
-              <li>
-                To send administrative information, such as updates to our terms, conditions, and
-                policies.
-              </li>
-            </ul>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              4. Data Security
-            </h2>
-            <div className="h-0.5 w-12 rounded-full bg-sky-400 dark:bg-cyan-500"></div>
-            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
-              We have implemented appropriate technical and organizational security measures
-              designed to protect the security of any personal information we process. However,
-              despite our safeguards and efforts to secure your information, no electronic
-              transmission over the Internet or information storage technology can be guaranteed to
-              be 100% secure.
-            </p>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              5. Sharing Your Information
-            </h2>
-            <div className="h-0.5 w-12 rounded-full bg-sky-400 dark:bg-cyan-500"></div>
-            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
-              We strictly maintain confidentiality. We only share information with your consent, to
-              comply with laws, to provide you with services, to protect your rights, or to fulfill
-              business obligations. We never sell your data to third parties.
-            </p>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              6. Google Workspace Add-ons Policy (CV/Resume Version Manager)
-            </h2>
-            <div className="h-0.5 w-12 rounded-full bg-sky-400 dark:bg-cyan-500"></div>
-            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
-              For users of our{" "}
-              <strong className="text-slate-800 dark:text-slate-300">
-                CV/Resume Version Manager
-              </strong>{" "}
-              Google Docs add-on, we strictly safeguard user privacy by operating completely inside the
-              Google Workspace sandbox.
-            </p>
-            <ul className="list-disc pl-6 space-y-2 text-slate-600 dark:text-slate-400">
-              <li>
-                <strong className="text-slate-800 dark:text-slate-300">Data Access & Use:</strong> The
-                add-on only accesses your active Google Document to capture snapshot text, and accesses
-                Google Drive and Google Sheets to store the snapshots and version indices. This data is
-                used solely to provide version history, exports (PDF/DOC), and rollbacks.
-              </li>
-              <li>
-                <strong className="text-slate-800 dark:text-slate-300">Data Storage:</strong> All data,
-                documents, and logs are saved exclusively within your personal Google account.
-                QubarTech does not host, cache, or store your documents or private indices on our
-                servers.
-              </li>
-              <li>
-                <strong className="text-slate-800 dark:text-slate-300">Google API Scopes:</strong> We
-                use the minimal required scopes:{" "}
-                <code className="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">
-                  documents.currentonly
-                </code>{" "}
-                (to read/revert CV text),{" "}
-                <code className="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">
-                  drive.file
-                </code>{" "}
-                (to create and save PDF/DOC snapshots in your Drive), and{" "}
-                <code className="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">
-                  spreadsheets
-                </code>{" "}
-                (to log index entries in your Sheet).
-              </li>
-              <li>
-                <strong className="text-slate-800 dark:text-slate-300">
-                  Google Limited Use Policy:
-                </strong>{" "}
-                The add-on's use and transfer of information received from Google APIs will adhere to
-                the{" "}
-                <a
-                  href="https://developers.google.com/terms/api-services-user-data-policy"
-                  className="text-sky-500 hover:underline dark:text-cyan-400"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Google API Services User Data Policy
-                </a>
-                , including the Limited Use requirements. We never sell, transfer, or share your data
-                with any third parties.
-              </li>
-            </ul>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              7. Contact Us
-            </h2>
-            <div className="h-0.5 w-12 rounded-full bg-sky-400 dark:bg-cyan-500"></div>
-            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
-              If you have questions or comments about this policy, you may email us at{" "}
-              <a
-                href="mailto:info@qubartech.com"
-                className="text-sky-500 hover:underline dark:text-cyan-400"
+        <div className="max-w-4xl mx-auto mt-12 space-y-12">
+          {/* Key Principles 3-Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {policyHighlights.map((item, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-2xl bg-gray-50/80 dark:bg-gray-900/80 border border-gray-200/80 dark:border-gray-800 shadow-sm space-y-2"
               >
-                info@qubartech.com
-              </a>{" "}
-              or contact us via our Contact Page.
-            </p>
-          </section>
+                <div className="p-2.5 rounded-xl bg-white dark:bg-gray-800 w-fit shadow-xs border border-gray-200/60 dark:border-gray-700/60">
+                  {item.icon}
+                </div>
+                <h4 className="text-sm font-bold text-gray-900 dark:text-white">{item.title}</h4>
+                <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Main Policy Document Card */}
+          <div className="relative rounded-3xl bg-white dark:bg-gray-900/90 backdrop-blur-xl border border-gray-200/80 dark:border-gray-800 p-7 sm:p-10 lg:p-14 shadow-2xl space-y-10">
+            <BorderBeam size={260} duration={16} delay={0} />
+
+            {/* Section 1 */}
+            <section className="space-y-3">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded-xl bg-mainColor/10 dark:bg-mainColor/20 text-mainColor dark:text-emerald-400 flex items-center justify-center text-xs font-mono font-bold">
+                  01
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+                  Introduction & Overview
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base leading-relaxed text-gray-600 dark:text-gray-300">
+                At <strong>Qubartech</strong>, we are committed to transparent, robust, and ethical data practices. This Privacy Policy governs our primary website (<a href="https://qubartech.com" className="text-mainColor underline">qubartech.com</a>), our client portal and ERP systems, and the software products, developer add-ons, and AI architectures we build.
+              </p>
+            </section>
+
+            {/* Section 2 */}
+            <section className="space-y-3 pt-6 border-t border-gray-100 dark:border-gray-800">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded-xl bg-mainColor/10 dark:bg-mainColor/20 text-mainColor dark:text-emerald-400 flex items-center justify-center text-xs font-mono font-bold">
+                  02
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+                  Information We Collect
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base leading-relaxed text-gray-600 dark:text-gray-300">
+                We only collect data necessary to provide engineering services, consultation, and software functionality:
+              </p>
+              <ul className="space-y-2.5 pt-1 pl-1">
+                <li className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                  <span className="text-mainColor dark:text-emerald-400 font-bold mt-0.5">•</span>
+                  <div>
+                    <strong className="text-gray-900 dark:text-white">Direct Client Inquiries:</strong> Name, work email, company, and project scope submitted through contact forms or consultation schedulers.
+                  </div>
+                </li>
+                <li className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                  <span className="text-mainColor dark:text-emerald-400 font-bold mt-0.5">•</span>
+                  <div>
+                    <strong className="text-gray-900 dark:text-white">Project Engineering Data:</strong> API credentials, staging environment URLs, and specifications voluntarily provided for development.
+                  </div>
+                </li>
+                <li className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                  <span className="text-mainColor dark:text-emerald-400 font-bold mt-0.5">•</span>
+                  <div>
+                    <strong className="text-gray-900 dark:text-white">Technical Analytics:</strong> Anonymized telemetry (device type, page performance, and geographic region) to optimize web latency.
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            {/* Section 3 */}
+            <section className="space-y-3 pt-6 border-t border-gray-100 dark:border-gray-800">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded-xl bg-mainColor/10 dark:bg-mainColor/20 text-mainColor dark:text-emerald-400 flex items-center justify-center text-xs font-mono font-bold">
+                  03
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+                  Artificial Intelligence & LLM Data Governance
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base leading-relaxed text-gray-600 dark:text-gray-300">
+                For our Autonomous AI Agent and Enterprise RAG solutions:
+              </p>
+              <div className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/60 space-y-2 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+                <div className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                  <Cpu className="w-4 h-4 text-mainColor" />
+                  <span>Enterprise Zero Data Retention Guarantee</span>
+                </div>
+                <p className="leading-relaxed">
+                  We integrate enterprise API agreements (Anthropic, OpenAI, AWS Bedrock, and self-hosted vLLM/Ollama models) guaranteeing that your confidential data is never used to train public foundation models.
+                </p>
+              </div>
+            </section>
+
+            {/* Section 4 */}
+            <section className="space-y-3 pt-6 border-t border-gray-100 dark:border-gray-800">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded-xl bg-mainColor/10 dark:bg-mainColor/20 text-mainColor dark:text-emerald-400 flex items-center justify-center text-xs font-mono font-bold">
+                  04
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+                  Google Workspace Add-On Policy (CV Version Manager)
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base leading-relaxed text-gray-600 dark:text-gray-300">
+                For users of our <strong>CV / Resume Version Manager</strong> Google Docs add-on:
+              </p>
+              <div className="space-y-2 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+                <p>
+                  • <strong>Sandbox Storage:</strong> All snapshots, indexes, and document history remain entirely within your personal Google Drive and connected Spreadsheet. Qubartech never caches or accesses your resume content.
+                </p>
+                <p>
+                  • <strong>Limited API Scopes:</strong> We utilize minimal scopes (<code className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 font-mono text-xs">documents.currentonly</code>, <code className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 font-mono text-xs">drive.file</code>, <code className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 font-mono text-xs">spreadsheets</code>) strictly to execute user-requested snapshot and export operations.
+                </p>
+              </div>
+            </section>
+
+            {/* Section 5 */}
+            <section className="space-y-3 pt-6 border-t border-gray-100 dark:border-gray-800">
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded-xl bg-mainColor/10 dark:bg-mainColor/20 text-mainColor dark:text-emerald-400 flex items-center justify-center text-xs font-mono font-bold">
+                  05
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+                  Security, Encryption & Retention
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base leading-relaxed text-gray-600 dark:text-gray-300">
+                We employ industry-grade TLS 1.3 encryption in transit, AES-256 encryption at rest, and strict Role-Based Access Control (RBAC). Client project files and staging database seeds are retained only for the duration of the active statement of work, after which they are securely purged upon client request.
+              </p>
+            </section>
+
+            {/* Contact Support Banner */}
+            <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-mainColor/10 via-indigo-500/10 to-purple-500/10 border border-mainColor/30 flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div className="space-y-1 text-center sm:text-left">
+                <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
+                  Questions about our Privacy Practices?
+                </h3>
+                <p className="text-xs text-gray-600 dark:text-gray-300">
+                  Our Data Protection Officer and engineering leads are available to discuss custom enterprise compliance.
+                </p>
+              </div>
+              <Link
+                href="/contact"
+                className="px-5 py-2.5 rounded-xl font-bold text-xs text-white bg-mainColor hover:bg-mainColor/90 transition shadow-md whitespace-nowrap"
+              >
+                Contact Privacy Team
+              </Link>
+            </div>
+          </div>
         </div>
       </PageLayout>
     </div>

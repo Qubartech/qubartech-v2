@@ -1,19 +1,18 @@
 "use client";
 import React, { useState, useMemo } from "react";
 import ProductCard from "@/components/ProductCard";
-import { productsData } from "@/data/productsData";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import BorderBeam from "@/components/magicui/border-beam";
 import Faq from "../faq";
 import HaveQuestion from "../haveQuestion";
 
-export function ProductContent({ products }) {
+export function ProductContent({ products = [] }) {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   const allProducts = useMemo(() => {
-    const list = products && products.length > 0 ? products : productsData;
+    const list = Array.isArray(products) ? products : [];
     return list.filter((p) => {
       const isInactive = p.isActive === false || p.isActive === "false" || p.isActive === 0;
       const noPm = p.hasProjectManagement === false || p.hasProjectManagement === "false" || p.hasProjectManagement === 0;
