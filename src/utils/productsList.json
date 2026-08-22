@@ -1,45 +1,30 @@
 [
   {
     "id": 1,
-    "name": "PlayQue - Track Playlists",
-    "category": "productivity",
-    "description": "A productivity app to track your long list of favorite playlists. Get motivated to watch/complete educational and tech playlists while tracking your progress.",
+    "slug": "alquran",
+    "name": "Al-Quran Kareem - Digital Quran Platform",
+    "isNonProfit": true,
+    "category": "nonprofit",
+    "description": "A modern, 100% free, and ad-free digital Al-Quran platform. Featuring ayah-by-ayah audio recitations by renowned international Qaris, multi-language verified translations, in-depth Tafseer, keyword search, and bookmarking. Built with love as a non-profit Sadaqah Jariyah initiative.",
     "features": [
-      "Add playlists via URL or search",
-      "Track completed videos",
-      "Daily and custom reminders",
-      "Progress monitoring",
-      "Multi-platform support"
+      "Ayah-by-Ayah Audio Recitation (15+ Renowned Qaris)",
+      "Multi-Language Translations (English, Bengali, Urdu, Turkish)",
+      "Authentic Tafseer (Ibn Kathir, Jalalayn, Maariful Quran)",
+      "Instant Arabic & Semantic Keyword Search",
+      "100% Free & Ad-Free Sadaqah Jariyah Initiative"
     ],
-    "icon": "📺",
-    "color": "from-purple-500 to-pink-500",
-    "tags": ["Productivity", "Playlist", "Tracker", "Motivation"],
-    "image": "https://i.ibb.co/30n0hm9/playque-productivity-app-image.png",
-    "link": "#",
+    "icon": "📖",
+    "color": "from-emerald-600 to-teal-700",
+    "tags": ["Non-Profit", "Al-Quran", "Sadaqah Jariyah", "Audio", "Translations"],
+    "image": "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1200&q=80",
+    "link": "https://alquran.qubartech.com/",
     "status": "live"
   },
   {
     "id": 2,
-    "name": "DIU Results",
-    "category": "education",
-    "description": "A comprehensive result tracking system for DIU students. Easily access and monitor academic performance.",
-    "features": [
-      "Real-time result tracking",
-      "GPA calculation",
-      "Course analytics",
-      "Performance insights",
-      "Grade history"
-    ],
-    "icon": "🎓",
-    "color": "from-blue-500 to-cyan-500",
-    "tags": ["Education", "Results", "Academic", "Tracking"],
-    "image": "https://i.ibb.co.com/N2fhkTgj/diu-results-feature.png",
-    "link": "#",
-    "status": "live"
-  },
-  {
-    "id": 3,
-    "name": "CV/Resume Version Manager",
+    "slug": "cv-version-manager",
+    "name": "CV / Resume Version Manager",
+    "isNonProfit": false,
     "category": "productivity",
     "description": "A powerful Google Docs add-on to manage different versions of your CV or Resume tailored for various jobs. Save named snapshots, organize them by category, export to PDF or DOC, and checkout any version directly from history.",
     "features": [
@@ -50,10 +35,52 @@
       "Version index persistently saved in Google Spreadsheets"
     ],
     "icon": "📄",
-    "color": "from-emerald-500 to-teal-500",
+    "color": "from-blue-600 to-indigo-600",
     "tags": ["Google Docs", "Resume", "CV", "Version Control", "Productivity"],
     "image": "https://i.ibb.co/ycFdFH1f/Screenshot-2026-05-31-at-1-07-34-PM.png",
     "link": "/cv-version-manager",
+    "status": "live"
+  },
+  {
+    "id": 3,
+    "slug": "playque",
+    "name": "PlayQue - Track Playlists",
+    "isNonProfit": false,
+    "category": "productivity",
+    "description": "A productivity app to track your long list of favorite playlists. Get motivated to watch/complete educational and tech playlists while tracking your progress.",
+    "features": [
+      "Add playlists via URL or search",
+      "Track completed videos",
+      "Daily and custom reminders",
+      "Progress monitoring",
+      "Multi-platform support"
+    ],
+    "icon": "📺",
+    "color": "from-purple-600 to-pink-600",
+    "tags": ["Productivity", "Playlist", "Tracker", "Motivation"],
+    "image": "https://i.ibb.co/30n0hm9/playque-productivity-app-image.png",
+    "link": "https://playque.qubartech.com/",
+    "status": "live"
+  },
+  {
+    "id": 4,
+    "slug": "diu-results",
+    "name": "DIU Academic Results",
+    "isNonProfit": false,
+    "category": "education",
+    "description": "A comprehensive result tracking system for DIU students. Easily access, monitor, and forecast academic performance with real-time analytics.",
+    "features": [
+      "Real-time result tracking",
+      "GPA calculation & forecasting",
+      "Course analytics",
+      "Performance insights",
+      "Grade history"
+    ],
+    "icon": "🎓",
+    "color": "from-blue-500 to-cyan-600",
+    "tags": ["Education", "Results", "Academic", "Tracking"],
+    "image": "https://i.ibb.co.com/N2fhkTgj/diu-results-feature.png",
+    "link": "https://diu-results.qubartech.com/",
     "status": "live"
   }
 ]

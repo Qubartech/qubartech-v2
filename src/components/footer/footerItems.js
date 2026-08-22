@@ -44,8 +44,8 @@ const footerItems = [
         link: "/products",
       },
       {
-        name: "Case Studies",
-        link: "/projects",
+        name: "Case Studies & AI Demos",
+        link: "/ai-solutions",
       },
     ],
   },

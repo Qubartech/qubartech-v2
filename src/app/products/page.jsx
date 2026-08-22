@@ -2,17 +2,18 @@ import PageHeader from "@/components/pageHeader";
 import PageLayout from "@/components/pageLayout";
 import PageTitle from "@/components/pageTitle";
 import { ProductContent } from "@/components/products/ProductContent";
+import { productsData } from "@/data/productsData";
 
 export const metadata = {
-  title: "Our Products - Qubartech | Software Solutions",
+  title: "Our Products & Non-Profit Initiatives - Qubartech",
   description:
-    "Discover Qubartech's innovative products and software solutions designed to enhance business productivity and efficiency.",
+    "Discover Qubartech's software products, productivity suites, and non-profit initiatives including Al-Quran Kareem digital platform.",
   alternates: {
     canonical: "https://qubartech.com/products",
   },
   openGraph: {
-    title: "Products - Qubartech",
-    description: "Innovative software products and solutions",
+    title: "Products & Non-Profit Initiatives - Qubartech",
+    description: "Innovative software products, productivity tools, and community initiatives.",
     url: "https://qubartech.com/products",
     type: "website",
   },
@@ -21,14 +22,16 @@ export const metadata = {
 export const revalidate = 60; // Cache and revalidate every 60 seconds
 
 async function getProducts() {
-  const erpUrl = process.env.NEXT_PUBLIC_ERP_API_URL || "http://localhost:3000/api";
+  const erpUrl = process.env.NEXT_PUBLIC_ERP_API_URL;
+  if (!erpUrl) return productsData;
+
   try {
     const res = await fetch(`${erpUrl}/qubartech/products`, {
       next: { revalidate: 60 },
     });
     if (!res.ok) throw new Error("Failed to fetch");
     const json = await res.json();
-    if (json && json.success && Array.isArray(json.data)) {
+    if (json && json.success && Array.isArray(json.data) && json.data.length > 0) {
       return json.data
         .filter((p) => p.isActive && p.hasProjectManagement !== false)
         .map((p) => {
@@ -48,6 +51,7 @@ async function getProducts() {
 
           return {
             id: p.id,
+            slug: p.slug || p.id.toString(),
             name: p.name,
             category: p.category,
             description: p.description,
@@ -62,9 +66,9 @@ async function getProducts() {
         });
     }
   } catch (error) {
-    console.error("Error fetching products from ERP, falling back to static json:", error);
+    // Fallback to local products data
   }
-  return [];
+  return productsData;
 }
 
 export default async function Products() {
@@ -72,11 +76,10 @@ export default async function Products() {
 
   return (
     <>
-      <PageTitle title="Products" />
+      <PageTitle title="Products & Community Initiatives" />
       <PageHeader
-        title="Our Innovative Products"
-        des="Discover solutions designed to enhance your productivity and
-                transform your workflow."
+        title="Our In-House Products & Initiatives"
+        des="Explore our suite of modern productivity tools, educational applications, and non-profit community platforms built with care."
       />
       <PageLayout>
         <ProductContent products={products} />
@@ -84,4 +87,3 @@ export default async function Products() {
     </>
   );
 }
-

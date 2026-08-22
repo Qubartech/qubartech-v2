@@ -1,7 +1,8 @@
 import { MetadataRoute } from "next";
+import { productsData } from "@/data/productsData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: "https://qubartech.com",
       lastModified: new Date(),
@@ -27,16 +28,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: "https://qubartech.com/projects",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
       url: "https://qubartech.com/products",
       lastModified: new Date(),
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: "https://qubartech.com/blog",
@@ -57,4 +52,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
   ];
+
+  const productRoutes: MetadataRoute.Sitemap = productsData.map((p) => ({
+    url: `https://qubartech.com/products/${p.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: p.isNonProfit ? 0.9 : 0.8,
+  }));
+
+  return [...staticRoutes, ...productRoutes];
 }
