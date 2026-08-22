@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import Title from "../title";
 import ServiceCard from "./serviceCard";
 import WebSec from "./webDev/index";
 import AppDev from "./appDev/index";
@@ -19,10 +18,10 @@ export default function Service(props) {
   };
 
   const services = [
-    { title: "Web Design", icon: "fa-palette" },
-    { title: "Web Development", icon: "fa-code" },
-    { title: "App Development", icon: "fa-mobile" },
-    { title: "Digital Marketing", icon: "fa-chart-line" },
+    { title: "Autonomous AI Agents", icon: "fa-robot" },
+    { title: "Enterprise RAG & Search", icon: "fa-brain" },
+    { title: "Full-Stack AI & Web Dev", icon: "fa-code" },
+    { title: "Mobile & Edge AI Apps", icon: "fa-mobile" },
   ];
 
   return (

@@ -1,37 +1,33 @@
 const faqList = [
   {
     id: 1,
-    question: "What is Qubartech",
-    answer: `QubarTech is a software development company based in Bangladesh run by a
-        team of developers with the goal of providing the best software
-        solutions for individuals or businesses. We are dedicated and focused on
-        developing the best quality and robust software for our local and
-        international clients. We are recognized for our great communication
-        skills and relationships with our clients. We try to figure out our
-        client&apos;s exact problems and needs by asking necessary questions
-        regarding the requirements. We don&apos;t just finish project take
-        payment and close the deal, we also take responsibility and provide
-        support for any future problems and updates.`,
+    question: "Why work with an agile AI startup instead of a traditional software agency?",
+    answer: `Traditional agencies carry bloated legacy overhead and slow processes. As a modern AI engineering startup, we are native to the new era of autonomous agents, foundation models, and vector architectures. You work directly with hands-on AI builders and founders — moving from idea to working AI MVP in 2 to 4 weeks with zero bureaucratic delays and flexible, startup-friendly pricing.`,
   },
   {
     id: 2,
-    question: "What services does QubarTech offer?",
-    answer: `We offer a comprehensive range of software development services including custom web development, mobile app development (iOS & Android), API development, cloud solutions, and digital transformation consulting. Our services are tailored to meet the unique needs of each client, from startups to enterprise-level organizations.`,
+    question: "What AI solutions and products does Qubartech build?",
+    answer: `We specialize in end-to-end AI engineering: Autonomous AI Multi-Agent Workflows (LangGraph, CrewAI), Zero-Hallucination Enterprise RAG over private knowledge bases, Custom LLM Fine-Tuning (Llama 3.3, DeepSeek, Mistral), Computer Vision & Document OCR Extraction (IDP), Predictive ML, and Full-Stack AI-Native Web & Mobile SaaS applications.`,
   },
   {
     id: 3,
-    question: "How long does a typical project take?",
-    answer: `Project timelines vary based on complexity, scope, and requirements. Simple projects may take 2-4 weeks, while medium-complexity projects typically take 2-4 months. Large enterprise solutions can take 6+ months. We always provide detailed timelines and milestones after thoroughly understanding your requirements.`,
+    question: "How do you protect our proprietary data and prevent AI training leakage?",
+    answer: `Data confidentiality is our highest priority. We architect strictly isolated, zero-data-retention AI pipelines. When using commercial models (OpenAI, Anthropic, Gemini), we enforce enterprise zero-retention API policies. For sensitive healthcare (HIPAA), financial, or proprietary workflows, we deploy self-hosted models (Llama 3, DeepSeek) inside your private cloud VPC (AWS, GCP, Azure) with zero external data exposure.`,
   },
   {
     id: 4,
-    question: "Do you provide ongoing support after project completion?",
-    answer: `Absolutely! We believe in long-term partnerships with our clients. We provide maintenance, bug fixes, updates, and enhancements even after the project launch. Our support team is always available to address any issues and implement new features as your business grows.`,
+    question: "How fast can we launch an AI MVP from concept to production?",
+    answer: `We follow rapid agile sprints. An AI Proof of Concept (PoC) or initial MVP typically ships within 2 to 4 weeks. Full-scale multi-agent systems and private fine-tuned platforms are delivered and hardened for production in 4 to 8 weeks, complete with observability, CI/CD, and robust evaluation benchmarks.`,
   },
   {
     id: 5,
-    question: "What technologies and frameworks do you use?",
-    answer: `We work with modern technologies including React, Next.js, Node.js, Python, TypeScript, and more. We choose the best tech stack for each project based on your specific requirements, scalability needs, and business goals. We stay updated with the latest industry standards to deliver cutting-edge solutions.`,
+    question: "What are your engagement models for startups and growing businesses?",
+    answer: `We offer founder-friendly, transparent pricing: (1) Fixed-Scope AI MVP Sprints for fast launches, (2) Dedicated AI Engineering Pods (hands-on AI/ML engineers embedded with your team), and (3) Fractional AI CTO & Architecture consulting. Use our interactive AI Calculator on this page for instant estimates.`,
+  },
+  {
+    id: 6,
+    question: "Do you provide post-launch AI monitoring, evaluation, and fine-tuning?",
+    answer: `Yes! AI models require active observability. We integrate comprehensive telemetry, token usage tracking, latency monitoring, and automated eval suites (using tools like LangSmith and custom test harnesses) to ensure your AI maintains 99%+ accuracy as your data evolves.`,
   },
 ];
 
