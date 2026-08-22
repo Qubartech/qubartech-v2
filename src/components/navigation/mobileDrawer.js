@@ -32,7 +32,6 @@ export default function MobileDrawer({ setSidebar, isOpen }) {
             <div className="text-xl pb-4 pt-5 bg-gray-50 dark:bg-[#111827] flex items-center px-5 justify-between font-bold border-b border-gray-200 dark:border-gray-800">
               <div className="flex items-center gap-1.5">
                 <span>QubarTech</span>
-                <span className="text-xs px-2 py-0.5 rounded bg-mainColor text-white font-semibold">AI</span>
               </div>
               <div onClick={closeSidebar} className="cursor-pointer p-1 text-gray-500 hover:text-gray-900 dark:hover:text-white">
                 <i className="bx bx-x text-2xl"></i>

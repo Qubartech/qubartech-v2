@@ -45,7 +45,7 @@ function Welcome() {
         >
           <Title title="Welcome to " className="text-center inline" />
           <SparklesText
-            text="Qubartech AI"
+            text="Qubartech"
             className="text-2xl lg:text-4xl font-extrabold inline"
             sparklesCount={10}
             colors={{ first: "#04ba90", second: "#6366f1" }}

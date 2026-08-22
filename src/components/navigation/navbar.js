@@ -33,9 +33,6 @@ export default function Navbar({ theme, toggleDarkMode, loading }) {
               <div className="ptSans text-2xl font-bold ml-2.5 tracking-tight">
                 <span className="text-[#2C3E50] dark:text-white">Qubar</span>
                 <span className="text-[#E74C3C]">Tech</span>
-                <span className="ml-1 text-xs font-semibold px-1.5 py-0.5 rounded bg-mainColor/15 text-mainColor border border-mainColor/30">
-                  AI
-                </span>
               </div>
             </Link>
           </div>
