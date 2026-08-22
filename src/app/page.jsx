@@ -11,6 +11,7 @@ import Service from "@/components/service/service";
 import ChooseUs from "@/components/chooseUs";
 import HaveQuestion from "@/components/haveQuestion";
 import OurTeam from "@/components/ourTeam";
+import SubscribeNewsletter from "@/components/subscribe/SubscribeNewsletter";
 import Faq from "@/components/faq";
 
 export const metadata = {
@@ -83,6 +84,7 @@ export default function Home() {
           <ChooseUs />
           <HaveQuestion />
           <OurTeam />
+          <SubscribeNewsletter />
           <Faq />
         </div>
       </PageLayout>
