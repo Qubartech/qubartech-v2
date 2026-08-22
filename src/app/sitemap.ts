@@ -1,7 +1,9 @@
 import { MetadataRoute } from "next";
-import { productsData } from "@/data/productsData";
+import { fetchAllProducts } from "@/lib/products";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://qubartech.com";
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -73,14 +75,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const productRoutes: MetadataRoute.Sitemap = productsData.map((p) => ({
+  const products = await fetchAllProducts();
+
+  const productRoutes: MetadataRoute.Sitemap = products.map((p) => ({
     url: `${baseUrl}/products/${p.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly",
     priority: p.isNonProfit ? 0.95 : 0.9,
   }));
 
-  const productPrivacyRoutes: MetadataRoute.Sitemap = productsData.map((p) => ({
+  const productPrivacyRoutes: MetadataRoute.Sitemap = products.map((p) => ({
     url: `${baseUrl}/products/${p.slug}/privacy`,
     lastModified: new Date(),
     changeFrequency: "monthly",

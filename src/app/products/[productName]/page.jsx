@@ -8,7 +8,7 @@ import Header from "@/components/header/header";
 import HaveQuestion from "@/components/haveQuestion";
 import Faq from "@/components/faq";
 import BorderBeam from "@/components/magicui/border-beam";
-import { getProductBySlug, productsData } from "@/data/productsData";
+import { fetchProductBySlug, fetchAllProducts } from "@/lib/products";
 import {
   Sparkles,
   ExternalLink,
@@ -30,7 +30,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
   const productName = resolvedParams?.productName;
-  const product = await getProductData(productName);
+  const product = await fetchProductBySlug(productName);
 
   if (!product) {
     return {
@@ -48,114 +48,30 @@ export async function generateMetadata({ params }) {
     keywords: [
       product.name,
       product.shortName || product.name,
-      product.category,
       ...(product.tags || []),
       "Qubartech Product",
-      "AI Software",
-      "Next.js App",
+      "Software Development",
+      "AI Solutions",
     ],
+    alternates: {
+      canonical: `https://qubartech.com/products/${product.slug}`,
+    },
     openGraph: {
       title,
       description,
       url: `https://qubartech.com/products/${product.slug}`,
-      siteName: "Qubartech",
-      images: [
-        {
-          url: product.image || "https://qubartech.com/og-image.png",
-          width: 1200,
-          height: 630,
-          alt: product.name,
-        },
-      ],
       type: "website",
+      images: product.image
+        ? [{ url: product.image, width: 1200, height: 630, alt: product.name }]
+        : [],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [product.image || "https://qubartech.com/og-image.png"],
-    },
-    alternates: {
-      canonical: `https://qubartech.com/products/${product.slug}`,
+      images: product.image ? [product.image] : [],
     },
   };
-}
-
-async function getProductData(productName) {
-  const erpUrl = process.env.NEXT_PUBLIC_ERP_API_URL;
-  if (erpUrl) {
-    try {
-      const res = await fetch(`${erpUrl}/qubartech/products`, {
-        cache: "no-store",
-        headers: { "Content-Type": "application/json" },
-      });
-      if (res.ok) {
-        const json = await res.json();
-        const found = json.data?.find(
-          (p) =>
-            (p.slug?.toLowerCase() === productName?.toLowerCase() ||
-              p.id === productName) &&
-            p.isActive !== false
-        );
-        if (found) {
-          const p = found;
-          let parsedFeatures = [];
-          if (p.features) {
-            parsedFeatures =
-              typeof p.features === "string" ? JSON.parse(p.features) : p.features;
-          }
-          let parsedStats = [];
-          if (p.stats) {
-            parsedStats =
-              typeof p.stats === "string" ? JSON.parse(p.stats) : p.stats;
-          }
-          let parsedTechStack = [];
-          if (p.techStack) {
-            parsedTechStack =
-              typeof p.techStack === "string" ? JSON.parse(p.techStack) : p.techStack;
-          }
-          let parsedTags = [];
-          if (p.tags) {
-            parsedTags =
-              typeof p.tags === "string" ? JSON.parse(p.tags) : p.tags;
-          }
-
-          return {
-            id: p.id,
-            slug: p.slug,
-            name: p.name,
-            shortName: p.shortName || p.name,
-            tagline: p.tagline,
-            description: p.description,
-            category: p.category,
-            badge: p.badge || "Live Product",
-            icon: p.icon || "⚡",
-            color: p.color || "from-emerald-500/20 to-teal-500/20",
-            image: p.image || null,
-            isNonProfit: Boolean(p.isNonProfit),
-            tags: parsedTags,
-            features: parsedFeatures,
-            liveUrl: p.link || null,
-            githubUrl: p.githubUrl || null,
-            techStack: parsedTechStack,
-            mission: p.mission || null,
-            stats: parsedStats,
-            detailsContent: p.detailsContent || null,
-            status: p.status || "live",
-            isActive: p.isActive,
-          };
-        }
-      }
-    } catch {
-      // Fallback to local data
-    }
-  }
-
-  const local = getProductBySlug(productName);
-  if (local && (local.isActive === false || local.isActive === "false" || local.isActive === 0)) {
-    return null;
-  }
-  return local;
 }
 
 function parseInline(text) {
@@ -543,13 +459,14 @@ function renderMarkdown(text) {
 export default async function ProductDetailPage({ params }) {
   const resolvedParams = await params;
   const productName = resolvedParams?.productName;
-  const product = await getProductData(productName);
+  const product = await fetchProductBySlug(productName);
 
   if (!product) {
     notFound();
   }
 
-  const otherProducts = productsData
+  const allProducts = await fetchAllProducts();
+  const otherProducts = allProducts
     .filter((p) => p.slug !== product.slug && p.isActive !== false)
     .slice(0, 4);
 
