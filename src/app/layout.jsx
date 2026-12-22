@@ -216,6 +216,10 @@ export default async function RootLayout({ children }) {
           name="google-site-verification"
           content="KeGYsmT-gRaWpvGnbyqjjx0dyF5hMFJHj5Piue9WcYI"
         />
+        <meta
+          name="facebook-domain-verification"
+          content="ch0jp5wszdjb9zn01mafob5b6uckw5"
+        />
         <meta name="language" content="English" />
         <meta name="distribution" content="global" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
